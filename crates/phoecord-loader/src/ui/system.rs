@@ -166,7 +166,7 @@ mod tests {
 
     #[test]
     fn the_relaunch_waits_for_this_client_and_drops_the_launch_variables() {
-        let c = relaunch("phoecord.exe".as_ref(), 42, Some(Mode::InProcess));
+        let c = relaunch("tsukcord.exe".as_ref(), 42, Some(Mode::InProcess));
         let args: Vec<_> = c.get_args().map(|a| a.to_string_lossy()).collect();
         assert_eq!(
             args,
@@ -178,7 +178,7 @@ mod tests {
             !gone.iter().any(|k| k.eq_ignore_ascii_case("https_proxy")),
             "in-process: a proxy variable is the user's own"
         );
-        let c = relaunch("phoecord.exe".as_ref(), 42, Some(Mode::Proxy));
+        let c = relaunch("tsukcord.exe".as_ref(), 42, Some(Mode::Proxy));
         assert!(
             removed(&c)
                 .iter()

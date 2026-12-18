@@ -1,6 +1,6 @@
-//! PhoeCord installer window (stage 1.4.3): terms of use, install / repair / uninstall per
+//! Tsukcord installer window (stage 1.4.3): terms of use, install / repair / uninstall per
 //! Discord client, and plugin packages, without a terminal. The work itself is done by
-//! `phoecord-installer`, the same code `phoecord setup` and `phoecord uninstall` run.
+//! `tsukcord-installer`, the same code `tsukcord setup` and `tsukcord uninstall` run.
 //!
 //! `--dry-run` keeps every change inside a sandbox folder (`PHOECORD_GUI_SANDBOX`, default
 //! `<temp>/phoecord-gui-dry-run`) with a simulated trust store; `--demo` adds two made-up Discord
@@ -45,7 +45,7 @@ fn main() -> eframe::Result<()> {
     #[cfg(not(debug_assertions))]
     let fixed: Option<[f32; 2]> = None;
     let size = fixed.unwrap_or(window::DEFAULT);
-    let viewport = eframe::egui::ViewportBuilder::default().with_title("PhoeCord");
+    let viewport = eframe::egui::ViewportBuilder::default().with_title("Tsukcord");
     // macOS: no separate grey title bar. The window's own near-black runs under the traffic
     // lights, which sit in a strip of `theme::TOP_INSET` the layout leaves free.
     #[cfg(target_os = "macos")]
@@ -56,7 +56,7 @@ fn main() -> eframe::Result<()> {
         .with_movable_by_background(true);
     let options = eframe::NativeOptions {
         viewport: viewport
-            .with_app_id("dev.phoecord.installer")
+            .with_app_id("dev.tsukcord.installer")
             .with_inner_size(size)
             .with_min_inner_size([480.0, 520.0])
             .with_icon(theme::icon_data()),
@@ -70,7 +70,7 @@ fn main() -> eframe::Result<()> {
         ..Default::default()
     };
     eframe::run_native(
-        "PhoeCord",
+        "Tsukcord",
         options,
         Box::new(move |cc| Ok(Box::new(app::App::new(cc, mode, notes)))),
     )
@@ -83,7 +83,7 @@ mod package_tests {
     #[test]
     fn deb_and_rpm_ship_the_same_menu_entry_and_icon() {
         let manifest = include_str!("../Cargo.toml");
-        let entry = "assets/linux/phoecord-installer.desktop";
+        let entry = "assets/linux/tsukcord.desktop";
         assert!(
             manifest.contains(&format!("desktop-template = \"{entry}\"")),
             "the .deb must use the shared menu entry"
@@ -94,10 +94,10 @@ mod package_tests {
             .find(|l| l.starts_with("icons = "))
             .expect("icons line");
         assert!(icons.contains("icon-256.png") && !icons.contains("icon-1024.png"));
-        let desktop = include_str!("../assets/linux/phoecord-installer.desktop");
+        let desktop = include_str!("../assets/linux/tsukcord.desktop");
         for line in desktop.lines() {
             assert_eq!(line, line.trim_end(), "trailing space in {line:?}");
         }
-        assert!(desktop.contains("\nExec=phoecord-installer\n"));
+        assert!(desktop.contains("\nExec=tsukcord-installer\n"));
     }
 }

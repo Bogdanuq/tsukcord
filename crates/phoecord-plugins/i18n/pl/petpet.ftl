@@ -1,4 +1,4 @@
-# petpet: answers of `/phoecord petpet` (Vencord's wording where it has one).
+# petpet: answers of `/tsukcord petpet` (Vencord's wording where it has one).
 petpet-no-image = Nie podano obrazu!
 petpet-delay = Opóźnienie musi wynosić co najmniej 20.
 petpet-resolution = Rozdzielczość musi być liczbą od 1 do 512.

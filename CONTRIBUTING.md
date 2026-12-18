@@ -36,7 +36,7 @@ Branch prefixes: `feat/`, `fix/`, `refactor/`, `chore/`, `docs/` (example: `feat
    git push -u origin feat/my-feature
    ```
 
-   On GitHub: **Compare & pull request** → fill in the template. Every PR is assigned to **Nanda070** and requests Nanda070's review automatically (`.github/CODEOWNERS`, `.github/workflows/assign.yml`); nothing is merged without it.
+   Use the pull request template when submitting changes to a repository that accepts contributions. Tsukcord has no configured public issue tracker or contribution endpoint; upstream review automation does not establish a Tsukcord review channel.
 
 5. **Review and merge are done by the owners.** They read **Files changed**, leave comments and **Approve**, then **Rebase and merge**: every commit of the branch lands in `main` under your name, so keep them clean (one logical change each, Conventional Commits, each one builds where it can). **Every PR keeps all its commits** (owner's ruling, 2026-11-29): a PR with 10 commits puts 10 commits in `main`, never 1; no PR is squash-merged, `wip`, `fix typo` and review-fixup commits included, so tidy them before review if you do not want them in `main`. Squash and merge is turned off in the repository settings (2026-11-29). The branch is deleted.
 
@@ -59,7 +59,7 @@ It runs `cargo fmt --check`, `cargo clippy -D warnings`, `cargo test`, and check
 - **Plugins.** Port or write them by [`docs/PORTING_PLUGINS.md`](docs/PORTING_PLUGINS.md); adapted Vencord code is fine with its attribution header. Every plugin has a unique `snake_case` id, tests next to its code, and a row in [`docs/PLUGINS.md`](docs/PLUGINS.md).
 - **User-facing text.** Every string a user sees goes through the localization layer (`phoecord-i18n`, Fluent: `crates/phoecord-i18n/i18n/{en,ru}` for the app, `crates/phoecord-plugins/i18n/{en,ru}` for plugins; `scripts/check_i18n.py` fails when a key has no Russian translation). English is the source language, Russian the first translation.
 - **Plugin catalog.** A community WASM plugin is listed in [`catalog/plugins.json`](catalog/plugins.json) by pull request, with the SHA-256 of its release file; how, and what the review looks at: [`catalog/README.md`](catalog/README.md).
-- **License.** PhoeCord is GPL-3.0-or-later ([`LICENSE`](LICENSE), [`NOTICE`](NOTICE)); by contributing you license your work under it. The plugin SDK and templates are MIT. Never remove the notices in [`LICENSES/`](LICENSES/).
+- **License.** Tsukcord is GPL-3.0-or-later ([`LICENSE`](LICENSE), [`NOTICE`](NOTICE)); by contributing you license your work under it. The plugin SDK and templates are MIT. Never remove the notices in [`LICENSES/`](LICENSES/).
 
 ## What not to send
 

@@ -499,13 +499,13 @@ mod tests {
 
     #[test]
     fn phoenixs_relauncher_of_this_process_is_replaced() {
-        let l = Path::new("C:\\P\\phoecord.exe");
+        let l = Path::new("C:\\P\\tsukcord.exe");
         let vars = vars(&[("PATH", "x"), (ENV_MODE, "proxy"), ("HTTPS_PROXY", "h")]);
         let line = r#""C:\Users\U\AppData\Local\DiscordPhoenix\app\Discord.exe" --phoenix-relaunch 16964 --proxy-server=http://127.0.0.1:18463"#;
         let p = plan_relauncher(line, &vars, l, 16964, true).unwrap();
         assert_eq!(
             p.command_line,
-            "\"C:\\P\\phoecord.exe\" launch --channel phoenix --after-exit 16964"
+            "\"C:\\P\\tsukcord.exe\" launch --channel phoenix --after-exit 16964"
         );
         assert_eq!(
             p.dropped_arguments.as_deref(),
@@ -534,7 +534,7 @@ mod tests {
 
     #[test]
     fn only_this_processes_gpui_restart_is_replaced() {
-        let l = Path::new("C:\\Users\\U\\AppData\\Local\\PhoeCord\\phoecord.exe");
+        let l = Path::new("C:\\Users\\U\\AppData\\Local\\Tsukcord\\tsukcord.exe");
         assert_eq!(plan(&vars(&[("PATH", "x")]), l, 42, false), None);
         let other = vars(&[(RESTART_EXECUTABLE, "D.exe"), (RESTART_PID, "7")]);
         assert_eq!(
@@ -550,7 +550,7 @@ mod tests {
             (RESTART_PID, "42"),
             (RESTART_ARGUMENTS, "--foo"),
             (ENV_MODE, "proxy"),
-            (ENV_LAUNCHER, "C:\\phoecord.exe"),
+            (ENV_LAUNCHER, "C:\\tsukcord.exe"),
             ("HTTPS_PROXY", "http://127.0.0.1:18463"),
             ("https_proxy", "http://127.0.0.1:18463"),
             ("NO_PROXY", "localhost"),
@@ -559,11 +559,11 @@ mod tests {
         assert_eq!(p.exe, l);
         assert_eq!(
             p.command_line,
-            "\"C:\\Users\\U\\AppData\\Local\\PhoeCord\\phoecord.exe\" launch --channel phoenix --after-exit 42"
+            "\"C:\\Users\\U\\AppData\\Local\\Tsukcord\\tsukcord.exe\" launch --channel phoenix --after-exit 42"
         );
         assert_eq!(
             p.folder.as_deref(),
-            Some(Path::new("C:\\Users\\U\\AppData\\Local\\PhoeCord"))
+            Some(Path::new("C:\\Users\\U\\AppData\\Local\\Tsukcord"))
         );
         assert_eq!(p.env, vars(&[("=C:", "C:\\x"), ("PATH", "x")]));
         assert_eq!(p.dropped_arguments.as_deref(), Some("--foo"));

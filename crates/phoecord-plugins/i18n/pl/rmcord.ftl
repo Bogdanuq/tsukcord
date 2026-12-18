@@ -1,4 +1,4 @@
-# rmcord: answers of `/phoecord rmcord` and the progress lines of the script.
+# rmcord: answers of `/tsukcord rmcord` and the progress lines of the script.
 rmcord-warning = Ostrzeżenie: automatyzacja działań na koncie użytkownika może naruszać Warunki korzystania z Discorda. Twoje konto może zostać ograniczone, zawieszone lub zbanowane, a usunięte wiadomości znikają na zawsze. Używasz tego na własne ryzyko; autorzy nie są powiązani z Discordem i nie ponoszą odpowiedzialności.
 rmcord-help = **rmcord**: hurtowo usuwa twoje własne wiadomości. Wybierz sterowanie przez `action`:
     `start` usuwa w `channels` (identyfikatory rozdzielone przecinkami lub spacjami). Filtry: `from` i `to` (YYYY-MM-DDTHH:MM w twoim czasie lokalnym lub YYYY-MM-DD), `types` (text, image, video, link, embed, sound, file, sticker; domyślnie wszystkie), `regex` z `mode` (`include` usuwa dopasowania, `exclude` usuwa resztę).
@@ -7,8 +7,8 @@ rmcord-help = **rmcord**: hurtowo usuwa twoje własne wiadomości. Wybierz stero
     Wiadomości są usuwane po kolei: strona wyszukiwania co 10 s, usunięcie co 0,6 s, wolniej po ograniczeniach tempa Discorda.
 rmcord-not-signed-in = Jeszcze niezalogowano: poczekaj, aż brama się połączy, a potem spróbuj ponownie.
 rmcord-no-channels = Podaj co najmniej jeden identyfikator kanału w `channels`.
-rmcord-already-running = Usuwanie już trwa. Najpierw je zatrzymaj poleceniem `/phoecord rmcord stop`.
-rmcord-started = Rozpoczęto usuwanie twoich wiadomości (kanały: { $count }). Śledź postęp poleceniem `/phoecord rmcord status`.
+rmcord-already-running = Usuwanie już trwa. Najpierw je zatrzymaj poleceniem `/tsukcord rmcord stop`.
+rmcord-started = Rozpoczęto usuwanie twoich wiadomości (kanały: { $count }). Śledź postęp poleceniem `/tsukcord rmcord status`.
 rmcord-schedule-failed = Nie udało się ustawić licznika czasu: { $error }
 rmcord-need-at = Podaj `at` (YYYY-MM-DDTHH:MM, twój czas lokalny).
 rmcord-schedule-past = Ta godzina już minęła.
@@ -84,7 +84,7 @@ rmcord-report-filtered = Pominięte przez twoje filtry: { $count }.
 
 # The title bar's button (#541)
 rmcord-title-button = 🗑 rmcord
-rmcord-title-idle = Otwórz kanał i kliknij ten przycisk ponownie, aby usunąć tam swoje wiadomości, albo kliknij kanał prawym przyciskiem: Usuń moje wiadomości. `/phoecord rmcord` ma filtry i harmonogram.
+rmcord-title-idle = Otwórz kanał i kliknij ten przycisk ponownie, aby usunąć tam swoje wiadomości, albo kliknij kanał prawym przyciskiem: Usuń moje wiadomości. `/tsukcord rmcord` ma filtry i harmonogram.
 rmcord-title-running = 🗑 rmcord: usuwanie (wstrzymaj / zatrzymaj)
 rmcord-title-paused = 🗑 rmcord: wstrzymane (wznów / zatrzymaj)
 menu-rmcord-running = Usuń moje wiadomości: wstrzymaj / zatrzymaj

@@ -3,7 +3,7 @@ import type { APIRoute } from "astro";
 import { loadPlugins } from "../lib/plugins";
 
 export const GET: APIRoute = ({ site }) => {
-  const base = site ?? new URL("https://phoecord.dev");
+  const base = site ?? new URL("https://tsukcord.dev");
   const files = Object.keys(import.meta.glob("./**/*.astro")).filter(
     (f) => !f.includes("[") && !f.includes("404"),
   );

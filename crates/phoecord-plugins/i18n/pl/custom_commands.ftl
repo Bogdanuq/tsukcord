@@ -1,6 +1,6 @@
-# CustomCommands: answers of `/phoecord tags` and `/phoecord tag` (Vencord's wording where it
+# CustomCommands: answers of `/tsukcord tags` and `/tsukcord tag` (Vencord's wording where it
 # has one).
-custom_commands-none = Ups! Nie ma jeszcze tagów, użyj `/phoecord tags action:create`, aby utworzyć pierwszy!
+custom_commands-none = Ups! Nie ma jeszcze tagów, użyj `/tsukcord tags action:create`, aby utworzyć pierwszy!
 custom_commands-missing = Tag o nazwie **{ $name }** nie istnieje!
 custom_commands-deleted = Usunięto tag **{ $name }**!
 custom_commands-created = Utworzono tag **{ $name }**.

@@ -330,7 +330,7 @@ pub fn create_shortcuts(
             &file,
             &env.proxy_exe,
             &shortcut::arguments(Channel::Phoenix),
-            &format!("Start {name} through PhoeCord"),
+            &format!("Start {name} through Tsukcord"),
         )?;
         shortcut::brand(sys, &file, Some(&env.proxy_exe));
         if !existed {

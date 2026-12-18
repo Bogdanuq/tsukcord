@@ -19,8 +19,8 @@ use sha2::{Digest, Sha256};
 use std::io::{Read, Seek, SeekFrom};
 use std::path::{Path, PathBuf};
 
-/// The cache's file name in PhoeCord's data folder (the Windows loader's is in
-/// `%LOCALAPPDATA%\PhoeCord`).
+/// The cache's file name in Tsukcord's data folder (the Windows loader's is in
+/// `%LOCALAPPDATA%\Tsukcord`).
 pub const CACHE_FILE: &str = "locators.json";
 
 /// `locators.json` in `data_dir`.

@@ -1,6 +1,6 @@
 //! Where the time of `phoecord launch` goes (2026-12-12: the "Discord Phoenix (PhoeCord)"
 //! shortcut felt slow). Every step of a launch logs one `launch timing:` line to
-//! `phoecord.log`, so a slow start shows which step took it: step time, and time since the
+//! `tsukcord.log`, so a slow start shows which step took it: step time, and time since the
 //! process started.
 
 use std::sync::{Mutex, OnceLock};

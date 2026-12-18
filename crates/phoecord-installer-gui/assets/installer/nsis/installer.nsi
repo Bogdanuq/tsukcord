@@ -73,7 +73,7 @@ ${StrLoc}
 !define UNINSTALLERSIGNCOMMAND "{{uninstaller_sign_cmd}}"
 !define ESTIMATEDSIZE "{{estimated_size}}"
 ; PhoeCord: the loader is built as phoecord_loader.dll next to the window binary.
-!searchreplace PHOECORDLOADERSRC "${MAINBINARYSRCPATH}" "phoecord-installer.exe" "phoecord_loader.dll"
+!searchreplace PHOECORDLOADERSRC "${MAINBINARYSRCPATH}" "tsukcord-installer.exe" "phoecord_loader.dll"
 
 Name "${PRODUCTNAME}"
 BrandingText "${COPYRIGHT}"
@@ -505,18 +505,18 @@ SectionEnd
   app_check_done:
 !macroend
 
-; PhoeCord: stop PhoeCord's proxies before files are replaced: a running phoecord.exe is locked
-; (ruling Q7). `phoecord stop` stops the proxies of this install; a phoecord.exe older than 0.6
+; PhoeCord: stop Tsukcord's proxies before files are replaced: a running tsukcord.exe is locked
+; (ruling Q7). `tsukcord stop` stops the proxies of this install; a tsukcord.exe older than 0.6
 ; has no `stop`, so whatever still runs under that name is ended after it.
 !macro PhoeCordStopProxies
-  ${If} ${FileExists} "$INSTDIR\phoecord.exe"
-    nsExec::Exec '"$INSTDIR\phoecord.exe" stop'
+  ${If} ${FileExists} "$INSTDIR\tsukcord.exe"
+    nsExec::Exec '"$INSTDIR\tsukcord.exe" stop'
     Pop $R0
   ${EndIf}
-  nsis_tauri_utils::FindProcess "phoecord.exe"
+  nsis_tauri_utils::FindProcess "tsukcord.exe"
   Pop $R0
   ${If} $R0 = 0
-    nsis_tauri_utils::KillProcess "phoecord.exe"
+    nsis_tauri_utils::KillProcess "tsukcord.exe"
     Pop $R0
     Sleep 500
   ${EndIf}
@@ -528,10 +528,10 @@ SectionEnd
   ClearErrors
   ${GetOptions} $CMDLINE "/LAUNCHCLIENT" $R0
   ${IfNot} ${Errors}
-  ${AndIf} ${FileExists} "$INSTDIR\phoecord.exe"
-    ; Hidden: phoecord.exe is a console program and a plain `Exec` opens a console window that
+  ${AndIf} ${FileExists} "$INSTDIR\tsukcord.exe"
+    ; Hidden: tsukcord.exe is a console program and a plain `Exec` opens a console window that
     ; the user then sees through the whole start (owner, 2026-12-13).
-    ExecShell "open" '$INSTDIR\phoecord.exe' 'resume-launch' SW_HIDE
+    ExecShell "open" '$INSTDIR\tsukcord.exe' 'resume-launch' SW_HIDE
   ${EndIf}
 !macroend
 
@@ -544,7 +544,7 @@ Section Install
   ; Copy main executable
   File "${MAINBINARYSRCPATH}"
 
-  ; PhoeCord: the loader goes into its own folder, never next to phoecord.exe, where the DLL
+  ; PhoeCord: the loader goes into its own folder, never next to tsukcord.exe, where the DLL
   ; search order would load it into PhoeCord's own programs (ruling Q3).
   CreateDirectory "$INSTDIR\loader"
   ; A running Discord Phoenix has the loader mapped, so the file cannot be overwritten ("cannot
@@ -653,22 +653,22 @@ Function .onInstSuccess
   run_done:
 
   ; PhoeCord: `/LAUNCHPROXY` (the automatic update, when the proxy starts at login) starts
-  ; `phoecord run` again, as the login entry would.
+  ; `tsukcord run` again, as the login entry would.
   ClearErrors
   ${GetOptions} $CMDLINE "/LAUNCHPROXY" $R0
   IfErrors proxy_done 0
-    ExecShell "open" '$INSTDIR\phoecord.exe' 'run' SW_HIDE
+    ExecShell "open" '$INSTDIR\tsukcord.exe' 'run' SW_HIDE
     ; The client's launch below finds this proxy instead of starting its own.
     Sleep 1500
   proxy_done:
 
-  ; PhoeCord: `/LAUNCHCLIENT` (an update `phoecord launch` handed over to) starts Discord the way
-  ; that click asked, through the new phoecord.exe.
+  ; PhoeCord: `/LAUNCHCLIENT` (an update ; `tsukcord launch` handed over to) starts Discord the way
+  ; that click asked, through the new tsukcord.exe.
   !insertmacro PhoeCordResumeLaunch
 FunctionEnd
 
 ; PhoeCord: an update that fails still ends the user's click with Discord open, through the
-; phoecord.exe that is there.
+; tsukcord.exe that is there.
 Function .onInstFailed
   !insertmacro PhoeCordResumeLaunch
 FunctionEnd
@@ -692,8 +692,8 @@ Section Uninstall
   ClearErrors
   ${GetOptions} $CMDLINE "/UPDATE" $R0
   ${If} ${Errors}
-  ${AndIf} ${FileExists} "$INSTDIR\phoecord.exe"
-    nsExec::ExecToLog '"$INSTDIR\phoecord.exe" uninstall'
+  ${AndIf} ${FileExists} "$INSTDIR\tsukcord.exe"
+    nsExec::ExecToLog '"$INSTDIR\tsukcord.exe" uninstall'
     Pop $R0
   ${EndIf}
 

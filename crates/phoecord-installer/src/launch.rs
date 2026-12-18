@@ -19,7 +19,7 @@ pub struct NoDiscord;
 
 impl std::fmt::Display for NoDiscord {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str("no Discord found; pass the command: phoecord launch -- <path to Discord>")
+        f.write_str("no Discord found; pass the command: tsukcord launch -- <path to Discord>")
     }
 }
 
@@ -166,8 +166,8 @@ pub struct Requested {
 /// [`crate::discover::discover_with`] found, early-access Phoenix first.
 ///
 /// - `dir` is a Phoenix client's folder (or a folder holding one): that client.
-/// - `dir` is a build kept beside PhoeCord's install (`…\DiscordPhoenix\phoecord-builds\<version>`,
-///   whose executable may be `DiscordCanary.exe`): that install, with that build.
+/// - `dir` is a build kept beside the installed Discord Phoenix client (`…\DiscordPhoenix\tsukcord-builds\<version>`,
+///   whose executable may be `DiscordCanary.exe`): that client, with that build.
 /// - `build` names a version: the client that is that build, else the install that keeps it.
 ///   `latest` and `installed` are not versions: the launch handles them.
 ///
@@ -360,8 +360,8 @@ fn app_bundle(exe: &std::path::Path) -> Option<PathBuf> {
 }
 
 /// macOS: start `app` through LaunchServices (`open`), so the client is its own responsible process.
-/// A child of PhoeCord.app would make TCC treat its reads of `~/Library/Application Support/discord`
-/// as PhoeCord.app reaching into another app's data, and deny them. `open` returns at once; the
+/// A child of Tsukcord.app would make TCC treat its reads of `~/Library/Application Support/discord`
+/// as Tsukcord.app reaching into another app's data, and deny them. `open` returns at once; the
 /// environment goes with `--env` because `open` does not pass its own on.
 fn mac_open_command(app: &std::path::Path, url: &str, flag: &str) -> Command {
     mac_open(app, url, flag, false)
@@ -853,7 +853,7 @@ mod tests {
         file(early_root.join("Discord.exe"), "");
         let app = t.path().join("DiscordPhoenix/app");
         file(app.join("Discord.exe"), "");
-        let builds = t.path().join("DiscordPhoenix/phoecord-builds");
+        let builds = t.path().join("DiscordPhoenix/tsukcord-builds");
         file(builds.join("2.0.101321/Discord.exe"), "");
         let canary_dir = builds.join("2.0.101441");
         file(canary_dir.join("DiscordCanary.exe"), "");

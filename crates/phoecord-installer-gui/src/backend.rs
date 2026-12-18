@@ -1,5 +1,5 @@
 //! Everything the window does to the machine, run off the UI thread. All of it goes through
-//! `phoecord-installer` (the same functions `phoecord setup` / `uninstall` call); this module only
+//! `tsukcord-installer` (the same functions `tsukcord setup` / `uninstall` call); this module only
 //! adds threads, progress messages and a sandbox for dry runs.
 
 use anyhow::{Context as _, Result, bail};
@@ -37,7 +37,7 @@ impl Mode {
         let sandbox = has("--dry-run").then(|| {
             std::env::var_os("PHOECORD_GUI_SANDBOX")
                 .map(PathBuf::from)
-                .unwrap_or_else(|| std::env::temp_dir().join("phoecord-gui-dry-run"))
+                .unwrap_or_else(|| std::env::temp_dir().join("tsukcord-gui-dry-run"))
         });
         let open = args
             .iter()
@@ -66,8 +66,8 @@ impl Mode {
     pub fn paths(&self) -> Paths {
         match &self.sandbox {
             Some(s) => Paths {
-                config: s.join("config/phoecord/config.toml"),
-                data: s.join("data/phoecord"),
+                config: s.join("config/tsukcord/config.toml"),
+                data: s.join("data/tsukcord"),
             },
             None => Paths::resolve(),
         }
@@ -121,7 +121,7 @@ pub fn proxy_exe() -> PathBuf {
     if let Some(p) = std::env::var_os("PHOECORD_BIN") {
         return PathBuf::from(p);
     }
-    let name = format!("phoecord{}", std::env::consts::EXE_SUFFIX);
+    let name = format!("tsukcord{}", std::env::consts::EXE_SUFFIX);
     std::env::current_exe()
         .ok()
         .and_then(|e| e.parent().map(|d| d.join(&name)))
@@ -547,7 +547,7 @@ impl Backend {
                 let env = b.mode.env()?;
                 if env.skip_host_write("uninstall (nothing was installed on this PC)") {
                     anyhow::bail!(
-                        "portable mode: nothing was installed on this PC; delete the PhoeCord Portable folder to remove it"
+                        "portable mode: nothing was installed on this PC; delete the Tsukcord Portable folder to remove it"
                     );
                 }
                 let sys = b.mode.system();
@@ -560,7 +560,7 @@ impl Backend {
     }
 
     /// Start `channel` through PhoeCord (`phoecord launch --channel <c>`, detached) and watch the
-    /// first seconds: [`Msg::Launched`] carries what `phoecord` said if it stopped.
+    /// first seconds: [`Msg::Launched`] carries what `tsukcord` said if it stopped.
     pub fn launch(&self, channel: Channel, client: Option<PathBuf>) {
         self.launch_client(channel, client, None);
     }
@@ -809,7 +809,7 @@ mod tests {
         assert_eq!(strip_ansi("\u{1b}[1;31mred\u{1b}[0m!"), "red!");
     }
 
-    /// A fake `phoecord` (a shell script) that runs `body`, with the proxy address on a port nobody
+    /// A fake `tsukcord` (a shell script) that runs `body`, with the proxy address on a port nobody
     /// listens on.
     #[cfg(unix)]
     fn fake_launch(dir: &Path, body: &str) -> (Paths, PathBuf) {
@@ -818,7 +818,7 @@ mod tests {
             data: dir.join("data"),
         };
         std::fs::write(&paths.config, "listen = \"127.0.0.1:1\"\n").unwrap();
-        let exe = dir.join("phoecord");
+        let exe = dir.join("tsukcord");
         write_script(&exe, &format!("#!/bin/sh\n{body}\n"));
         (paths, exe)
     }
@@ -845,12 +845,12 @@ mod tests {
         let t = tempfile::tempdir().unwrap();
         let (paths, exe) = fake_launch(
             t.path(),
-            "echo \"listening\"; echo \"phoecord: error: Discord canary is not installed ($*)\" >&2; exit 1",
+            "echo \"listening\"; echo \"tsukcord: error: Discord canary is not installed ($*)\" >&2; exit 1",
         );
         let f = start_client(&paths, &exe, Channel::Canary, None, None).unwrap_err();
         assert_eq!(
             f.said,
-            "listening\nphoecord: error: Discord canary is not installed (launch --channel canary)"
+            "listening\ntsukcord: error: Discord canary is not installed (launch --channel canary)"
         );
         assert_eq!(f.log, Some(paths.data.join("launch.log")));
     }
@@ -882,7 +882,7 @@ mod tests {
             data: t.path().join("data"),
         };
         std::fs::write(&paths.config, format!("listen = \"{addr}\"\n")).unwrap();
-        let exe = t.path().join("phoecord");
+        let exe = t.path().join("tsukcord");
         write_script(&exe, "#!/bin/sh\nexit 0\n");
         std::thread::spawn(move || {
             // After `launch` has already exited (the loop polls every 200ms) but well before

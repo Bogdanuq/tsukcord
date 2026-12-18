@@ -329,7 +329,7 @@ impl Kind {
 }
 
 /// The quest's kind, when QuestMaster handles it: a game, stream or video quest. This is the one
-/// classification the picker, the cards, `/phoecord quests` and the run loop all use.
+/// classification the picker, the cards, `/tsukcord quests` and the run loop all use.
 pub(super) fn detect_type(cfg: &Val, _app_id: Option<&str>) -> Option<(Kind, String, f64)> {
     classify(cfg).filter(|(kind, _, _)| kind.handled())
 }

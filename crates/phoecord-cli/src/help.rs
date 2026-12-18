@@ -245,11 +245,11 @@ mod tests {
     fn lang_flag_is_found_before_clap() {
         let v = |a: &[&str]| lang_from_args(&a.iter().map(|s| s.to_string()).collect::<Vec<_>>());
         assert_eq!(
-            v(&["phoecord", "--lang", "ru", "--help"]),
+            v(&["tsukcord", "--lang", "ru", "--help"]),
             Some("ru".into())
         );
-        assert_eq!(v(&["phoecord", "plugins", "--lang=ru"]), Some("ru".into()));
-        assert_eq!(v(&["phoecord", "launch", "--", "--lang", "ru"]), None);
-        assert_eq!(v(&["phoecord"]), None);
+        assert_eq!(v(&["tsukcord", "plugins", "--lang=ru"]), Some("ru".into()));
+        assert_eq!(v(&["tsukcord", "launch", "--", "--lang", "ru"]), None);
+        assert_eq!(v(&["tsukcord"]), None);
     }
 }

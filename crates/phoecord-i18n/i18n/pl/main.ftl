@@ -1,4 +1,4 @@
-# Wspólne teksty PhoeCord (polski).
+# Wspólne teksty Tsukcord (polski).
 # Każdy komunikat ma ten sam identyfikator i te same { $zmienne } co w ../en/main.ftl.
 
 plugin-enabled = Włączono wtyczkę { $name }.
@@ -23,18 +23,18 @@ lang-changed = Ustawiono język: { $language }.
 
 # CLI: setup, uninstall, paths
 cli-intro =
-    PhoeCord to lokalny mod do Discorda: uruchamia na tym komputerze małe proxy i zmienia to, co pokazuje Discord.
-    Większość osób potrzebuje instalatora (PhoeCord.app na Macu, instalator PhoeCord na Windowsie), a nie tego programu.
+    Tsukcord to lokalny mod do Discorda oparty na wcześniejszej pracy open source: uruchamia na tym komputerze małe proxy i zmienia to, co pokazuje Discord.
+    Większość osób potrzebuje instalatora Tsukcord, a nie tego programu.
 
     Polecenia wiersza poleceń:
-      phoecord setup     konfiguruje PhoeCord (certyfikat, autostart)
-      phoecord launch    uruchamia Discorda przez PhoeCord
-      phoecord run       uruchamia tylko proxy, w tym oknie
-      phoecord --help    wszystkie polecenia
+      tsukcord setup     konfiguruje Tsukcord (certyfikat, autostart)
+      tsukcord launch    uruchamia Discorda przez Tsukcord
+      tsukcord run       uruchamia tylko proxy, w tym oknie
+      tsukcord --help    wszystkie polecenia
 
-cli-setup-done = Gotowe. Zamknij Discorda całkowicie, a potem uruchom go poleceniem `phoecord launch`.
-cli-uninstall-done = PhoeCord został usunięty. Uruchom ponownie Discorda bez `phoecord launch`.
-cli-uninstall-incomplete = części kroków nie udało się cofnąć; zostają w install.log, uruchom ponownie `phoecord uninstall`
+cli-setup-done = Gotowe. Zamknij Discorda całkowicie, a potem uruchom go poleceniem `tsukcord launch`.
+cli-uninstall-done = Usunięto Tsukcord. Uruchom ponownie Discorda bez `tsukcord launch`.
+cli-uninstall-incomplete = części kroków nie udało się cofnąć; zostają w install.log, uruchom ponownie `tsukcord uninstall`
 cli-setup-steps = { $count ->
         [one] { $count } nowy krok instalacji zapisany w install.log
         [few] { $count } nowe kroki instalacji zapisane w install.log
@@ -66,16 +66,16 @@ cmd-untrust = Usuń lokalny CA z tych magazynów
 cmd-plugins = Wypisz wtyczki i to, czy są włączone
 cmd-enable = Włącz wtyczkę
 cmd-disable = Wyłącz wtyczkę
-cmd-toggle = Przełącz wtyczkę (np. `phoecord toggle fake_nitro`)
+cmd-toggle = Przełącz wtyczkę (np. `tsukcord toggle fake_nitro`)
 cmd-log = Pokaż najnowsze usunięte i edytowane wiadomości zapisane przez message_logger
-cmd-import-vencord = Włącz wtyczki PhoeCord odpowiadające twoim włączonym wtyczkom Vencord / Vesktop / Equicord
+cmd-import-vencord = Włącz wtyczki Tsukcord odpowiadające twoim włączonym wtyczkom Vencord / Vesktop / Equicord
 cmd-selftest = Sprawdź, czy wszystko działa z prawdziwym Discordem (bez logowania)
 cmd-paths = Wypisz, gdzie są konfiguracja, CA i dane wtyczek
 cli-arg-import-path = Ścieżka do settings.json Vencorda (wyszukiwana automatycznie, gdy pominięta)
 cli-import-none = nie znaleziono ustawień Vencorda, Vesktopa ani Equicorda; podaj je przez --path PLIK
 cli-import-found = Odczytywanie ustawień { $name }: { $path }
 cli-import-read = nie można odczytać { $path }
-cli-import-summary = Włączono: { $enabled }, już włączone: { $already }, wtyczki Vencorda bez odpowiednika w PhoeCord: { $unmatched }.
+cli-import-summary = Włączono: { $enabled }, już włączone: { $already }, wtyczki Vencorda bez odpowiednika w Tsukcord: { $unmatched }.
 cli-help-usage = Użycie:
 cli-help-commands = Polecenia
 cli-help-options = Opcje
@@ -86,16 +86,16 @@ cli-arg-lang = Język interfejsu: en, ru lub pl (domyślnie: `language` w config
 cli-arg-log-n = Ile wpisów pokazać (domyślnie 20)
 
 # CLI: run, launch
-cli-listening = PhoeCord nasłuchuje na { $listen } (wtyczki: { $plugins })
+cli-listening = Tsukcord nasłuchuje na { $listen } (wtyczki: { $plugins })
 cli-starting = uruchamianie { $program }
 cli-launcher-exited = launcher zakończył działanie ({ $status }); proxy nadal działa, Ctrl+C zatrzymuje
 cli-client-exited = Discord zakończył działanie ({ $status })
 cli-err-listen = nasłuchiwanie na { $listen }
 cli-err-start-discord = uruchamianie Discorda
 cli-err-also-inject-missing = { $path } (z --also-inject lub [phoenix] also_inject w config.toml) nie istnieje; Discord Phoenix nie został uruchomiony
-cli-err-no-discord-linux = nie znaleziono Discorda w PATH; podaj polecenie: phoecord launch -- /sciezka/do/discord
-cli-err-no-discord-windows = nie znaleziono Discorda w %LOCALAPPDATA%; podaj polecenie: phoecord launch -- C:\sciezka\do\Discord.exe
-cli-err-no-discord-macos = nie znaleziono Discorda w /Applications; podaj polecenie: phoecord launch -- /sciezka/do/Discord
+cli-err-no-discord-linux = nie znaleziono Discorda w PATH; podaj polecenie: tsukcord launch -- /sciezka/do/discord
+cli-err-no-discord-windows = nie znaleziono Discorda w %LOCALAPPDATA%; podaj polecenie: tsukcord launch -- C:\sciezka\do\Discord.exe
+cli-err-no-discord-macos = nie znaleziono Discorda w /Applications; podaj polecenie: tsukcord launch -- /sciezka/do/Discord
 cli-error-prefix = błąd
 cli-warning-prefix = ostrzeżenie
 
@@ -103,7 +103,7 @@ cli-warning-prefix = ostrzeżenie
 cli-plugin-on = wł.
 cli-plugin-off = wył.
 cli-plugins-vencord = (Vencord: { $name })
-cli-no-such-plugin = nie ma wtyczki o nazwie { $name } (zobacz `phoecord plugins`)
+cli-no-such-plugin = nie ma wtyczki o nazwie { $name } (zobacz `tsukcord plugins`)
 cli-plugin-state-on = { $name }: włączona
 cli-plugin-state-off = { $name }: wyłączona
 cli-gateway-note = (wtyczka bramy: zadziała, gdy Discord połączy się ponownie; robi to Ctrl+R w Discordzie)
@@ -119,7 +119,7 @@ plugin-desc-gif_paste = GIF wybrany w selektorze trafia do pola wiadomości zami
 plugin-desc-silent_typing = Twój wskaźnik pisania nigdy nie jest wysyłany
 plugin-desc-clear_urls = Usuwa parametry śledzące z wysyłanych linków
 plugin-desc-unindent = Usuwa wspólne wcięcie z wysyłanych bloków kodu
-plugin-desc-voice_messages = Nagraj wiadomość głosową lub wyślij plik .ogg jako wiadomość głosową poleceniem /phoecord voicemessage
+plugin-desc-voice_messages = Nagraj wiadomość głosową lub wyślij plik .ogg jako wiadomość głosową poleceniem /tsukcord voicemessage
 plugin-desc-voice_download = Pobieraj wiadomości głosowe z menu wiadomości
 plugin-desc-bigger_stream_preview = Otwiera duży podgląd transmisji z menu użytkownika (Phoenix)
 plugin-desc-message_click_actions = Przytrzymaj Backspace i kliknij, aby usunąć; kliknij dwukrotnie, aby edytować lub odpowiedzieć (Phoenix)
@@ -133,7 +133,7 @@ plugin-desc-force_owner_crown = Korona właściciela na liście członków na ka
 plugin-desc-pin_dms = Przypięte wiadomości prywatne na górze listy (Phoenix)
 plugin-desc-call_timer = Pokazuje, jak długo jesteś w rozmowie głosowej (Phoenix)
 plugin-desc-volume_booster = Głośność powyżej 200% w Phoenix; twoje konto nigdy nie wysyła więcej niż 200%
-plugin-desc-review_db = Czytaj recenzje, które ludzie zostawili użytkownikowi, poleceniem /phoecord reviews
+plugin-desc-review_db = Czytaj recenzje, które ludzie zostawili użytkownikowi, poleceniem /tsukcord reviews
 plugin-desc-translate = Tłumacz wiadomości, a opcjonalnie wszystko, co wysyłasz
 plugin-desc-dearrow = Mniej sensacyjne tytuły i miniatury w osadzeniach YouTube (DeArrow)
 plugin-desc-fix_images_quality = Wczytuje załączone obrazy w oryginalnej jakości
@@ -142,7 +142,7 @@ plugin-desc-gif_provider_switcher = Szukaj GIF-ów w Tenor lub Giphy zamiast Kli
 plugin-desc-gif_names = Nazwij swoje GIF-y, aby :nazwa: w wiadomości je wysyłała
 plugin-desc-server_list_indicators = Liczba znajomych online i serwerów pod Stroną główną na liście serwerów
 plugin-desc-friend_invites = Twórz, wyświetlaj i unieważniaj linki z zaproszeniem do znajomych za pomocą poleceń
-plugin-desc-petpet = Zrób GIF z głaskaniem awatara lub obrazka poleceniem /phoecord petpet
+plugin-desc-petpet = Zrób GIF z głaskaniem awatara lub obrazka poleceniem /tsukcord petpet
 plugin-desc-custom_commands = Własne fragmenty tekstu z argumentami, wysyłane poleceniem
 plugin-desc-spotify_share_commands = Udostępnij obecny utwór, album lub wykonawcę ze Spotify poleceniem
 plugin-desc-view_raw = Pokaż surowy JSON wiadomości, kanału, serwera, roli lub użytkownika
@@ -172,7 +172,7 @@ plugin-desc-permissions_viewer = Co mogą robić użytkownicy, kanały i role
 plugin-desc-unsuppress_embeds = Pokaż ponownie osadzenia wiadomości albo je ukryj
 plugin-desc-music_rich_presence = Rich Presence z tego, co scrobblujesz do Last.fm lub ListenBrainz
 plugin-desc-custom_rpc = Dodaj w pełni własne Rich Presence do swojego profilu
-plugin-desc-commands = Polecenie /phoecord: wtyczki, przełączanie
+plugin-desc-commands = Polecenie /tsukcord: wtyczki, przełączanie
 plugin-desc-i_love_spam = Nie ukrywaj wiadomości od „prawdopodobnych spamerów”
 plugin-desc-no_blocked_messages = Całkowicie ukrywa na czacie wszystkie wiadomości zablokowanych/ignorowanych
 plugin-desc-no_reply_mention = Domyślnie wyłącza wzmianki w odpowiedziach
@@ -284,7 +284,7 @@ cli-selftest-rest-timeout = ✗ REST: przekroczono limit czasu
 cli-selftest-gateway-ok = ✓ brama { $combo }: HELLO przeszło w obie strony (heartbeat { $ms } ms)
 cli-selftest-gateway-fail = ✗ brama { $combo }: { $reason }
 cli-selftest-gateway-timeout = ✗ brama { $combo }: przekroczono limit czasu
-cli-selftest-undecodable = ✗ ładunki bramy, których PhoeCord nie umiał zdekodować: { $count }
+cli-selftest-undecodable = ✗ ładunki bramy, których Tsukcord nie umiał zdekodować: { $count }
 cli-selftest-decoded = proxy zdekodowało ładunki: { $count }
 cli-selftest-failed = nieudane sprawdzenia: { $count }
 cli-selftest-passed = wszystkie sprawdzenia przeszły
@@ -301,24 +301,24 @@ terms-declined = Nie zaakceptowano warunków; nic nie zostało zainstalowane.
 cli-arg-accept-terms = Pomiń pytanie o warunki: TERMS.md jest przeczytany i zaakceptowany
 
 # Bug fixes 1.4.8
-cli-uninstall-stopped = zatrzymano  proxy PhoeCord (proces { $pid })
-cli-uninstall-stop-failed = nie udało się zatrzymać działającego proxy PhoeCord: { $why }
+cli-uninstall-stopped = zatrzymano proxy Tsukcord (proces { $pid })
+cli-uninstall-stop-failed = nie udało się zatrzymać działającego proxy Tsukcord: { $why }
 cli-arg-channel = Którego Discorda uruchomić: stable, ptb, canary lub phoenix (wymagane, gdy zainstalowano więcej niż jeden; Phoenix jest uruchamiany tylko wtedy, gdy zostanie wskazany)
 cli-err-channel-not-installed = Discord { $channel } nie jest zainstalowany
-cli-err-phoenix-not-installed = Discord Phoenix nie jest zainstalowany. Zainstaluj go poleceniem: phoecord phoenix install (lub w karcie Instalacja aplikacji PhoeCord). PhoeCord szuka go w %LOCALAPPDATA%\DiscordPhoenix\app; jeśli twój jest gdzie indziej: phoecord launch -- C:\sciezka\do\Discord.exe
+cli-err-phoenix-not-installed = Discord Phoenix nie jest zainstalowany. Zainstaluj go poleceniem: tsukcord phoenix install (lub w karcie Instalacja aplikacji Tsukcord). Tsukcord szuka go w %LOCALAPPDATA%\DiscordPhoenix\app; jeśli twój jest gdzie indziej: tsukcord launch -- C:\sciezka\do\Discord.exe
 cli-err-phoenix-build-missing = Kompilacji { $version } Discord Phoenix nie ma na tym komputerze, więc nic nie zostało uruchomione. Dostępne kompilacje: { $builds }. Podaj jedną z nich w --build albo --build latest dla najnowszej z wydania.
-cli-err-phoenix-client-missing = w { $dir } nie ma Discord Phoenix, więc nic nie zostało uruchomione. Podaj folder instalacji Phoenix lub kompilacji w DiscordPhoenix\phoecord-builds.
+cli-err-phoenix-client-missing = w { $dir } nie ma Discord Phoenix, więc nic nie zostało uruchomione. Podaj folder instalacji Phoenix lub kompilacji w DiscordPhoenix\tsukcord-builds.
 cli-err-phoenix-build-conflict = --client to kompilacja Discord Phoenix { $client }, a --build żąda { $build }; podaj tylko jedno z nich.
 cli-err-several-clients = zainstalowano kilka klientów Discorda, więc żaden nie jest wybierany za ciebie. Podaj --channel:
     { $list }
-cli-proxy-reused = Proxy PhoeCord (wersja { $version }) już działa na { $listen }; uruchamianie Discorda przez nie.
-cli-err-port-taken = { $listen } jest używany przez inny program, nie przez PhoeCord. Zamknij go lub zmień `listen` w config.toml.
-cli-arg-setup-channel = Dodaj do menu Start skrót uruchamiający tego Discorda przez PhoeCord: stable, ptb, canary lub phoenix (domyślnie: jedyny zainstalowany, z wyjątkiem Phoenix)
+cli-proxy-reused = Proxy Tsukcord (wersja { $version }) już działa na { $listen }; uruchamianie Discorda przez nie.
+cli-err-port-taken = { $listen } jest używany przez inny program, nie przez Tsukcord. Zamknij go lub zmień `listen` w config.toml.
+cli-arg-setup-channel = Dodaj do menu Start skrót uruchamiający tego Discorda przez Tsukcord: stable, ptb, canary lub phoenix (domyślnie: jedyny zainstalowany, z wyjątkiem Phoenix)
 cli-shortcut-created = dodano skrót „{ $name }”: { $path }
-cli-shortcut-unsupported = Brak skrótów w tym systemie; uruchamiaj Discorda poleceniem `phoecord launch --channel { $channel }`.
+cli-shortcut-unsupported = Brak skrótów w tym systemie; uruchamiaj Discorda poleceniem `tsukcord launch --channel { $channel }`.
 cli-shortcut-skipped = Nie dodano skrótu: { $why }
-cli-warn-ca-untrusted = Ostrzeżenie: lokalny CA ({ $path }) nie jest w magazynie zaufanych certyfikatów, więc Discord nie połączy się przez PhoeCord i może się ciągle restartować. Uruchom `phoecord trust` (lub `phoecord setup`), aby to naprawić.
-cli-err-phoenix-ca-untrusted = Discord nie został uruchomiony: przy tym uruchomieniu łączy się przez proxy PhoeCord, ale lokalny CA ({ $path }) nie jest w magazynie zaufanych certyfikatów, więc połączenie by się nie udało. Uruchom `phoecord trust` (lub `phoecord setup`), a potem uruchom ponownie.
+cli-warn-ca-untrusted = Ostrzeżenie: lokalny CA ({ $path }) nie jest w magazynie zaufanych certyfikatów, więc Discord nie połączy się przez Tsukcord i może się ciągle restartować. Uruchom `tsukcord trust` (lub `tsukcord setup`), aby to naprawić.
+cli-err-phoenix-ca-untrusted = Discord nie został uruchomiony: przy tym uruchomieniu łączy się przez proxy Tsukcord, ale lokalny CA ({ $path }) nie jest w magazynie zaufanych certyfikatów, więc połączenie by się nie udało. Uruchom `tsukcord trust` (lub `tsukcord setup`), a potem uruchom ponownie.
 
 # Installer window (1.4.3)
 gui-tab-install = Instalacja
@@ -326,34 +326,34 @@ gui-tab-plugins = Wtyczki
 gui-tab-settings = Ustawienia
 gui-tab-about = O programie
 gui-dry-run = Próba na sucho
-gui-proxy-running = PhoeCord działa
-gui-proxy-stopped = PhoeCord nie działa
+gui-proxy-running = Tsukcord działa
+gui-proxy-stopped = Tsukcord nie działa
 gui-proxy-port-taken = Port zajęty
-gui-proxy-tip = Lokalne proxy na { $listen }. Discord łączy się przez nie, gdy zostanie uruchomiony z PhoeCord.
+gui-proxy-tip = Lokalne proxy na { $listen }. Discord łączy się przez nie, gdy zostanie uruchomiony z Tsukcord.
 gui-client-stable = Discord
 gui-client-ptb = Discord PTB
 gui-client-canary = Discord Canary
 gui-client-phoenix = Discord Phoenix
 gui-version = Wersja { $version }
 gui-version-unknown = Nieznana wersja
-gui-state-on = PhoeCord włączony
+gui-state-on = Tsukcord włączony
 gui-state-off = Nie zainstalowano
 gui-tile-gate-only = Uruchamia się tylko z obejściem blokady dostępu: bez wtyczek
 gui-state-repair = Wymaga naprawy
 gui-install-title = Którego Discorda używasz?
-gui-install-title-on = PhoeCord jest zainstalowany
-gui-install-sub = PhoeCord działa obok Discorda i uruchamia go przez lokalne proxy. Wszystko możesz cofnąć jednym przyciskiem.
-gui-install-sub-on = Wybierz Discorda, aby otworzyć go z PhoeCord, albo dodaj PhoeCord do innego.
-gui-install-action = Zainstaluj PhoeCord
+gui-install-title-on = Tsukcord jest zainstalowany
+gui-install-sub = Tsukcord działa obok Discorda i uruchamia go przez lokalne proxy. Wszystko możesz cofnąć jednym przyciskiem.
+gui-install-sub-on = Wybierz Discorda, aby otworzyć go z Tsukcord, albo dodaj Tsukcord do innego.
+gui-install-action = Zainstaluj Tsukcord
 gui-open-action = Otwórz { $name }
 gui-add-action = Dodaj do { $name }
 gui-install-hint = Zajmuje kilka sekund. System może poprosić o potwierdzenie certyfikatu.
-gui-open-hint = Skrót w menu „(PhoeCord)” otwiera go w ten sam sposób.
+gui-open-hint = Skrót w menu „(Tsukcord)” otwiera go w ten sam sposób.
 gui-repair = Napraw
 gui-uninstall = Odinstaluj
-gui-repair-banner-title = PhoeCord wymaga naprawy
-gui-repair-banner = System przestał ufać certyfikatowi PhoeCord, więc Discord nie może się przez niego połączyć. Naprawa to rozwiąże.
-gui-missing-binary-title = Brakuje pliku PhoeCord
+gui-repair-banner-title = Tsukcord wymaga naprawy
+gui-repair-banner = System przestał ufać certyfikatowi Tsukcord, więc Discord nie może się przez niego połączyć. Naprawa to rozwiąże.
+gui-missing-binary-title = Brakuje pliku Tsukcord
 gui-missing-binary = Nie znaleziono głównego programu w { $path }. Pobierz ponownie całe wydanie i trzymaj wszystkie jego pliki w jednym folderze.
 gui-no-clients-title = Nie znaleziono Discorda
 gui-no-clients = Jeśli Discord jest zainstalowany gdzie indziej, wybierz jego folder. Jeśli nie, pobierz go, otwórz raz, a potem sprawdź ponownie.
@@ -363,12 +363,12 @@ gui-choose-folder-title = Wybierz folder, w którym zainstalowano Discorda
 gui-how-to-get-phoenix = Jak zdobyć Discord Phoenix
 gui-elsewhere = Discord zainstalowany gdzie indziej?
 gui-folder-no-discord = W { $path } nie ma Discorda. Wybierz folder, który zawiera samego Discorda.
-gui-folder-added = Dodano { $name }. Od teraz PhoeCord będzie szukać w tym folderze.
+gui-folder-added = Dodano { $name }. Od teraz Tsukcord będzie szukać w tym folderze.
 gui-folder-already-listed = { $name } z tego folderu jest już na liście. Nie trzeba go dodawać ponownie.
 gui-folder-save-failed = Nie udało się zapamiętać tego folderu: { $error }. Sprawdź, czy możesz zapisywać w folderze ustawień, i spróbuj ponownie.
 gui-check-again = Sprawdź ponownie
-gui-phoenix-blocked-title = macOS ukrywa Discord Phoenix przed PhoeCord
-gui-phoenix-blocked = macOS nie pozwala PhoeCord zajrzeć do folderu danych Discorda, a właśnie tam jest Discord Phoenix. Otwórz Prywatność i ochrona, wybierz Pełny dostęp do dysku, włącz PhoeCord, potem zamknij i otwórz PhoeCord ponownie. Albo kliknij Wybierz folder… poniżej i wskaż kopię aplikacji Phoenix.
+gui-phoenix-blocked-title = macOS ukrywa Discord Phoenix przed Tsukcord
+gui-phoenix-blocked = macOS nie pozwala Tsukcord zajrzeć do folderu danych Discorda, a właśnie tam jest Discord Phoenix. Otwórz Prywatność i ochrona, wybierz Pełny dostęp do dysku, włącz Tsukcord, potem zamknij i otwórz Tsukcord ponownie. Albo kliknij Wybierz folder… poniżej i wskaż kopię aplikacji Phoenix.
 gui-open-privacy = Otwórz Prywatność i ochronę
 gui-install-anyway = Zainstaluj bez Discorda
 gui-fact-adds-title = Co dodaje
@@ -376,8 +376,8 @@ gui-fact-adds = Certyfikat działający tylko dla stron samego Discorda, lokalne
 gui-fact-never-title = Czego nigdy nie robi
 gui-fact-never = Nie wysyła nigdzie twoich danych i nie zmienia plików samego Discorda.
 gui-progress-title = Instalowanie w { $name }
-gui-progress-title-plain = Instalowanie PhoeCord
-gui-progress-repair-title = Naprawianie PhoeCord
+gui-progress-title-plain = Instalowanie Tsukcord
+gui-progress-repair-title = Naprawianie Tsukcord
 gui-progress-failed-title = Instalacja została przerwana
 gui-progress-sub = Możesz dalej korzystać z komputera. To potrwa kilka sekund.
 gui-progress-failed-sub = Ukończone kroki pozostają zapisane, więc Odinstaluj nadal może je usunąć.
@@ -386,13 +386,13 @@ gui-phase-cert-sub = Utworzony na tym komputerze i zaufany. System może poprosi
 gui-phase-autostart = Uruchamianie przy logowaniu
 gui-phase-autostart-sub = Proxy uruchamia się razem z komputerem.
 gui-phase-shortcut = Skrót w menu
-gui-phase-shortcut-sub = Otwiera { $name } przez PhoeCord.
+gui-phase-shortcut-sub = Otwiera { $name } przez Tsukcord.
 gui-phase-shortcut-mac = Niepotrzebny w macOS: otwieraj Discorda z tego okna.
 gui-phase-shortcut-none = Pominięto: nie wybrano Discorda.
 gui-err-cert-title = Certyfikat nie został zaufany
 gui-err-cert = System odrzucił lub anulował certyfikat. Spróbuj ponownie i potwierdź systemowe okno. Jeśli okno się nie pojawia, uruchom ponownie komputer i spróbuj jeszcze raz.
 gui-err-autostart-title = Nie udało się ustawić uruchamiania przy logowaniu
-gui-err-autostart = PhoeCord nadal działa, gdy otwierasz Discorda z tego okna. Spróbuj ponownie; jeśli dalej się nie udaje, skopiuj szczegóły i zgłoś problem.
+gui-err-autostart = Tsukcord nadal działa, gdy otwierasz Discorda z tego okna. Spróbuj ponownie; jeśli dalej się nie udaje, skopiuj szczegóły i zgłoś problem.
 gui-err-shortcut-title = Nie udało się utworzyć skrótu
 gui-err-shortcut = Cała reszta jest zainstalowana. Otwórz Discorda z tego okna lub spróbuj ponownie.
 gui-err-generic-title = Coś poszło nie tak
@@ -401,21 +401,21 @@ gui-try-again = Spróbuj ponownie
 gui-copy-details = Kopiuj szczegóły
 gui-back = Wstecz
 gui-done = Gotowe
-gui-ready-title = PhoeCord jest gotowy
+gui-ready-title = Tsukcord jest gotowy
 gui-ready-title-repair = Naprawiono
-gui-ready-sub = Otwórz { $name } stąd lub skrótem „(PhoeCord)” w menu.
+gui-ready-sub = Otwórz { $name } stąd lub skrótem „(Tsukcord)” w menu.
 gui-ready-sub-plain = Otwórz Discorda z tego okna, gdy już będzie zainstalowany.
-gui-removing-title = Usuwanie PhoeCord
+gui-removing-title = Usuwanie Tsukcord
 gui-removing-sub = Zatrzymywanie proxy i cofanie każdego wykonanego kroku.
-gui-removed-title = PhoeCord został usunięty
-gui-removed-partly-title = PhoeCord został usunięty częściowo
+gui-removed-title = Tsukcord został usunięty
+gui-removed-partly-title = Tsukcord został usunięty częściowo
 gui-removed-sub = Usunięte elementy: { $count }. Twoje wtyczki i plik ustawień zostają; usuń folder danych ręcznie, jeśli ich nie chcesz.
 gui-removed-failed-title = Części kroków nie udało się cofnąć
 gui-removed-failed = Zostają zapisane, więc Odinstaluj może spróbować ponownie. Zamknij Discorda i spróbuj jeszcze raz.
-gui-uninstall-title = Odinstalować PhoeCord?
+gui-uninstall-title = Odinstalować Tsukcord?
 gui-uninstall-body = Zostanie usunięty certyfikat, proxy uruchamiane przy logowaniu i skróty dla każdego Discorda. Sam Discord, twoje wtyczki i ustawienia zostają.
 gui-uninstall-app-windows = Ta aplikacja pozostaje zainstalowana. Aby ją też usunąć, użyj Ustawienia → Aplikacje.
-gui-uninstall-app-macos = Ta aplikacja pozostaje zainstalowana. Aby ją też usunąć, przenieś PhoeCord z Aplikacji do Kosza.
+gui-uninstall-app-macos = Ta aplikacja pozostaje zainstalowana. Aby ją też usunąć, przenieś Tsukcord z Aplikacji do Kosza.
 gui-cancel = Anuluj
 gui-close = Zamknij
 gui-save = Zapisz
@@ -424,7 +424,7 @@ gui-plugins-sub = Włączaj i wyłączaj wtyczki albo dodaj nową z pliku lub li
 gui-plugins-from-file = Zainstaluj z pliku
 gui-plugins-from-link = Z linku
 gui-plugins-pick-title = Wybierz wtyczkę (.zip lub plugin.toml)
-gui-plugins-pick-filter = Wtyczka PhoeCord
+gui-plugins-pick-filter = Wtyczka Tsukcord
 gui-plugins-drop-hint = Albo upuść plik .zip lub folder wtyczki na to okno.
 gui-plugins-search = Szukaj wtyczek
 gui-plugins-yours = Dodane przez ciebie
@@ -439,7 +439,7 @@ gui-drop-title = Upuść, aby zainstalować wtyczkę
 gui-drop-body = Plik .zip lub folder z plugin.toml i plugin.wasm.
 gui-confirm-plugin-title = Zainstalować { $name }?
 gui-confirm-plugin-replaces = Zastępuje zainstalowaną wersję { $version }.
-gui-confirm-plugin-trust = Instaluj wtyczki tylko od osób, którym ufasz. PhoeCord ogranicza wtyczkę do tego, co jest tu wymienione.
+gui-confirm-plugin-trust = Instaluj wtyczki tylko od osób, którym ufasz. Tsukcord ogranicza wtyczkę do tego, co jest tu wymienione.
 gui-confirm-install = Zainstaluj
 gui-asks-sees = Będzie widzieć
 gui-asks-sees-nothing = Żadnych zdarzeń Discorda
@@ -461,25 +461,25 @@ gui-right-rest = Używać API Discorda jako ty: wysyłać, edytować i usuwać w
 gui-right-plugins = Widzieć i przełączać twoje inne wtyczki
 gui-right-data = Zapisywać pliki we własnym folderze
 gui-link-title = Instalacja z linku
-gui-link-sub = Wklej link https:// do pliku .zip wtyczki. PhoeCord przed instalacją pokaże, o co ona prosi.
+gui-link-sub = Wklej link https:// do pliku .zip wtyczki. Tsukcord przed instalacją pokaże, o co ona prosi.
 gui-link-label = Link
 gui-link-download = Pobierz
 gui-remove-title = Usunąć { $name }?
 gui-remove-body = Wtyczka i zapisane przez nią dane zostaną usunięte. Tego nie da się cofnąć.
 gui-remove = Usuń
-gui-pkg-err-not-package = To nie jest wtyczka PhoeCord. Wybierz plik .zip lub folder z plugin.toml i plugin.wasm.
+gui-pkg-err-not-package = To nie jest wtyczka Tsukcord. Wybierz plik .zip lub folder z plugin.toml i plugin.wasm.
 gui-pkg-err-no-wasm = Pakiet nie zawiera plugin.wasm. Poproś autora o pełny pakiet.
 gui-pkg-err-too-big = Wtyczka jest większa niż { $mb } MB. Sprawdź, czy wybrano właściwy plik.
 gui-pkg-err-unsafe = Archiwum próbuje zapisywać poza swoim folderem ({ $path }) i zostało odrzucone. Nie instaluj go.
 gui-pkg-err-manifest = Plik plugin.toml wtyczki jest błędny: { $why }. Poproś autora o poprawioną wersję.
-gui-pkg-err-broken = Kod wtyczki się nie wczytuje: { $why }. Poproś autora o wersję działającą z tą wersją PhoeCord.
+gui-pkg-err-broken = Kod wtyczki się nie wczytuje: { $why }. Poproś autora o wersję działającą z tą wersją Tsukcord.
 gui-pkg-err-https = Dozwolone są tylko linki https://.
 gui-pkg-err-download = Pobieranie nie powiodło się: { $why }. Sprawdź link i połączenie, a potem spróbuj ponownie.
 gui-pkg-err-io = Nie udało się zapisać pliku: { $why }. Sprawdź, czy folder nie jest otwarty gdzie indziej, i spróbuj ponownie.
-gui-toast-starting = Uruchamianie Discorda przez PhoeCord
+gui-toast-starting = Uruchamianie Discorda przez Tsukcord
 gui-start-failed-title = Discord się nie uruchomił
-gui-start-failed-body = PhoeCord zatrzymał się podczas uruchamiania. Komunikat:
-gui-start-failed-silent = PhoeCord zatrzymał się podczas uruchamiania i nie podał przyczyny.
+gui-start-failed-body = Tsukcord zatrzymał się podczas uruchamiania. Komunikat:
+gui-start-failed-silent = Tsukcord zatrzymał się podczas uruchamiania i nie podał przyczyny.
 gui-start-failed-log = Pełne wyjście: { $path }
 gui-open-log = Otwórz dziennik
 gui-open-failed = Nie udało się otworzyć: { $why }
@@ -487,16 +487,16 @@ gui-toast-plugin-installed = { $name } zainstalowano i włączono
 gui-toast-plugin-removed = Usunięto { $name }
 gui-toast-gateway = Ta wtyczka zacznie działać, gdy Discord połączy się ponownie. Jeśli nie, uruchom Discorda ponownie.
 gui-toast-copied = Skopiowano szczegóły
-gui-toast-wait = Poczekaj, aż PhoeCord skończy, a potem zamknij okno.
+gui-toast-wait = Poczekaj, aż Tsukcord skończy, a potem zamknij okno.
 gui-settings-title = Ustawienia
 gui-settings-lang = Język
-gui-settings-lang-hint = Dla tego okna i komunikatów PhoeCord.
+gui-settings-lang-hint = Dla tego okna i komunikatów Tsukcord.
 gui-settings-lang-system = Systemowy
 gui-settings-motion = Ruch
 gui-settings-motion-hint = Wyłącz animacje w tym oknie.
 gui-settings-motion-switch = Ogranicz ruch
 gui-settings-gate-only = Tylko obejście blokady dostępu
-gui-settings-gate-only-hint = Uruchamia Discord Phoenix wyłącznie z obejściem blokady dostępu: bez wtyczek i innych hooków PhoeCord. Tryb automatyczny robi tak na kompilacji Discorda, której PhoeCord jeszcze nie sprawdzono, więc nowa kompilacja zawsze się otworzy.
+gui-settings-gate-only-hint = Uruchamia Discord Phoenix wyłącznie z obejściem blokady dostępu: bez wtyczek i innych hooków Tsukcord. Tryb automatyczny robi tak na kompilacji Discorda, której Tsukcord jeszcze nie sprawdzono, więc nowa kompilacja zawsze się otworzy.
 gui-settings-gate-only-auto = Automatycznie
 gui-settings-gate-only-on = Zawsze
 gui-settings-gate-only-off = Nigdy
@@ -504,18 +504,17 @@ gui-settings-sounds = Dźwięki
 gui-settings-sounds-hint = Dźwięki kliknięcia, przełącznika i sukcesu w edytorze motywów.
 gui-settings-sounds-switch = Odtwarzaj dźwięki interfejsu
 gui-settings-upstream = Połączenie przez proxy
-gui-settings-upstream-hint = Dla użytkowników VPN lub zapret: PhoeCord wysyła swoje połączenia przez to proxy. Zostaw puste, aby łączyć się bezpośrednio.
+gui-settings-upstream-hint = Dla użytkowników VPN lub zapret: Tsukcord wysyła swoje połączenia przez to proxy. Zostaw puste, aby łączyć się bezpośrednio.
 gui-settings-upstream-label = Adres proxy
 gui-settings-upstream-saved = Zapisano. Nowe połączenia go używają.
 gui-settings-upstream-bad = Użyj socks5://host:port lub http://host:port.
 gui-settings-files = Pliki
-gui-settings-files-hint = Gdzie PhoeCord trzyma certyfikat, wtyczki i ustawienia.
+gui-settings-files-hint = Gdzie Tsukcord trzyma certyfikat, wtyczki i ustawienia.
 gui-settings-open-data = Otwórz folder danych
 gui-settings-open-config = Otwórz folder ustawień
 gui-about-version = Wersja { $version }
-gui-about-body = PhoeCord to otwartoźródłowy loader modów do Discorda napisany w Rust. Zmienia działanie Discorda przez lokalne proxy i wtyczki, bez ruszania plików Discorda.
-gui-about-source = Kod źródłowy
-gui-about-report = Zgłoś problem
+gui-about-body = Tsukcord to nieoficjalny loader modów dla klienta Phoenix Discorda, dodający lokalne proxy i obsługę wtyczek.
+gui-about-source = Oryginalne źródło
 gui-about-terms = Warunki korzystania
 gui-terms-title = Zanim zainstalujesz
 gui-terms-title-view = Warunki korzystania
@@ -523,8 +522,8 @@ gui-terms-sub = Wersja { $version }. Przeczytaj do końca, a potem zaakceptuj, a
 gui-terms-accept = Akceptuję
 gui-terms-quit = Wyjdź
 gui-terms-scroll = Przewiń do końca, aby zaakceptować
-gui-open-hint-mac = Otwieraj go za każdym razem z tego okna: macOS nie ma skrótu PhoeCord.
-gui-ready-sub-mac = Otwieraj { $name } z tego okna, kiedy chcesz go używać z PhoeCord.
+gui-open-hint-mac = Otwieraj go za każdym razem z tego okna: macOS nie ma skrótu Tsukcord.
+gui-ready-sub-mac = Otwieraj { $name } z tego okna, kiedy chcesz go używać z Tsukcord.
 
 ## Installer window: first start
 gui-onboard-step = Krok { $n } z { $total }
@@ -533,7 +532,7 @@ gui-onboard-next = Dalej
 gui-onboard-skip = Na razie pomiń
 gui-onboard-later = Nie teraz
 gui-onboard-start = Zaczynamy
-gui-onboard-welcome-title = Witaj w PhoeCord
+gui-onboard-welcome-title = Witaj w Tsukcord
 gui-onboard-welcome-sub = Loader modów do Discorda. Trzy rzeczy, które warto wiedzieć na start:
 gui-onboard-point-proxy-title = Działa obok Discorda
 gui-onboard-point-proxy = Małe lokalne proxy zmienia to, co Discord wysyła i odbiera. Pliki samego Discorda pozostają nietknięte.
@@ -541,11 +540,11 @@ gui-onboard-point-plugins-title = Ty wybierasz wtyczki
 gui-onboard-point-plugins = Dodawaj wtyczki z pliku lub linku. Zanim cokolwiek się zainstaluje, zobaczysz, co może robić.
 gui-onboard-point-undo-title = Jeden przycisk wszystko cofa
 gui-onboard-point-undo = Odinstalowanie usuwa certyfikat, proxy i skrót, nie zostawiając nic po sobie.
-gui-onboard-pick-sub = PhoeCord uruchamia tego Discorda przez swoje proxy. Kolejnego możesz dodać później.
+gui-onboard-pick-sub = Tsukcord uruchamia tego Discorda przez swoje proxy. Kolejnego możesz dodać później.
 gui-onboard-looking = Szukanie Discorda…
 gui-onboard-done-title = Wszystko gotowe
 gui-onboard-done-what = Co się stanie
-gui-onboard-done-sub = PhoeCord zostanie skonfigurowany dla { $name }. Zajmie to kilka sekund i możesz to cofnąć jednym przyciskiem.
+gui-onboard-done-sub = Tsukcord zostanie skonfigurowany dla { $name }. Zajmie to kilka sekund i możesz to cofnąć jednym przyciskiem.
 
 ## Installer window: credits
 gui-credits = Podziękowania
@@ -557,29 +556,29 @@ gui-credits-midnight = Motyw Midnight: Midnight autorstwa refact0r (MIT)
 cli-step-loader-wanted = włączenie loadera dla Discorda { $channel }
 cli-step-loader-copy = DLL loadera { $path }
 cli-kept-not-ours = zmieniony przez inny program, pozostawiony
-cli-arg-setup-loader = Zainstaluj też natywny loader (version.dll) w wybranym Discordzie; tylko Windows. Każde `phoecord launch` i autostart przywraca go po aktualizacji Discorda
+cli-arg-setup-loader = Zainstaluj też natywny loader (version.dll) w wybranym Discordzie; tylko Windows. Każde `tsukcord launch` i autostart przywraca go po aktualizacji Discorda
 cli-loader-installed = zainstalowano loader dla Discorda { $channel }: { $path }
 cli-loader-up-to-date = loader dla Discorda { $channel } jest już na miejscu: { $path }
-cli-loader-foreign = nie zainstalowano loadera dla Discorda { $channel }: { $path } należy do innego programu, więc PhoeCord go nie rusza. Usuń go lub zmień jego nazwę samodzielnie, jeśli chcesz mieć tam loader PhoeCord.
-cli-loader-source-missing = nie zainstalowano loadera dla Discorda { $channel }: brakuje { $path } (jest dostarczany obok programu phoecord)
+cli-loader-foreign = nie zainstalowano loadera dla Discorda { $channel }: { $path } należy do innego programu, więc Tsukcord go nie rusza. Usuń go lub zmień jego nazwę samodzielnie, jeśli chcesz mieć tam loader Tsukcord.
+cli-loader-source-missing = nie zainstalowano loadera dla Discorda { $channel }: brakuje { $path } (jest dostarczany obok programu tsukcord)
 cli-loader-no-build = nie zainstalowano loadera dla Discorda { $channel }: brak kompilacji app-x.y.z w { $path }
-cli-loader-injected = Discord { $channel } nie potrzebuje kopii loadera: `phoecord launch` wstrzykuje { $path }
-cli-loader-nothing-to-inject = loader niedostępny dla Discord Phoenix: brak pliku w { $beside } ani w { $installed } (`phoecord launch` go wstrzykuje)
+cli-loader-injected = Discord { $channel } nie potrzebuje kopii loadera: `tsukcord launch` wstrzykuje { $path }
+cli-loader-nothing-to-inject = loader niedostępny dla Discord Phoenix: brak pliku w { $beside } ani w { $installed } (`tsukcord launch` go wstrzykuje)
 cli-loader-failed = nie udało się umieścić loadera dla Discorda { $channel }: { $why }
 cli-loader-unsupported = Loader działa tylko w Windowsie; nic nie zostało zainstalowane.
 cli-loader-skipped = Nie zainstalowano loadera: { $why }
 cli-loader-check-failed = nie udało się sprawdzić loadera: { $why }
 
-# phoecord dev console (1.3.9)
+# tsukcord dev console (1.3.9)
 cmd-dev = Narzędzia dla autorów wtyczek
 cmd-dev-console = Podłącz się do działającego proxy: dzienniki wtyczek na żywo, zdarzenia, werdykty i czasy, z poleceniami do przełączania, przeładowania i odtwarzania
 cli-arg-dev-console-filter = Pokazuj tylko zdarzenia, których nazwa lub trasa zawiera ten tekst (na przykład MESSAGE_CREATE lub /channels)
 cli-arg-dev-console-plugin = Pokazuj tylko wpisy dziennika i zdarzenia tej wtyczki
-cli-dev-err-no-token = Brak tokenu deweloperskiego w { $path }. Najpierw uruchom proxy (`phoecord run`), a potem ponownie otwórz konsolę.
-cli-dev-err-connect = Nie udało się połączyć z proxy na { $listen }: { $why }. Czy `phoecord run` działa?
+cli-dev-err-no-token = Brak tokenu deweloperskiego w { $path }. Najpierw uruchom proxy (`tsukcord run`), a potem ponownie otwórz konsolę.
+cli-dev-err-connect = Nie udało się połączyć z proxy na { $listen }: { $why }. Czy `tsukcord run` działa?
 cli-dev-err-token = Proxy odrzuciło token deweloperski. Prawdopodobnie zostało uruchomione ponownie: otwórz konsolę jeszcze raz.
 cli-dev-err-status = Proxy odpowiedziało { $status }.
-cli-dev-attached = Podłączono do PhoeCord { $version } na { $listen }, wtyczki: { $count }. Wpisz `help`, aby zobaczyć polecenia, `quit`, aby wyjść.
+cli-dev-attached = Podłączono do Tsukcord { $version } na { $listen }, wtyczki: { $count }. Wpisz `help`, aby zobaczyć polecenia, `quit`, aby wyjść.
 cli-dev-detached = Proxy zamknęło połączenie.
 cli-dev-state-on = wł.
 cli-dev-state-off = wył.
@@ -607,7 +606,7 @@ cli-dev-help =
     plugin [id]                 pokazuj tylko tę wtyczkę (bez id: wszystkie)
     help, quit
 
-# phoecord dev watch (task 1.3.10)
+# tsukcord dev watch (task 1.3.10)
 cmd-dev-watch = Przebuduj wtyczkę, gdy zmienią się jej źródła, i przeładuj ją na gorąco w działającym proxy
 cli-arg-dev-watch-source = Folder źródeł wtyczki (z Cargo.toml i plugin.toml)
 cli-arg-dev-watch-plugins_dir = Instaluj do tego folderu zamiast do folderu wtyczek w folderze danych
@@ -620,10 +619,10 @@ dev-watching = Obserwowanie wtyczki { $id }; kompilacje są instalowane w { $pat
 dev-waiting = Oczekiwanie na zmiany (Ctrl+C zatrzymuje)
 dev-building = Kompilowanie dla wasm32-wasip2 ...
 dev-build-failed = kompilacja nie powiodła się: { $why }
-dev-installed = Zainstalowano (kompilacja { $build } ms, kopiowanie { $copy } ms); działający PhoeCord sam ją przeładuje
+dev-installed = Zainstalowano (kompilacja { $build } ms, kopiowanie { $copy } ms); działający Tsukcord sam ją przeładuje
 dev-install-failed = nie udało się zainstalować kompilacji: { $why }
 
-# phoecord dev inspect-pe (task 2.1.2)
+# tsukcord dev inspect-pe (task 2.1.2)
 cmd-dev-inspect-pe = Zbadaj plik wykonywalny PE (tylko odczyt): importowane DLL, ograniczenia wyszukiwania DLL, wywołania zwrotne TLS i układ sekcji
 cli-arg-dev-inspect-pe-file = Plik wykonywalny PE do zbadania (na przykład Discord.exe)
 cli-arg-dev-inspect-pe-functions = Wypisz nazwy importowanych funkcji każdej DLL, nie tylko ich liczbę
@@ -649,7 +648,7 @@ dev-pe-tls = Katalog TLS: { $present }, wywołania zwrotne: { $count } (RVA: { $
 dev-pe-sections = Sekcje ({ $count })
 dev-pe-sections-head =   nazwa      adr. wirt.  rozm. wirt.  offset surowy  rozm. sur.  flagi
 
-# phoecord dev record-fixtures (task 2.1.10)
+# tsukcord dev record-fixtures (task 2.1.10)
 cmd-dev-record-fixtures = Nagrywaj zdekodowane zdarzenia bramy jako dane testowe: proxy bez wtyczek, które zapisuje jeden plik na zdarzenie
 cli-arg-dev-record-fixtures-out = Folder poza jakimkolwiek repozytorium; pliki w nim zawierają dane osobowe, dopóki nie zostaną oczyszczone
 cli-arg-dev-record-fixtures-channel = Uruchom tego klienta Discorda przez nagrywające proxy (stable, ptb, canary, phoenix)
@@ -657,25 +656,25 @@ cli-arg-dev-record-fixtures-command = Albo uruchom przez nie ten program, np. pr
 dev-record-listening = Nagrywanie na { $listen } do { $path }. Użyj konta jednorazowego. Naciśnij Ctrl+C, gdy skończysz.
 dev-record-done = Nagrywanie zatrzymane. Pliki w { $path } zawierają dane osobowe: oczyść je, a potem usuń folder.
 dev-record-err-in-repo = folder nagrań musi być poza repozytorium git { $path }: nagrane pliki zawierają dane osobowe
-dev-record-err-port = { $listen } jest już używany; najpierw zatrzymaj działający PhoeCord (`phoecord stop`)
+dev-record-err-port = { $listen } jest już używany; najpierw zatrzymaj działający Tsukcord (`tsukcord stop`)
 
-# Launcher injection (2.1.7 prototype): `phoecord dev inject <exe>`.
+# Launcher injection (2.1.7 prototype): `tsukcord dev inject <exe>`.
 dev-inject-err-no-dll = nie znaleziono DLL loadera w { $path }
 dev-inject-err-no-exe = { $path } nie istnieje
 dev-inject-err-spawn = nie można uruchomić { $exe } w stanie wstrzymanym
 dev-inject-err-queue = nie można zakolejkować LoadLibraryW dla { $dll }
 dev-inject-err-resume = nie można wznowić wstrzymanego wątku
-dev-inject-err-windows-only = phoecord dev inject działa tylko w Windowsie
+dev-inject-err-windows-only = tsukcord dev inject działa tylko w Windowsie
 dev-inject-ok = wstrzyknięto do pid { $pid } w { $ms } ms
 
-# Plugin catalog (1.3.11): `phoecord install | update | remove | catalog`, and the Catalog list in the window.
+# Plugin catalog (1.3.11): `tsukcord install | update | remove | catalog`, and the Catalog list in the window.
 cmd-install = Zainstaluj wtyczkę z katalogu po id albo z linku https:// do pliku .zip
 cmd-update = Zaktualizuj wtyczki z katalogu, które mają nowszą wersję (wszystkie lub podaną)
 cmd-remove = Usuń zainstalowany pakiet wtyczki (`uninstall` cofa `setup`)
 cmd-catalog = Wypisz katalog wtyczek społeczności i to, co jest zainstalowane
-cli-arg-install-target = Id z katalogu (zobacz `phoecord catalog`), link https:// do pliku .zip lub ścieżka do pakietu
+cli-arg-install-target = Id z katalogu (zobacz `tsukcord catalog`), link https:// do pliku .zip lub ścieżka do pakietu
 cli-arg-update-id = Tylko ta wtyczka (domyślnie: każda wtyczka z katalogu, która ma aktualizację)
-cli-arg-remove-id = Id wtyczki (zobacz `phoecord plugins`)
+cli-arg-remove-id = Id wtyczki (zobacz `tsukcord plugins`)
 cli-arg-yes = Nie pytaj: to, o co prosi wtyczka, zostało przeczytane i zaakceptowane
 cli-cat-reading = Odczytywanie katalogu…
 cli-cat-failed = Nie udało się odczytać katalogu: { $why }
@@ -684,7 +683,7 @@ cli-cat-state-installed = zainstalowana
 cli-cat-state-update = aktualizacja { $from } -> { $to }
 cli-cat-state-new = niezainstalowana
 cli-cat-line = { $id }  { $version }  { $name }, autor: { $author }  [{ $state }]
-cli-cat-not-found = W katalogu nie ma wtyczki „{ $id }” (zobacz `phoecord catalog`).
+cli-cat-not-found = W katalogu nie ma wtyczki „{ $id }” (zobacz `tsukcord catalog`).
 cli-cat-err-hash = Pobrany plik nie pasuje do skrótu podanego w katalogu i został odrzucony. Nic nie zostało zainstalowane.
 cli-cat-err-mismatch = Pakiet nie jest tym, co podaje katalog: { $why }. Nic nie zostało zainstalowane.
 cli-cat-err-index = Katalog jest nieprawidłowy: { $why }.
@@ -697,18 +696,18 @@ cli-install-link-warning = Ten pakiet nie pochodzi z katalogu, więc nikt go nie
 cli-install-confirm = Zainstalować { $name }? [t/N]
 cli-install-declined = Nie zainstalowano.
 cli-install-needs-yes = Brak terminala, w którym można zapytać. Przeczytaj powyższe uprawnienia, a potem uruchom polecenie ponownie z --yes.
-cli-install-done = Zainstalowano i włączono { $name } { $version }. Działający PhoeCord sam ją wczyta.
-cli-update-done = Zaktualizowano { $name } do { $version }; jej dane i stan włączenia zostały zachowane. Działający PhoeCord sam ją wczyta.
+cli-install-done = Zainstalowano i włączono { $name } { $version }. Działający Tsukcord sam ją wczyta.
+cli-update-done = Zaktualizowano { $name } do { $version }; jej dane i stan włączenia zostały zachowane. Działający Tsukcord sam ją wczyta.
 cli-update-none = Wszystko zainstalowane z katalogu jest aktualne.
 cli-update-available = { $id }: { $from } -> { $to }
 cli-remove-done = Usunięto { $id }.
-cli-remove-missing = Nie ma zainstalowanego pakietu wtyczki o nazwie { $id } (zobacz `phoecord plugins`).
+cli-remove-missing = Nie ma zainstalowanego pakietu wtyczki o nazwie { $id } (zobacz `tsukcord plugins`).
 gui-plugins-browse = Przeglądaj katalog
 gui-plugins-vencord = Importuj z Vencorda
 gui-vencord-title = Import wtyczek z Vencorda
 gui-vencord-on = Włączone wtyczki ({ $count }): { $names }.
 gui-vencord-none-new = Nie ma nic nowego do włączenia (pasujące wtyczki, które już były włączone: { $already }).
-gui-vencord-missing = Niedostępne w PhoeCord: { $names } ({ $count }).
+gui-vencord-missing = Niedostępne w Tsukcord: { $names } ({ $count }).
 gui-vencord-restart = Uruchom ponownie Discorda, aby część z nich zaczęła działać.
 gui-vencord-not-found = Nie znaleziono na tym komputerze ustawień Vencorda, Equicorda ani Vesktopa. Możesz samodzielnie wybrać plik settings.json.
 gui-vencord-pick = Wybierz settings.json
@@ -732,7 +731,7 @@ gui-pkg-err-catalog-mismatch = Pakiet nie jest tym, co podaje katalog: { $why }.
 gui-pkg-err-index = Katalog jest nieprawidłowy: { $why }.
 gui-pkg-err-not-in-catalog = Tej wtyczki nie ma już w katalogu.
 
-# phoecord check (task 2.2.6)
+# tsukcord check (task 2.2.6)
 cmd-check = Sprawdź, które sygnatury kompilacji klienta znajdują się w jego pliku exe (tylko odczyt)
 cli-arg-check-exe = Plik wykonywalny klienta do sprawdzenia (na przykład Discord.exe)
 cli-arg-check-signatures = Folder z tabelami sygnatur, *.toml (domyślnie: signatures)
@@ -768,21 +767,21 @@ cli-sigs-failed = lokalizator strukturalny nie trafił w tę kompilację
 cli-sigs-layouts = Układy struktur odczytywane przez hooki:
 cli-sigs-table = Nazwy z tabeli sygnatur znalezione strukturalnie: { $found } z { $total }
 
-# phoecord signatures (task 2.2.10)
+# tsukcord signatures (task 2.2.10)
 cmd-signatures = Zaktualizuj pliki sygnatur odczytywane przez loader (hot-fix, Windows)
 cmd-signatures-install = Sprawdź pliki sygnatur (*.toml) i umieść je tam, skąd czyta je loader
 cli-arg-signatures-install-source = Plik sygnatur lub folder z plikami *.toml
 cmd-signatures-list = Pokaż pliki sygnatur, które odczytałby loader
-cmd-theme = Praca z motywami PhoeCord
+cmd-theme = Praca z motywami Tsukcord
 cmd-theme-import = Zamień motyw CSS Vencorda na theme.toml (przenoszone są tylko jego zmienne kolorów)
 cli-arg-theme-import-css = Motyw Vencorda (.css lub .theme.css)
 cli-arg-theme-import-out = Zapisz theme.toml tutaj (domyślnie: wypisz go)
 cli-arg-theme-import-name = Nazwa motywu (domyślnie: nazwa pliku)
 cli-theme-err-read = nie można odczytać { $path }
 cli-theme-err-write = nie można zapisać { $path }
-cli-theme-bad = Pominięto, to nie jest kolor, który PhoeCord odczytuje: { $what }
+cli-theme-bad = Pominięto, to nie jest kolor, który Tsukcord odczytuje: { $what }
 cli-theme-unsupported = Brak tokenu palety Phoenix dla: { $list }
-cli-theme-none = Plik nie zawiera żadnego koloru, którego PhoeCord może użyć
+cli-theme-none = Plik nie zawiera żadnego koloru, którego Tsukcord może użyć
 cli-theme-written = Zapisano { $path } (kolory: { $count })
 cli-signatures-unsupported = pliki sygnatur są używane tylko przez loader w Windowsie
 cli-signatures-added = Dodano { $path } (kompilacje: { $builds })
@@ -796,49 +795,49 @@ cli-signatures-builtin-replaced = wbudowane: kompilacja { $build }, sygnatury: {
 cli-signatures-hotfix = hot-fix { $file }: { $builds }
 cli-signatures-broken = { $file }: pominięty przez loader: { $why }
 
-# phoecord upgrade / stop (task 2.4.5)
-cmd-stop = Zatrzymaj działające proxy PhoeCord tej instalacji
-cmd-upgrade = Sprawdź teraz, czy jest nowe wydanie PhoeCord, i pobierz je (zostanie zainstalowane przy następnym uruchomieniu)
-cli-stop-none = Żadne proxy PhoeCord nie działa
-cli-upgrade-applied = Zaktualizowano PhoeCord z { $from } do { $to }
-cli-upgrade-installing = Instalowanie PhoeCord { $version }; proxy uruchomi się ponownie po zakończeniu
-cli-upgrade-installing-launch = Instalowanie PhoeCord { $version }; Discord uruchomi się po zakończeniu
-cli-upgrade-later-client-running = PhoeCord { $version } został pobrany; zainstaluje się, gdy żaden Discord nie będzie działać
+# tsukcord upgrade / stop (task 2.4.5)
+cmd-stop = Zatrzymaj działające proxy Tsukcord tej instalacji
+cmd-upgrade = Sprawdź teraz, czy jest nowe wydanie Tsukcord, i pobierz je (zostanie zainstalowane przy następnym uruchomieniu)
+cli-stop-none = Żadne proxy Tsukcord nie działa
+cli-upgrade-applied = Zaktualizowano Tsukcord z { $from } do { $to }
+cli-upgrade-installing = Instalowanie Tsukcord { $version }; proxy uruchomi się ponownie po zakończeniu
+cli-upgrade-installing-launch = Instalowanie Tsukcord { $version }; Discord uruchomi się po zakończeniu
+cli-upgrade-later-client-running = Tsukcord { $version } został pobrany; zainstaluje się, gdy żaden Discord nie będzie działać
 cli-resume-launch-none = Nie ma czego uruchomić: żadne uruchomienie nie czeka na aktualizację
 cli-upgrade-failed = Nie udało się zainstalować aktualizacji: { $why }
-cli-upgrade-use-window = PhoeCord { $version } został pobrany. Otwórz okno PhoeCord, aby go zainstalować (poprosi o hasło)
-cli-upgrade-up-to-date = PhoeCord { $version } to najnowsze wydanie
-cli-upgrade-ready = PhoeCord { $version } został pobrany i sprawdzony z SHA256SUMS. Zostanie zainstalowany przy następnym uruchomieniu Discorda przez PhoeCord, gdy żaden Discord nie działa, albo gdy uruchomi się okno PhoeCord lub `phoecord run`
+cli-upgrade-use-window = Tsukcord { $version } został pobrany. Otwórz okno Tsukcord, aby go zainstalować (poprosi o hasło)
+cli-upgrade-up-to-date = Tsukcord { $version } to najnowsze wydanie
+cli-upgrade-ready = Tsukcord { $version } został pobrany i sprawdzony z SHA256SUMS. Zostanie zainstalowany przy następnym uruchomieniu Discorda przez Tsukcord, gdy żaden Discord nie działa, albo gdy uruchomi się okno Tsukcord lub `tsukcord run`
 cli-upgrade-auto-off = Automatyczne aktualizacje są wyłączone (`[update] auto = false` w config.toml), więc aktualizacja czeka, aż je włączysz lub zainstalujesz ją samodzielnie
-cli-upgrade-manual = Wyszedł PhoeCord { $version }. Ta kopia nie aktualizuje się automatycznie; pobierz go z { $page }
+cli-upgrade-manual = Wyszedł Tsukcord { $version }. Ta kopia nie aktualizuje się automatycznie; pobierz go z { $page }
 cli-upgrade-refused = aktualizacja została odrzucona: { $why }
 cli-upgrade-check-failed = sprawdzanie aktualizacji nie powiodło się: { $why }
 
-# Updates of PhoeCord itself (task 2.4.5)
+# Updates of Tsukcord itself (task 2.4.5)
 gui-settings-update = Aktualizacje
-gui-settings-update-hint = PhoeCord raz na godzinę sprawdza na GitHubie, czy jest nowe wydanie, pobiera je, sprawdza z SHA256SUMS wydania i instaluje przy następnym otwarciu tego okna. „Sprawdź aktualizacje” robi to samo od razu. Sprawdzanie ujawnia GitHubowi twój adres IP.
+gui-settings-update-hint = Automatyczne aktualizacje Tsukcord są wyłączone: ta kompilacja nie ma klucza do podpisywania wydań. Nie zostanie wykonane sprawdzanie ani pobieranie aktualizacji.
 gui-settings-update-check = Sprawdź aktualizacje
 gui-settings-update-checking = Sprawdzanie…
-gui-settings-update-uptodate = PhoeCord jest aktualny ({ $version }).
-gui-settings-update-available = Dostępny jest PhoeCord { $version }.
+gui-settings-update-uptodate = Tsukcord jest aktualny ({ $version }).
+gui-settings-update-available = Dostępny jest Tsukcord { $version }.
 gui-settings-update-now = Zaktualizuj teraz
-gui-settings-update-portable = PhoeCord Portable jest aktualizowany przez swój launcher, nie z tego okna.
-gui-portable-note = Tryb przenośny: PhoeCord nic nie zapisuje na tym komputerze, więc ta opcja jest wyłączona. Otwieraj Discorda z tego okna lub z launchera PhoeCord Portable.
+gui-settings-update-portable = Aktualizacje Tsukcord są wyłączone w tej kompilacji, ponieważ nie ma klucza do podpisywania wydań.
+gui-portable-note = Tryb przenośny: Tsukcord nic nie zapisuje na tym komputerze, więc ta opcja jest wyłączona. Otwieraj Discorda z tego okna lub z launchera Tsukcord Portable.
 gui-settings-update-check-failed = Sprawdzanie nie powiodło się: { $why }
 gui-settings-update-switch = Instaluj aktualizacje automatycznie
-gui-settings-update-version = To jest PhoeCord { $version }.
-gui-settings-update-manual = Wyszedł PhoeCord { $version }. Ta kopia nie aktualizuje się automatycznie: { $page }
-gui-update-applied = Zaktualizowano PhoeCord z { $from } do { $to }.
+gui-settings-update-version = To jest Tsukcord { $version }.
+gui-settings-update-manual = Wyszedł Tsukcord { $version }. Ta kopia nie aktualizuje się automatycznie: { $page }
+gui-update-applied = Zaktualizowano Tsukcord z { $from } do { $to }.
 gui-update-failed = Nie udało się zainstalować aktualizacji: { $why }
-gui-update-ready = PhoeCord { $version } został pobrany. Zainstaluje się przy następnym otwarciu tego okna.
-gui-update-manual = Wyszedł PhoeCord { $version }. Zobacz Ustawienia.
-gui-splash-updating = Aktualizowanie PhoeCord do { $version }…
-gui-splash-preparing = Przygotowujemy PhoeCord do pierwszego startu…
+gui-update-ready = Tsukcord { $version } został pobrany. Zainstaluje się przy następnym otwarciu tego okna.
+gui-update-manual = Wyszedł Tsukcord { $version }. Zobacz Ustawienia.
+gui-splash-updating = Aktualizowanie Tsukcord do { $version }…
+gui-splash-preparing = Przygotowujemy Tsukcord do pierwszego startu…
 gui-splash-failed = Aktualizacja się nie zainstalowała. Discord i tak zostanie uruchomiony.
 
 ## The supported Discord build (2.4.22)
 gui-dbuild-here-title = Kompilacje na tym komputerze
-gui-dbuild-here-hint = Kompilacje jednego wydania współdzielą folder danych, więc nowa kompilacja nie wymaga ponownego logowania. „Otwórz Discorda” i phoecord launch podążają za wydaniem powyżej, chyba że jedna kompilacja jest domyślna; Uruchom otwiera dowolną z nich (najpierw zamknij działającą).
+gui-dbuild-here-hint = Kompilacje jednego wydania współdzielą folder danych, więc nowa kompilacja nie wymaga ponownego logowania. „Otwórz Discorda” uruchamia wydanie powyżej, chyba że domyślna jest jedna kompilacja; Uruchom otwiera dowolną z nich (najpierw zamknij działającą).
 gui-dbuild-here-installed = Zainstalowana: { $version }
 gui-dbuild-here-beside = Zachowana obok: { $version }
 gui-dbuild-here-start = Uruchom
@@ -852,17 +851,17 @@ gui-dbuild-latest-failed = { $channel }: nie odczytano ({ $why })
 gui-dbuild-channel-stable = Stable
 gui-dbuild-channel-canary = Canary
 gui-phoenix-early-title = Masz wczesny dostęp do Phoenix?
-gui-phoenix-early-hint = Otwórz Discorda, potem Ustawienia użytkownika, Phoenix, Przełącz na Phoenix. Discord uruchomi się ponownie w Phoenix. Następnie uruchamiaj Discorda skrótem Discord Phoenix (PhoeCord) albo kliknij tu Sprawdź ponownie i Otwórz.
+gui-phoenix-early-hint = Otwórz Discorda, potem Ustawienia użytkownika, Phoenix, Przełącz na Phoenix. Discord uruchomi się ponownie w Phoenix. Następnie uruchamiaj Discorda skrótem Discord Phoenix (Tsukcord) albo kliknij tu Sprawdź ponownie i Otwórz.
 gui-client-phoenix-elsewhere = Discord Phoenix (zainstalowany gdzie indziej)
-gui-phoenix-install-title = Nie masz strony Phoenix w ustawieniach? Zainstaluj go z PhoeCord
-gui-phoenix-install-hint = Na tym komputerze nie ma Discord Phoenix. PhoeCord pobiera oficjalny pakiet Discorda, sprawdza jego SHA-256, instaluje go tam, gdzie zrobiłby to Discord, i dodaje skróty otwierające go przez PhoeCord.
+gui-phoenix-install-title = Nie masz strony Phoenix w ustawieniach? Zainstaluj go z Tsukcord
+gui-phoenix-install-hint = Na tym komputerze nie ma Discord Phoenix. Tsukcord pobiera oficjalny pakiet Discorda, sprawdza jego SHA-256, instaluje go tam, gdzie zrobiłby to Discord, i dodaje skróty otwierające go przez Tsukcord.
 gui-phoenix-install-action = Zainstaluj Discord Phoenix { $channel }
 gui-dbuild-title = Kompilacja Discorda
 gui-dbuild-pill-newest = Aktualna
-gui-dbuild-development = Zainstalowany Discord to kompilacja Development, której PhoeCord już nie obsługuje. Użyj Stable.
+gui-dbuild-development = Zainstalowany Discord to kompilacja Development, której Tsukcord już nie obsługuje. Użyj Stable.
 gui-dbuild-starts = Otwórz Discorda uruchamia { $version }.
-gui-dbuild-held-back = Nowsza { $new } nie przeszła sprawdzenia PhoeCord, więc czeka.
-gui-dbuild-gate-only = Ta kompilacja nie przeszła sprawdzenia PhoeCord: uruchamia się tylko z obejściem blokady dostępu.
+gui-dbuild-held-back = Nowsza { $new } nie przeszła sprawdzenia Tsukcord, więc czeka.
+gui-dbuild-gate-only = Ta kompilacja nie przeszła sprawdzenia Tsukcord: uruchamia się tylko z obejściem blokady dostępu.
 gui-dbuild-none = Na tym komputerze nie ma jeszcze kompilacji { $channel }. Zostanie pobrana tutaj albo sama, gdy otworzysz Discorda.
 gui-dbuild-pinned = Jedna kompilacja jest domyślna, więc nowe nie są używane. Wybierz wydanie powyżej, aby znów za nim podążać.
 gui-dbuild-update = Zaktualizuj do { $channel } { $version } ({ $mb } MB)
@@ -877,70 +876,70 @@ gui-dbuild-progress-a11y = Pobieranie Discorda: { $pct } %
 gui-dbuild-cancel = Anuluj
 gui-dbuild-unpacking = Rozmiar i SHA-256 zgadzają się z pakietem Discorda. Rozpakowywanie…
 gui-dbuild-err-network = Nie udało się połączyć z serwerem pobierania Discorda. Spróbuj ponownie: pobieranie wznowi się od miejsca przerwania.
-gui-dbuild-err-hash = Pobrany plik nie jest pakietem, którego oczekuje PhoeCord, więc został usunięty. Spróbuj ponownie.
+gui-dbuild-err-hash = Pobrany plik nie jest pakietem, którego oczekuje Tsukcord, więc został usunięty. Spróbuj ponownie.
 gui-dbuild-err-disk = Za mało miejsca na dysku. Pobieranie i jego pliki potrzebują około { $mb } MB wolnego miejsca.
 gui-dbuild-err-server = Serwer Discorda wysłał nieoczekiwaną odpowiedź. Spróbuj ponownie później.
-gui-dbuild-err-refused = Lista obsługiwanych kompilacji wskazuje pakiet, którego PhoeCord nie akceptuje. Zaktualizuj PhoeCord.
+gui-dbuild-err-refused = Lista obsługiwanych kompilacji wskazuje pakiet, którego Tsukcord nie akceptuje. Zaktualizuj Tsukcord.
 gui-dbuild-err-other = Nie udało się przygotować pobierania: { $why }
-# Phoenix transport choice (task 2.2.8): `phoecord launch --channel phoenix [--transport ...]`
+# Phoenix transport choice (task 2.2.8): `tsukcord launch --channel phoenix [--transport ...]`
 cli-arg-transport = Jak Discord Phoenix przesyła ruch: auto (domyślnie: w procesie, gdy sprawdzenie znajdzie każdy hook, w przeciwnym razie przez proxy), proxy lub in-process; nadpisuje [phoenix] transport w config.toml
 cli-arg-build = Którą kompilację Discord Phoenix uruchomić: latest (pobierz najnowszą kompilację wydania, potem ją uruchom), installed lub wersję zachowaną obok zainstalowanej (nadpisuje [phoenix] build w config.toml)
 cmd-phoenix = Discord Phoenix na tym komputerze
-cmd-phoenix-install = Zainstaluj Discord Phoenix na komputerze, który go nie ma, ze skrótami przez PhoeCord
+cmd-phoenix-install = Zainstaluj Discord Phoenix na komputerze, który go nie ma, ze skrótami przez Tsukcord
 cli-arg-phoenix-install-release = stable (domyślnie) lub canary
-cli-arg-phoenix-install-accept_terms = Zaakceptuj warunki PhoeCord bez pytania
+cli-arg-phoenix-install-accept_terms = Zaakceptuj warunki Tsukcord bez pytania
 cli-phoenix-install-there = Discord Phoenix jest już zainstalowany w { $path }
-cli-phoenix-installed = Discord Phoenix { $version } jest zainstalowany w { $path }. Otwieraj go skrótem „Discord Phoenix (PhoeCord)” lub poleceniem: phoecord launch --channel phoenix
+cli-phoenix-installed = Discord Phoenix { $version } jest zainstalowany w { $path }. Otwieraj go skrótem „Discord Phoenix (Tsukcord)” lub poleceniem: tsukcord launch --channel phoenix
 cli-arg-release = Za którym wydaniem Discord Phoenix podążać: stable (domyślnie) lub canary; nadpisuje [phoenix] release w config.toml
 cmd-phoenix-update = Pobierz najnowszą kompilację wydania Discord Phoenix na następne uruchomienie
-cmd-resume-launch = Uruchom Discorda tak, jak prosiło uruchomienie, które przekazało sterowanie aktualizacji PhoeCord (uruchamia to instalator)
+cmd-resume-launch = Uruchom Discorda tak, jak prosiło uruchomienie, które przekazało sterowanie aktualizacji Tsukcord (uruchamia to instalator)
 cli-phoenix-update-downloading = Discord Phoenix: pobieranie najnowszej kompilacji { $release } ({ $pct }%)
 cli-phoenix-update-done = Discord Phoenix: kompilacja { $release } { $version } pobrana i sprawdzona z SHA-256 Discorda
 cli-phoenix-update-current = Discord Phoenix: { $release } ma już najnowszą kompilację, { $version }
 cli-phoenix-update-busy = Discord Phoenix: trwa inne pobieranie
 cli-phoenix-update-failed = Ostrzeżenie: nie udało się pobrać najnowszej kompilacji Discord Phoenix { $release }: { $why }
 cli-phoenix-none-of-release = Discord Phoenix: brak kompilacji { $release } na tym komputerze; uruchamianie zainstalowanej kompilacji
-cli-phoenix-held-back = Discord Phoenix: kompilacja { $new } nie przeszła sprawdzenia PhoeCord, pozostaje { $version }
-cli-phoenix-newest-gate-only = Discord Phoenix: kompilacja { $version } nie przeszła sprawdzenia PhoeCord i nie ma wcześniejszej, która by przeszła, więc uruchamia się tylko z obejściem blokady dostępu
-cli-phoenix-development = Discord Phoenix Development nie jest już obsługiwany: PhoeCord podąża teraz za Stable. Zaloguj się tam raz; kompilacja Development i jej dane zostają na tym komputerze
+cli-phoenix-held-back = Discord Phoenix: kompilacja { $new } nie przeszła sprawdzenia Tsukcord, pozostaje { $version }
+cli-phoenix-newest-gate-only = Discord Phoenix: kompilacja { $version } nie przeszła sprawdzenia Tsukcord i nie ma wcześniejszej, która by przeszła, więc uruchamia się tylko z obejściem blokady dostępu
+cli-phoenix-development = Discord Phoenix Development nie jest już obsługiwany: Tsukcord podąża teraz za Stable. Zaloguj się tam raz; kompilacja Development i jej dane zostają na tym komputerze
 cli-phoenix-build = Discord Phoenix: uruchamianie kompilacji { $version }, zachowanej obok zainstalowanej
 cli-phoenix-build-missing = Discord Phoenix: kompilacja { $version } nie jest (już) zachowana obok zainstalowanej; podążanie za wydaniem
-cli-arg-gate-only = Uruchom Discord Phoenix tylko z obejściem blokady dostępu: bez innych hooków, wtyczek i proxy (wybierane też samo na kompilacji Discorda, dla której PhoeCord nie ma tabeli sygnatur)
-cli-arg-full = Uruchom Discord Phoenix ze wszystkimi hookami, nawet na kompilacji Discorda, dla której PhoeCord nie ma tabeli sygnatur
+cli-arg-gate-only = Uruchom Discord Phoenix tylko z obejściem blokady dostępu: bez innych hooków, wtyczek i proxy (wybierane też samo na kompilacji Discorda, dla której Tsukcord nie ma tabeli sygnatur)
+cli-arg-full = Uruchom Discord Phoenix ze wszystkimi hookami, nawet na kompilacji Discorda, dla której Tsukcord nie ma tabeli sygnatur
 cli-phoenix-data-restored = Discord Phoenix: przywrócono { $files }, które kompilacja Discorda 2.0.x przeniosła do %APPDATA%\DiscordPhoenix, więc ta kompilacja uruchamia się zalogowana
 cli-phoenix-data-restore-failed = Discord Phoenix: nie udało się przywrócić plików konta przeniesionych przez kompilację Discorda 2.0.x ({ $why }); ta kompilacja może uruchomić się wylogowana
 cli-phoenix-gate-only = Discord Phoenix: tylko obejście blokady dostępu i nic więcej
-cli-phoenix-gate-only-unchecked = Discord Phoenix: kompilacja { $version } nie ma jeszcze tabeli sygnatur PhoeCord, więc uruchamia się tylko z obejściem blokady dostępu (bez wtyczek). Uruchom z --full, aby mimo to spróbować wszystkich hooków
+cli-phoenix-gate-only-unchecked = Discord Phoenix: kompilacja { $version } nie ma jeszcze tabeli sygnatur Tsukcord, więc uruchamia się tylko z obejściem blokady dostępu (bez wtyczek). Uruchom z --full, aby mimo to spróbować wszystkich hooków
 cli-phoenix-in-process = Discord Phoenix: w procesie, bez proxy ({ $why })
-cli-phoenix-proxy = Discord Phoenix: przez proxy PhoeCord ({ $why })
+cli-phoenix-proxy = Discord Phoenix: przez proxy Tsukcord ({ $why })
 cli-phoenix-missing = ; nie znaleziono: { $list }
 cli-phoenix-why-forced = ustawione przez --transport lub [phoenix] transport
 cli-phoenix-why-not-windows = tryb w procesie działa tylko w Windowsie
-cli-phoenix-why-no-loader = brak loadera w { $path }, więc klient uruchamia się bez niego (skopiuj tam `phoecord_loader.dll` z `cargo build -p phoecord-loader --release` jako `version.dll` albo uruchom zainstalowany PhoeCord)
+cli-phoenix-why-no-loader = brak loadera w { $path }, więc klient uruchamia się bez niego (zbuduj i zainstaluj Tsukcord ze źródeł albo uruchom zainstalowany Tsukcord)
 cli-phoenix-why-no-signatures = brak folderu sygnatur
 cli-phoenix-why-check-failed = sprawdzenie nie powiodło się: { $why }
 cli-phoenix-why-marked-failed = hook zawiódł we wcześniejszej sesji tej kompilacji; aktualizacja sygnatur to znosi
 cli-phoenix-why-cached = sprawdzone przy wcześniejszym uruchomieniu tej kompilacji
 cli-phoenix-why-checked = sprawdzono tę kompilację teraz
 cli-phoenix-cache-failed = Ostrzeżenie: nie udało się zapisać sprawdzenia Phoenix ({ $why }); następne uruchomienie sprawdzi ponownie
-cli-discord-build-installed = Zainstalowano obsługiwaną kompilację Discorda { $version } pobraną przez PhoeCord
-cli-discord-build-running = Pobrana kompilacja Discorda { $version } czeka: Discord działa. Zamknij go, a potem otwórz przez PhoeCord
+cli-discord-build-installed = Zainstalowano obsługiwaną kompilację Discorda { $version } pobraną przez Tsukcord
+cli-discord-build-running = Pobrana kompilacja Discorda { $version } czeka: Discord działa. Zamknij go, a potem otwórz przez Tsukcord
 cli-discord-build-failed = Ostrzeżenie: nie udało się zainstalować pobranej kompilacji Discorda ({ $why }); uruchamianie zainstalowanej kompilacji
 cli-phoenix-started = Uruchomiono Discord Phoenix (proces { $pid }) z loaderem { $dll }
 cli-phoenix-linux-no-gate = Discord Phoenix (Linux): tryb z samym obejściem blokady tu nie dotyczy (Phoenix na Linuksie nie ma blokady dostępu); uruchamianie ze wszystkimi hookami loadera
-cli-phoenix-linux-proxy = Discord Phoenix (Linux): przez proxy, z wstępnie załadowanym loaderem PhoeCord
-cli-phoenix-linux-in-process = Discord Phoenix (Linux): wybrano tryb w procesie, ale loader nie potrafi jeszcze uruchomić łańcucha wtyczek na Linuksie: ruch tego uruchomienia nie przechodzi przez PhoeCord (użyj --transport proxy)
+cli-phoenix-linux-proxy = Discord Phoenix (Linux): przez proxy, z wstępnie załadowanym loaderem Tsukcord
+cli-phoenix-linux-in-process = Discord Phoenix (Linux): wybrano tryb w procesie, ale loader nie potrafi jeszcze uruchomić łańcucha wtyczek na Linuksie: ruch tego uruchomienia nie przechodzi przez Tsukcord (użyj --transport proxy)
 cli-phoenix-linux-no-loader = Discord Phoenix (Linux): brak loadera w { $path }; uruchomiono przez proxy bez niego
 cli-phoenix-linux-locate-failed = Discord Phoenix (Linux): nie zlokalizowano celów hooków: { $why }
-cli-phoenix-mac-proxy = Discord Phoenix (macOS): tylko przez proxy PhoeCord; działają wtyczki, które przetwarzają ruch Discorda, a te, które rysują w oknie Discorda, nie są jeszcze dostępne na macOS
-cli-phoenix-mac-no-gate = Discord Phoenix (macOS): obejście blokady dostępu wymaga loadera PhoeCord, którego macOS jeszcze nie ma; uruchamianie przez proxy, a jeśli twoje konto nie ma dostępu, pojawi się ekran blokady Discorda
-cli-err-phoenix-mac-ca-untrusted = Nie uruchomiono Discorda: łączy się przez proxy PhoeCord, ale macOS nie ufa lokalnemu CA PhoeCord ({ $path }), więc nie mógł się połączyć. Uruchom `phoecord trust` w Terminalu i wpisz hasło do Maca, gdy macOS o nie poprosi, a potem uruchom ponownie.
+cli-phoenix-mac-proxy = Discord Phoenix (macOS): tylko przez proxy Tsukcord; działają wtyczki, które przetwarzają ruch Discorda, a te, które rysują w oknie Discorda, nie są jeszcze dostępne na macOS
+cli-phoenix-mac-no-gate = Discord Phoenix (macOS): obejście blokady dostępu wymaga loadera Tsukcord, którego macOS jeszcze nie ma; uruchamianie przez proxy, a jeśli twoje konto nie ma dostępu, pojawi się ekran blokady Discorda
+cli-err-phoenix-mac-ca-untrusted = Nie uruchomiono Discorda: łączy się przez proxy Tsukcord, ale macOS nie ufa lokalnemu CA Tsukcord ({ $path }), więc nie mógł się połączyć. Uruchom `tsukcord trust` w Terminalu i wpisz hasło do Maca, gdy macOS o nie poprosi, a potem uruchom ponownie.
 cli-err-transport-phoenix-only = --transport in-process działa tylko z --channel phoenix
 cli-err-in-process-windows-only = Discord Phoenix działa w procesie tylko w Windowsie; użyj --transport auto lub proxy
-cli-err-in-process-no-loader = Discord Phoenix nie może działać w procesie: brak loadera w { $path } (skopiuj tam `phoecord_loader.dll` z `cargo build -p phoecord-loader --release` jako `version.dll` albo uruchom zainstalowany PhoeCord)
+cli-err-in-process-no-loader = Discord Phoenix nie może działać w procesie: brak loadera w { $path } (zbuduj loader Tsukcord ze źródeł i umieść go tam jako `version.dll`, albo uruchom zainstalowany Tsukcord)
 
-# Phoenix: the PhoeCord settings tab (task 2.3.3)
-phoenix-settings-title = PhoeCord
+# Phoenix: the Tsukcord settings tab (task 2.3.3)
+phoenix-settings-title = Tsukcord
 phoenix-settings-sub = Wtyczki i ich ustawienia. Zmiany działają od razu.
 phoenix-settings-packages = Twoje wtyczki
 phoenix-settings-builtin = Wbudowane wtyczki
@@ -966,10 +965,10 @@ phoenix-settings-install-done = Zainstalowano { $name }.
 phoenix-settings-install-failed = Pakiet nie został zainstalowany
 phoenix-settings-save-failed = Ustawienie nie zostało zapisane
 phoenix-settings-themes = Motywy
-phoenix-settings-themes-none = Nie znaleziono motywów. Umieść motywy .toml w folderze themes PhoeCord.
+phoenix-settings-themes-none = Nie znaleziono motywów. Umieść motywy .toml w folderze themes Tsukcord.
 phoenix-settings-theme-failed = Motyw nie został zastosowany
-phoenix-sidebar-heading = PhoeCord
-phoenix-sidebar-phoecord = PhoeCord
+phoenix-sidebar-heading = Tsukcord
+phoenix-sidebar-phoecord = Tsukcord
 phoenix-sidebar-plugins = Wtyczki
 phoenix-sidebar-themes = Motywy
 phoenix-sidebar-backup = Kopia zapasowa i przywracanie
@@ -1013,16 +1012,16 @@ overlay-more =
         [few] Jeszcze { $count } powiadomienia
        *[many] Jeszcze { $count } powiadomień
     }
-overlay-notice-title = PhoeCord
+overlay-notice-title = Tsukcord
 overlay-notice-features-off =
     { $count ->
         [one] Na tej kompilacji Discorda wyłączona jest { $count } funkcja.
         [few] Na tej kompilacji Discorda wyłączone są { $count } funkcje.
        *[many] Na tej kompilacji Discorda wyłączonych jest { $count } funkcji.
     }
-overlay-update-applied-title = Zaktualizowano PhoeCord do { $version }
-overlay-update-applied-body = Co nowego: { $link }
-overlay-update-ready-title = PhoeCord { $version } jest gotowy
+overlay-update-applied-title = Zaktualizowano Tsukcord do { $version }
+overlay-update-applied-body = Tsukcord został pomyślnie zaktualizowany.
+overlay-update-ready-title = Tsukcord { $version } jest gotowy
 overlay-update-ready-body = Uruchom ponownie Discorda, aby zaktualizować (Ctrl+R).
 
 # Phoenix: what a deleted or edited message's row shows (task 2.3.4)
@@ -1166,29 +1165,29 @@ phoenix-row-link-no-both = [brak treści, { $files ->
        *[many] { $embeds } osadzeń
     }]
 
-# Phoenix: PhoeCord's settings section, the PhoeCord page (task 2.3.24)
-phoenix-pc-title = PhoeCord
-phoenix-pc-sub = Ustawienia samego PhoeCord.
+# Phoenix: Tsukcord's settings section, the Tsukcord page (task 2.3.24)
+phoenix-pc-title = Tsukcord
+phoenix-pc-sub = Ustawienia Tsukcord.
 phoenix-pc-actions = Szybkie akcje
 phoenix-pc-open-folder = Otwórz folder ustawień
 phoenix-pc-restart = Uruchom ponownie Discorda
 phoenix-pc-source = Kod źródłowy
-phoenix-pc-banner-title = PhoeCord jest darmowy i otwartoźródłowy
+phoenix-pc-banner-title = Tsukcord jest darmowy i otwartoźródłowy
 phoenix-pc-banner-body = Tworzy go społeczność. Najbardziej pomaga gwiazdka na GitHubie, zgłoszenie błędu lub pomysł na społecznościowym Discordzie.
 phoenix-pc-star = Daj gwiazdkę na GitHubie
 phoenix-pc-community = Discord społeczności
 phoenix-pc-settings = Ustawienia
-phoenix-pc-language = Język PhoeCord
+phoenix-pc-language = Język Tsukcord
 phoenix-pc-language-system = Taki jak w systemie
 phoenix-pc-upstream = Proxy nadrzędne
-phoenix-pc-upstream-hint = socks5://host:port lub http://host:port, puste dla połączenia bezpośredniego. Działa przez proxy PhoeCord; przy uruchomieniu w procesie wtyczki nie mogą się łączyć, gdy jest ustawione.
+phoenix-pc-upstream-hint = socks5://host:port lub http://host:port, puste dla połączenia bezpośredniego. Działa przez proxy Tsukcord; przy uruchomieniu w procesie wtyczki nie mogą się łączyć, gdy jest ustawione.
 phoenix-pc-full-ready = Wczytuj przy starcie wszystkie serwery w całości
 phoenix-pc-full-ready-hint = Wtyczki potrzebują tego do odczytu serwerów. Wyłączenie zmniejsza pierwsze wczytanie Discorda.
 phoenix-pc-analytics = Blokuj analitykę Discorda
 phoenix-pc-analytics-hint = Zatrzymuje śledzenie i raporty o awariach Discorda (wtyczka NoTrack).
-phoenix-pc-updates = Instaluj aktualizacje PhoeCord automatycznie
-phoenix-pc-updates-hint = Raz dziennie PhoeCord szuka nowego podpisanego wydania i instaluje je przy następnym uruchomieniu.
-phoenix-pc-transport = Jak PhoeCord łączy się z Discordem
+phoenix-pc-updates = Instaluj aktualizacje Tsukcord automatycznie
+phoenix-pc-updates-hint = Raz dziennie Tsukcord szuka nowego podpisanego wydania i instaluje je przy następnym uruchomieniu.
+phoenix-pc-transport = Jak Tsukcord łączy się z Discordem
 phoenix-pc-transport-hint = Automatycznie wybiera przy każdym uruchomieniu. Przez proxy działa zawsze; wewnątrz Discorda wymaga każdego hooka tej kompilacji Phoenix.
 phoenix-pc-transport-auto = Automatycznie
 phoenix-pc-transport-proxy = Przez proxy
@@ -1197,10 +1196,10 @@ phoenix-pc-needs-restart = Zadziała po ponownym uruchomieniu Discorda.
 phoenix-pc-err-language = Wybierz jeden z wymienionych języków.
 phoenix-pc-err-upstream = Wpisz proxy jako socks5://host:port lub http://host:port, bez nazwy użytkownika i hasła.
 phoenix-pc-err-open = Windows nie mógł tego otworzyć
-phoenix-pc-err-no-launcher = PhoeCord nie może ponownie uruchomić tego Discorda. Zamknij go i uruchom ponownie skrótem PhoeCord.
+phoenix-pc-err-no-launcher = Tsukcord nie może ponownie uruchomić tego Discorda. Zamknij go i uruchom ponownie skrótem Tsukcord.
 phoenix-pc-err-restart = Nie udało się ponownie uruchomić Discorda
 
-# Phoenix: PhoeCord's settings section, the Plugins page (task 2.3.24)
+# Phoenix: Tsukcord's settings section, the Plugins page (task 2.3.24)
 phoenix-plugins-title = Wtyczki
 phoenix-plugins-sub = Włączaj i wyłączaj wtyczki. Zębatka otwiera ustawienia wtyczki; zmiany działają od razu.
 phoenix-plugins-search = Szukaj wtyczek
@@ -1217,7 +1216,7 @@ phoenix-plugins-remove = Usuń
 phoenix-plugins-add-item = Dodaj
 phoenix-plugins-remove-item = Usuń
 
-# Phoenix: PhoeCord's settings section, the Themes page (task 2.3.24)
+# Phoenix: Tsukcord's settings section, the Themes page (task 2.3.24)
 phoenix-themes-title = Motywy
 phoenix-themes-sub = Motywy na tym komputerze. Kliknij jeden, aby go zastosować.
 phoenix-themes-active = Aktywny
@@ -1228,20 +1227,20 @@ phoenix-themes-import = Importuj motyw Vencorda…
 phoenix-themes-import-pick = Wybierz motyw CSS Vencorda
 phoenix-themes-err-too-big = Ten plik CSS jest za duży, aby był motywem.
 
-# Phoenix: PhoeCord's settings section, Backup & Restore (task 2.3.24)
+# Phoenix: Tsukcord's settings section, Backup & Restore (task 2.3.24)
 phoenix-backup-title = Kopia zapasowa i przywracanie
-phoenix-backup-sub = Zapisz ustawienia wtyczek, aktywny motyw i ustawienia PhoeCord w jednym pliku. Tokeny i klucze API nigdy nie są zapisywane.
+phoenix-backup-sub = Zapisz ustawienia wtyczek, aktywny motyw i ustawienia Tsukcord w jednym pliku. Tokeny i klucze API nigdy nie są zapisywane.
 phoenix-backup-warning = Import kopii zapasowej nadpisuje twoje obecne ustawienia.
 phoenix-backup-export = Eksportuj ustawienia…
 phoenix-backup-import = Importuj ustawienia…
-phoenix-backup-export-pick = Zapisz kopię zapasową PhoeCord
-phoenix-backup-import-pick = Wybierz kopię zapasową PhoeCord
+phoenix-backup-export-pick = Zapisz kopię zapasową Tsukcord
+phoenix-backup-import-pick = Wybierz kopię zapasową Tsukcord
 phoenix-backup-exported = Kopia zapasowa została zapisana.
 phoenix-backup-theme-left-out = Plik aktywnego motywu jest uszkodzony, więc kopia zapasowa nie zawiera motywu.
 phoenix-backup-confirm-title = Zaimportować tę kopię zapasową?
 phoenix-backup-confirm-yes = Importuj i nadpisz
 phoenix-backup-nothing = Nic się nie zmieni: twoje ustawienia już się zgadzają.
-phoenix-backup-change-language = Język PhoeCord
+phoenix-backup-change-language = Język Tsukcord
 phoenix-backup-change-upstream = Proxy nadrzędne
 phoenix-backup-change-full-ready = Wczytywanie przy starcie wszystkich serwerów w całości
 phoenix-backup-change-on = { $plugin }: włączona
@@ -1255,9 +1254,9 @@ phoenix-backup-skip-secret = Pominięto: { $plugin }, { $key } to klucz lub toke
 phoenix-backup-restored = Kopia zapasowa została zaimportowana.
 phoenix-backup-needs-restart = Uruchom ponownie Discorda, aby zastosować wszystko.
 phoenix-backup-err-io = Nie udało się odczytać ani zapisać pliku: { $why }
-phoenix-backup-err-not-backup = To nie jest kopia zapasowa PhoeCord: { $why }
-phoenix-backup-err-version = Ta kopia zapasowa ma wersję { $version }, której ten PhoeCord nie odczytuje. Zaktualizuj PhoeCord.
-phoenix-backup-err-too-big = Ten plik jest za duży, aby był kopią zapasową PhoeCord.
+phoenix-backup-err-not-backup = To nie jest kopia zapasowa Tsukcord: { $why }
+phoenix-backup-err-version = Ta kopia zapasowa ma wersję { $version }, której ten Tsukcord nie odczytuje. Zaktualizuj Tsukcord.
+phoenix-backup-err-too-big = Ten plik jest za duży, aby był kopią zapasową Tsukcord.
 phoenix-backup-err-value = Nic nie zostało zaimportowane: wartość { $plugin }, { $key } jest nieprawidłowa.
 phoenix-backup-err-language = Nic nie zostało zaimportowane: nieznany język { $language }.
 phoenix-backup-err-upstream = Nic nie zostało zaimportowane: proxy nadrzędne w kopii zapasowej jest nieprawidłowe.
@@ -1266,16 +1265,16 @@ phoenix-backup-err-theme-write = Ustawienia zostały zaimportowane, ale motyw ni
 phoenix-backup-err-no-plugins = Lista wtyczek nie jest jeszcze wczytana. Spróbuj ponownie za kilka sekund.
 phoenix-backup-err-config = Nie udało się zapisać ustawień: { $why }
 
-# Phoenix: PhoeCord's settings pages as drawn (task 2.3.24)
+# Phoenix: Tsukcord's settings pages as drawn (task 2.3.24)
 phoenix-section-ok = OK
 phoenix-section-read-only = Teksty, liczby i listy są tu na razie tylko wyświetlane: zmieniaj je w config.toml.
 phoenix-section-empty = (puste)
 phoenix-section-loading = Wczytywanie listy wtyczek…
 phoenix-section-loading-page = Wczytywanie…
-phoenix-section-no-answer = Brak odpowiedzi od wtyczki. Kliknij tę stronę na pasku bocznym, aby spróbować ponownie; jeśli dalej nie działa, uruchom ponownie Discorda z PhoeCord.
+phoenix-section-no-answer = Brak odpowiedzi od wtyczki. Kliknij tę stronę na pasku bocznym, aby spróbować ponownie; jeśli dalej nie działa, uruchom ponownie Discorda z Tsukcord.
 phoenix-section-more = …i jeszcze { $count }
 phoenix-section-restart-title = Uruchomić ponownie Discorda teraz?
-phoenix-section-restart-body = Discord od razu się zamknie i uruchomi ponownie z PhoeCord.
+phoenix-section-restart-body = Discord od razu się zamknie i uruchomi ponownie z Tsukcord.
 phoenix-section-restart-required = Wymagane ponowne uruchomienie!
 phoenix-section-restart-apply = Uruchom ponownie teraz, aby zastosować nowe wtyczki i ich ustawienia
 phoenix-section-restart-note = Włączenie lub wyłączenie zadziała po ponownym uruchomieniu Discorda.
@@ -1293,9 +1292,7 @@ phoenix-plugins-authors = Autorzy
 phoenix-plugins-tag-network = Sieć
 phoenix-plugins-tag-ui = Na ekranie
 phoenix-plugins-tag-theme = Motyw
-phoenix-plugins-link-page = phoecord.dev ↗
-phoenix-site-base = https://phoecord.dev
-phoenix-plugins-link-source = Kod źródłowy ↗
+phoenix-plugins-link-source = Źródło upstream ↗
 phoenix-section-removed = Usunięto { $name }.
 phoenix-section-theme-imported = Motyw zaimportowano jako { $id }.
 phoenix-section-theme-skipped = Zmienne CSS, których nie przeniesiono: { $count }.
@@ -1304,7 +1301,7 @@ phoenix-section-themes-complete = Wszystkie dostarczone motywy już są.
 phoenix-backup-contents = Kopia zapasowa zawiera
 phoenix-backup-contents-plugins = Które wtyczki są włączone i ich ustawienia
 phoenix-backup-contents-theme = Aktywny motyw
-phoenix-backup-contents-own = Język PhoeCord, proxy nadrzędne i wczytywanie serwerów
+phoenix-backup-contents-own = Język Tsukcord, proxy nadrzędne i wczytywanie serwerów
 phoenix-backup-contents-never = Nigdy nie zawiera tokenów ani kluczy API.
 
 # The setup's themes tab (task 3.1.2), after PDSTheme by PrikolProvider
@@ -1471,15 +1468,15 @@ gui-theme-preview-msg1 = Właśnie skończyłem nowy motyw. Kolory w końcu są 
 gui-theme-preview-msg2 = zmniejsz krycie powierzchni, a tapeta zacznie prześwitywać. Więcej w
 gui-theme-preview-msg3 = Ten sam promień wszędzie:
 
-# Saving as a PhoeCord theme (task 3.1.3): the Phoenix theme.toml next to the CSS.
-gui-theme-phoecord = Zapisz w PhoeCord
-gui-theme-phoecord-hint = Od razu zapisuje część dla Phoenix jako motyw w folderze motywów PhoeCord, bez pytań. Wybierz go na stronie Motywy w PhoeCord. Dla klientów Electron służy Eksportuj CSS.
-gui-theme-phoecord-save = Zapisz w PhoeCord
-gui-theme-phoecord-saved = Zapisano jako „{ $name }”. Wybierz go na stronie Motywy w PhoeCord.
+# Saving as a Tsukcord theme (task 3.1.3): the Phoenix theme.toml next to the CSS.
+gui-theme-phoecord = Zapisz w Tsukcord
+gui-theme-phoecord-hint = Od razu zapisuje część dla Phoenix jako motyw w folderze motywów Tsukcord, bez pytań. Wybierz go na stronie Motywy w Tsukcord. Dla klientów Electron służy Eksportuj CSS.
+gui-theme-phoecord-save = Zapisz w Tsukcord
+gui-theme-phoecord-saved = Zapisano jako „{ $name }”. Wybierz go na stronie Motywy w Tsukcord.
 gui-theme-phoecord-bg-failed = Nie udało się odczytać obrazu tła: { $path }
-gui-theme-phoecord-electron-only = Tylko klienty Electron (Vencord, BetterDiscord): natywna paleta PhoeCord nie ma na to koloru.
+gui-theme-phoecord-electron-only = Tylko klienty Electron (Vencord, BetterDiscord): natywna paleta Tsukcord nie ma na to koloru.
 gui-theme-phoenix-title = Nie dla Discord Phoenix
-gui-theme-phoenix-none = Te ustawienia działają tylko w klientach Electron (Vencord, BetterDiscord). Discord Phoenix to aplikacja natywna: PhoeCord może zmienić jej kolory i obraz tła, ale nie czcionki, kształty, styl wiadomości, paski przewijania ani animacje.
+gui-theme-phoenix-none = Te ustawienia działają tylko w klientach Electron (Vencord, BetterDiscord). Discord Phoenix to aplikacja natywna: Tsukcord może zmienić jej kolory i obraz tła, ale nie czcionki, kształty, styl wiadomości, paski przewijania ani animacje.
 gui-theme-phoenix-image-only = W Discord Phoenix działa tylko „Obraz”. Jednolity kolor i gradient działają tylko w klientach Electron; aby użyć ich w Phoenix, zrób z nich obraz i wybierz go jako obraz.
 gui-theme-electron-only-font = Czcionki, rozmiar i odstępy między literami
 gui-theme-electron-only-shape = Zaokrąglenie rogów, kształt przycisków, awatarów i wiadomości
@@ -1489,37 +1486,37 @@ gui-theme-electron-only-custom-css = Twój własny CSS
 gui-theme-electron-only-background = Tło (wybierz „Obraz”, aby je przenieść)
 
 # early-access Phoenix
-cli-phoenix-install-early-access = Twój Discord ma już Phoenix (wczesny dostęp, { $path }): nie ma nic do zainstalowania. Otwieraj go skrótem „Discord Phoenix (PhoeCord)”
-cli-phoenix-update-early-access = Discord Phoenix: PhoeCord aktualizuje tylko własną instalację; Phoenix z wczesnego dostępu Discord aktualizuje sam
-cli-phoenix-install-adopted = Discord Phoenix zainstalowany przez PhoeCord ({ $path }) jest teraz widoczny jako zainstalowany gdzie indziej: działa tak jak wcześniej
+cli-phoenix-install-early-access = Twój Discord ma już Phoenix (wczesny dostęp, { $path }): nie ma nic do zainstalowania. Otwieraj go skrótem „Discord Phoenix (Tsukcord)”
+cli-phoenix-update-early-access = Discord Phoenix: Tsukcord aktualizuje tylko własną instalację; Phoenix z wczesnego dostępu Discord aktualizuje sam
+cli-phoenix-install-adopted = Discord Phoenix zainstalowany przez Tsukcord ({ $path }) jest teraz widoczny jako zainstalowany gdzie indziej: działa tak jak wcześniej
 cli-stable-is-phoenix = Discord w { $path } ma w ustawieniach włączony Phoenix: uruchamianie Discord Phoenix { $version } zamiast starego Discorda
-cli-early-access-setup = Discord Phoenix (wczesny dostęp) jest skonfigurowany: otwieraj go skrótem „Discord Phoenix (PhoeCord)”
+cli-early-access-setup = Discord Phoenix (wczesny dostęp) jest skonfigurowany: otwieraj go skrótem „Discord Phoenix (Tsukcord)”
 
-# CLI: open Discord with PhoeCord at sign-in (Windows)
-cmd-autostart = Wpisy autostartu zarządzane przez PhoeCord
-cmd-autostart-discord = Otwieraj Discorda przez PhoeCord przy logowaniu zamiast przez własny wpis autostartu Discorda (Windows): `on` lub `off`
-cli-arg-autostart-discord-state = on: dodaj wpis autostartu PhoeCord i usuń wpis Discorda (przywracają go `off` i `uninstall`); off: przywróć je
+# CLI: open Discord with Tsukcord at sign-in (Windows)
+cmd-autostart = Wpisy autostartu zarządzane przez Tsukcord
+cmd-autostart-discord = Otwieraj Discorda przez Tsukcord przy logowaniu zamiast przez własny wpis autostartu Discorda (Windows): `on` lub `off`
+cli-arg-autostart-discord-state = on: dodaj wpis autostartu Tsukcord i usuń wpis Discorda (przywracają go `off` i `uninstall`); off: przywróć je
 cli-arg-autostart-discord-channel = Którego Discorda otwierać przy logowaniu: stable, ptb, canary lub phoenix (domyślnie: jedyny zainstalowany)
-cli-arg-setup-no-discord-autostart = Nie otwieraj Discorda przez PhoeCord przy logowaniu (Windows; domyślnie jest otwierany)
-cli-discord-autostart-enabled = Discord będzie otwierany przez PhoeCord przy logowaniu. Wyłącz to poleceniem `phoecord autostart discord off`.
-cli-discord-autostart-enabled-removed = Discord będzie otwierany przez PhoeCord przy logowaniu. Usunięte własne wpisy autostartu Discorda: { $removed }. `phoecord autostart discord off` (i `uninstall`) je przywracają.
-cli-discord-autostart-off = Własne wpisy autostartu Discorda wróciły; PhoeCord nie otwiera już Discorda przy logowaniu.
-cli-discord-autostart-opted-out = „Otwieraj Discorda z PhoeCord przy logowaniu” jest wyłączone; włącz to poleceniem `phoecord autostart discord on`.
-cli-discord-autostart-unsupported = Otwieranie Discorda z PhoeCord przy logowaniu działa na razie tylko w Windowsie.
-cli-step-discord-run-key = wartość klucza Run { $name } (Discord przez PhoeCord)
+cli-arg-setup-no-discord-autostart = Nie otwieraj Discorda przez Tsukcord przy logowaniu (Windows; domyślnie jest otwierany)
+cli-discord-autostart-enabled = Discord będzie otwierany przez Tsukcord przy logowaniu. Wyłącz to poleceniem `tsukcord autostart discord off`.
+cli-discord-autostart-enabled-removed = Discord będzie otwierany przez Tsukcord przy logowaniu. Usunięte własne wpisy autostartu Discorda: { $removed }. `tsukcord autostart discord off` (i `uninstall`) je przywracają.
+cli-discord-autostart-off = Własne wpisy autostartu Discorda wróciły; Tsukcord nie otwiera już Discorda przy logowaniu.
+cli-discord-autostart-opted-out = „Otwieraj Discorda z Tsukcord przy logowaniu” jest wyłączone; włącz to poleceniem `tsukcord autostart discord on`.
+cli-discord-autostart-unsupported = Otwieranie Discorda z Tsukcord przy logowaniu działa na razie tylko w Windowsie.
+cli-step-discord-run-key = wartość klucza Run { $name } (Discord przez Tsukcord)
 cli-step-discord-run-key-removed = własna wartość klucza Run Discorda { $name } (przywrócona)
 cli-step-discord-open-on-startup = ustawienie Discorda „otwieraj przy logowaniu” w { $path } (przywrócone)
 
-# Open Discord with PhoeCord at sign-in (Windows)
-gui-phase-discord-autostart = Otwieraj Discorda z PhoeCord przy logowaniu
-gui-phase-discord-autostart-sub = Własny wpis autostartu Discorda zostaje zastąpiony wpisem PhoeCord. Wszystko wraca, jeśli to wyłączysz lub usuniesz PhoeCord.
+# Open Discord with Tsukcord at sign-in (Windows)
+gui-phase-discord-autostart = Otwieraj Discorda z Tsukcord przy logowaniu
+gui-phase-discord-autostart-sub = Własny wpis autostartu Discorda zostaje zastąpiony wpisem Tsukcord. Wszystko wraca, jeśli to wyłączysz lub usuniesz Tsukcord.
 gui-phase-discord-autostart-off = Wyłączone w Ustawieniach.
 gui-err-discord-autostart-title = Nie udało się ustawić otwierania Discorda przy logowaniu
-gui-err-discord-autostart = PhoeCord jest zainstalowany i działa, gdy otwierasz Discorda z tego okna. Spróbuj ponownie; jeśli dalej się nie udaje, skopiuj szczegóły i zgłoś problem.
+gui-err-discord-autostart = Tsukcord jest zainstalowany i działa, gdy otwierasz Discorda z tego okna. Spróbuj ponownie; jeśli dalej się nie udaje, skopiuj szczegóły i zgłoś problem.
 gui-settings-discord-autostart = Discord przy logowaniu
-gui-settings-discord-autostart-hint = Przy logowaniu Discord uruchamia się przez PhoeCord, więc wtyczki działają od pierwszej sekundy. Własny wpis autostartu Discorda zostaje usunięty (i przywrócony, gdy to wyłączysz lub odinstalujesz). Dotyczy Discorda wybranego w karcie Instalacja.
-gui-settings-discord-autostart-switch = Otwieraj Discorda z PhoeCord przy logowaniu
+gui-settings-discord-autostart-hint = Przy logowaniu Discord uruchamia się przez Tsukcord, więc wtyczki działają od pierwszej sekundy. Własny wpis autostartu Discorda zostaje usunięty (i przywrócony, gdy to wyłączysz lub odinstalujesz). Dotyczy Discorda wybranego w karcie Instalacja.
+gui-settings-discord-autostart-switch = Otwieraj Discorda z Tsukcord przy logowaniu
 
-cli-autostart-portable = Autostart nie jest dostępny w trybie przenośnym: PhoeCord Portable nic nie zapisuje na tym komputerze, więc nie otwiera się przy logowaniu.
-cli-uninstall-portable = Tryb przenośny: nic nie zostało zainstalowane na tym komputerze, więc nie ma czego odinstalowywać. Aby usunąć PhoeCord Portable, zamknij Discorda i usuń jego folder.
-cli-upgrade-portable = Tryb przenośny: PhoeCord nie aktualizuje się sam. Aktualizacje dostarcza launcher PhoeCord Portable.
+cli-autostart-portable = Autostart nie jest dostępny w trybie przenośnym: Tsukcord Portable nic nie zapisuje na tym komputerze, więc nie otwiera się przy logowaniu.
+cli-uninstall-portable = Tryb przenośny: nic nie zostało zainstalowane na tym komputerze, więc nie ma czego odinstalowywać. Aby usunąć Tsukcord Portable, zamknij Discorda i usuń jego folder.
+cli-upgrade-portable = Tryb przenośny: Tsukcord nie aktualizuje się sam. Aktualizacje dostarcza launcher Tsukcord Portable.

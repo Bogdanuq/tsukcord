@@ -1,4 +1,4 @@
-# KeywordNotify: the notification and `/phoecord keywords`.
+# KeywordNotify: the notification and `/tsukcord keywords`.
 keyword_notify-plugin-title = KeywordNotify
 keyword_notify-invalid = Słowa kluczowe, które nie są prawidłowymi wyrażeniami regularnymi i zostały pominięte: { $count }.
 keyword_notify-title = „{ $text }” w { $place }

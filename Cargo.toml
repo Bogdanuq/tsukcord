@@ -1,7 +1,7 @@
 [workspace]
 resolver = "3"
 members = ["crates/*"]
-exclude = ["research", "examples"]
+exclude = ["research", "examples", "crates/tsukcord-installer-gui"]
 default-members = ["crates/phoecord-cli"]
 
 [workspace.package]
@@ -47,4 +47,4 @@ todo = "warn"
 [profile.release]
 lto = "thin"
 strip = true
-codegen-units = 4
+codegen-units = 16

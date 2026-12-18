@@ -111,7 +111,7 @@ jobs:
                   print(f"{b['key']}: no locator check on {name}, not posted")
               else:
                   out = pathlib.Path(f"watch/sigs-{b['key']}.txt")
-                  sigs = run("src/target/release/phoecord", "sigs", b["exe"], env={**os.environ, "NO_COLOR": "1"})
+                  sigs = run("src/target/release/tsukcord", "sigs", b["exe"], env={**os.environ, "NO_COLOR": "1"})
                   out.write_text(sigs.stdout + sigs.stderr)
                   report = json.loads(run("python", "-I", "scripts/discord_watch.py", "report", str(out),
                                           version, channels, "--platform", name).stdout)

@@ -37,7 +37,7 @@ pub enum CheckState {
         version: String,
         page: String,
     },
-    /// Portable mode: the PhoeCord Portable launcher updates, not the window.
+    /// Portable mode: the Tsukcord Portable launcher updates, not the window.
     Portable,
     Failed(String),
 }
@@ -91,7 +91,7 @@ fn this_exe() -> std::path::PathBuf {
 
 /// The `phoecord` binary next to this window decides the install kind, like the CLI's own check.
 fn proxy_exe() -> std::path::PathBuf {
-    this_exe().with_file_name(format!("phoecord{}", std::env::consts::EXE_SUFFIX))
+    this_exe().with_file_name(format!("tsukcord{}", std::env::consts::EXE_SUFFIX))
 }
 
 /// Before the window opens. Exits the process when an update takes over.

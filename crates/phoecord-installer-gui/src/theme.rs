@@ -9,38 +9,38 @@ use eframe::egui::{
 };
 use std::sync::Arc;
 
-/// Garnet on near-black. Text colours keep at least 4.5:1 against [`BG`] and [`SURFACE`].
+/// Midnight blue with lavender accents. Text colours keep at least 4.5:1 against [`BG`] and [`SURFACE`].
 pub mod color {
     use super::Color32;
 
-    /// Window background.
-    pub const BG: Color32 = Color32::from_rgb(0x0E, 0x0A, 0x0B);
+    /// Window background, sampled from the supplied banner.
+    pub const BG: Color32 = Color32::from_rgb(0x08, 0x0A, 0x10);
     /// The sidebar, a step darker than the window (drawn at [`SIDEBAR_ALPHA`] over the light).
-    pub const SIDEBAR: Color32 = Color32::from_rgb(0x0A, 0x07, 0x08);
+    pub const SIDEBAR: Color32 = Color32::from_rgb(0x07, 0x09, 0x10);
     /// Tiles, rows, fields.
-    pub const SURFACE: Color32 = Color32::from_rgb(0x17, 0x10, 0x12);
+    pub const SURFACE: Color32 = Color32::from_rgb(0x12, 0x14, 0x1E);
     /// Secondary buttons, the selected tab, hovered rows.
-    pub const RAISED: Color32 = Color32::from_rgb(0x21, 0x16, 0x1A);
-    pub const RAISED_HOVER: Color32 = Color32::from_rgb(0x2B, 0x1D, 0x21);
+    pub const RAISED: Color32 = Color32::from_rgb(0x1D, 0x20, 0x2E);
+    pub const RAISED_HOVER: Color32 = Color32::from_rgb(0x28, 0x2C, 0x3C);
     /// Hairlines between areas and around tiles.
-    pub const LINE: Color32 = Color32::from_rgb(0x2F, 0x20, 0x24);
+    pub const LINE: Color32 = Color32::from_rgb(0x33, 0x38, 0x4C);
     /// Outlines that must read as an edge (selected tab, focused field).
-    pub const LINE_STRONG: Color32 = Color32::from_rgb(0x4A, 0x2B, 0x31);
+    pub const LINE_STRONG: Color32 = Color32::from_rgb(0x4E, 0x54, 0x72);
 
-    pub const TEXT: Color32 = Color32::from_rgb(0xF6, 0xED, 0xEE);
-    /// Secondary text (6.9:1 on BG).
-    pub const MUTED: Color32 = Color32::from_rgb(0xA8, 0x94, 0x9A);
+    pub const TEXT: Color32 = Color32::from_rgb(0xF4, 0xF3, 0xFF);
+    /// Secondary text.
+    pub const MUTED: Color32 = Color32::from_rgb(0xA7, 0xA9, 0xC3);
     /// Disabled text only.
-    pub const FAINT: Color32 = Color32::from_rgb(0x74, 0x63, 0x68);
+    pub const FAINT: Color32 = Color32::from_rgb(0x71, 0x75, 0x8D);
 
-    /// The one accent: primary buttons. White text on it is 7.6:1.
-    pub const ACCENT: Color32 = Color32::from_rgb(0xA3, 0x18, 0x2F);
-    pub const ACCENT_HOVER: Color32 = Color32::from_rgb(0xB9, 0x1F, 0x39);
-    pub const ACCENT_PRESS: Color32 = Color32::from_rgb(0x8C, 0x13, 0x27);
+    /// Primary buttons; white text remains above 4.5:1 contrast.
+    pub const ACCENT: Color32 = Color32::from_rgb(0x6F, 0x5C, 0xC8);
+    pub const ACCENT_HOVER: Color32 = Color32::from_rgb(0x78, 0x64, 0xD0);
+    pub const ACCENT_PRESS: Color32 = Color32::from_rgb(0x58, 0x46, 0xA6);
     /// The accent's light tone: selection, focus rings, the tab indicator, progress.
-    pub const ROSE: Color32 = Color32::from_rgb(0xF0, 0x6A, 0x7C);
+    pub const ROSE: Color32 = Color32::from_rgb(0xB8, 0xB1, 0xFF);
     /// Background of a selected tile.
-    pub const SELECTED: Color32 = Color32::from_rgb(0x1E, 0x12, 0x16);
+    pub const SELECTED: Color32 = Color32::from_rgb(0x17, 0x18, 0x2B);
 
     /// States. Used only for state, never for decoration.
     pub const OK: Color32 = Color32::from_rgb(0x7F, 0xD9, 0xAE);
@@ -52,7 +52,7 @@ pub mod color {
     pub const NEUTRAL_BG: Color32 = Color32::from_rgb(0x22, 0x1A, 0x1C);
 
     /// Dimmed backdrop behind a dialog (alpha applied when drawn).
-    pub const SCRIM: Color32 = Color32::from_rgb(0x05, 0x03, 0x04);
+    pub const SCRIM: Color32 = Color32::from_rgb(0x04, 0x05, 0x0B);
 }
 
 // Spacing scale (points).
@@ -83,14 +83,13 @@ pub const RAIL_W: f32 = 64.0;
 /// Below this window width the sidebar is a rail.
 pub const SIDEBAR_BREAK: f32 = 820.0;
 
-/// Where the PhoeCord mark sits in the sidebar and on the onboarding's top bar, from the window's
-/// top-left corner. The splash's mark lands exactly here.
 /// The strip at the top of the window that the layout leaves free, px: on macOS the traffic
 /// lights sit in it, over the window's own background (the title bar is not drawn).
 pub const TOP_INSET: f32 = if cfg!(target_os = "macos") { 28.0 } else { 0.0 };
 
+/// The brand mark in the sidebar and onboarding; the splash lands in this same spot.
 pub fn brand_rect(window: egui::Rect) -> egui::Rect {
-    egui::Rect::from_min_size(window.min + egui::vec2(18.0, 20.0), egui::vec2(28.0, 28.0))
+    egui::Rect::from_center_size(window.min + egui::vec2(RAIL_W / 2.0, 34.0), egui::Vec2::splat(36.0))
 }
 
 // Type scale.
@@ -204,15 +203,15 @@ pub fn apply(ctx: &egui::Context) {
     });
 }
 
-/// The app icon (`assets/icon/icon.svg`, rendered to PNG), as window icon data.
+/// The Tsukcord app icon, used as window icon data and as the in-app mark.
 pub fn icon_data() -> egui::IconData {
-    eframe::icon_data::from_png_bytes(include_bytes!("../assets/icon/icon-256.png"))
-        .expect("the bundled icon is a valid PNG")
+    eframe::icon_data::from_png_bytes(include_bytes!("../assets/icon/tsukcord-icon-256.png"))
+        .expect("the bundled Tsukcord icon is a valid PNG")
 }
 
-/// The PhoeCord mark (the app icon without its transparent margin), loaded once per window.
+/// The Tsukcord mark, loaded once per window.
 fn mark_texture(ctx: &egui::Context) -> egui::TextureHandle {
-    let id = egui::Id::new("phoecord-mark");
+    let id = egui::Id::new("tsukcord-mark");
     if let Some(t) = ctx.data(|d| d.get_temp::<egui::TextureHandle>(id)) {
         return t;
     }
@@ -221,18 +220,22 @@ fn mark_texture(ctx: &egui::Context) -> egui::TextureHandle {
         [icon.width as usize, icon.height as usize],
         &icon.rgba,
     );
-    let t = ctx.load_texture("phoecord-mark", image, egui::TextureOptions::LINEAR);
+    let t = ctx.load_texture(
+        "tsukcord-mark",
+        image,
+        egui::TextureOptions::LINEAR.with_mipmap_mode(Some(egui::TextureFilter::Linear)),
+    );
     ctx.data_mut(|d| d.insert_temp(id, t.clone()));
     t
 }
 
-/// The icon's artwork spans 448 of its 512 units; the rest is transparent margin.
+/// UVs for the full app icon, including its transparent corners.
 const MARK_UV: egui::Rect = egui::Rect {
-    min: egui::pos2(32.0 / 512.0, 32.0 / 512.0),
-    max: egui::pos2(480.0 / 512.0, 480.0 / 512.0),
+    min: egui::pos2(0.0, 0.0),
+    max: egui::pos2(1.0, 1.0),
 };
 
-/// The PhoeCord mark filling `rect`.
+/// The Tsukcord mark filling `rect`.
 pub fn paint_mark(painter: &egui::Painter, rect: egui::Rect) {
     paint_mark_tinted(painter, rect, Color32::WHITE);
 }

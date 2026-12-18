@@ -1,6 +1,6 @@
 //! No console window for `run` and `launch` (owner, 2026-12-08: "it must not be visible").
 //!
-//! `phoecord.exe` is a console program, so Windows opens a console window for it whenever it is
+//! `tsukcord.exe` is a console program, so Windows opens a console window for it whenever it is
 //! not started from a terminal: the "Discord Phoenix (PhoeCord)" shortcut, autostart (`run`), a
 //! double click. Such a window has no other process on it. Then `run` and `launch` start
 //! themselves again with the same arguments and no window ([`ENV`] marks the copy, so it never
@@ -18,7 +18,7 @@ use std::path::PathBuf;
 pub const ENV: &str = "PHOECORD_DETACHED";
 /// Where the copy without a window writes what it would have printed.
 #[cfg(any(windows, test))]
-pub const LOG: &str = "phoecord.log";
+pub const LOG: &str = "tsukcord.log";
 
 /// Whether this process should start again without a window: it has a console that no other
 /// process uses, and it is not that copy already.
@@ -126,7 +126,7 @@ mod tests {
         assert!(!already_hidden(false, false));
         assert_eq!(
             log_path(Path::new("d")),
-            Path::new("d").join("phoecord.log")
+            Path::new("d").join("tsukcord.log")
         );
     }
 }

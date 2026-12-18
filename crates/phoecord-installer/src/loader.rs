@@ -62,7 +62,7 @@ pub struct Reconciled {
 }
 
 /// The folder of the Windows install that holds the DLL (ruling 2.4.5 Q3): a `version.dll` next
-/// to `phoecord.exe` would be loaded into PhoeCord's own programs by the DLL search order.
+/// to `tsukcord.exe` would be loaded into PhoeCord's own programs by the DLL search order.
 pub const DLL_DIR: &str = "loader";
 
 /// The Linux loader, a shared object `phoecord launch` preloads into Phoenix (`LD_PRELOAD`).
@@ -74,7 +74,7 @@ pub const DYLIB_NAME: &str = "libphoecord_loader.dylib";
 
 /// The places macOS looks for [`DYLIB_NAME`], first match wins: next to the running `phoecord`
 /// binary (a build from source, `target/<profile>`), in its `loader` folder, and in
-/// `PhoeCord.app/Contents/Frameworks` beside `Contents/MacOS/phoecord`.
+/// `Tsukcord.app/Contents/Frameworks` beside `Contents/MacOS/tsukcord`.
 fn mac_sources(dir: &Path) -> [PathBuf; 3] {
     [
         dir.join(DYLIB_NAME),
@@ -84,11 +84,11 @@ fn mac_sources(dir: &Path) -> [PathBuf; 3] {
 }
 
 /// Where the packages put [`SO_NAME`] relative to `/usr/bin` (the `.deb` and `.rpm`).
-pub const PACKAGED_SO_DIR: &str = "../lib/phoecord-installer";
+pub const PACKAGED_SO_DIR: &str = "../lib/tsukcord";
 
 /// The places Linux looks for [`SO_NAME`], first match wins: next to the running `phoecord` binary
 /// (the release tarball, a build from source), in its `loader` folder, and where the `.deb` and
-/// `.rpm` install it, `<prefix>/lib/phoecord-installer/`.
+/// `.rpm` install it, `<prefix>/lib/tsukcord/`.
 fn linux_sources(dir: &Path) -> [PathBuf; 3] {
     [
         dir.join(SO_NAME),

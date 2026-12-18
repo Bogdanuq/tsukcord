@@ -4395,7 +4395,7 @@ fn structural() -> Option<&'static crate::structural::Structural> {
 
 /// Runs the structural locators on the mapped exe (its `.text` replaced by `pristine`, the
 /// file's, when another DLL patched the running code), or reads what they found on this build
-/// from `%LOCALAPPDATA%\PhoeCord\locators.json`, and logs each target.
+/// from `%LOCALAPPDATA%\Tsukcord\locators.json`, and logs each target.
 fn locate_structural(log: &Logger, v: &version::ClientVersion, pristine: Option<&[u8]>) {
     if crate::structural::current().is_some() {
         return;

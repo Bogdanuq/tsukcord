@@ -1064,12 +1064,12 @@ impl App {
     }
 }
 
-/// PhoeCord's FAQ, the "I never had Discord Phoenix" answer (the `using` section).
+/// Tsukcord's FAQ, the "I never had Discord Phoenix" answer (the `using` section).
 /// System Settings, Privacy & Security, Full Disk Access (macOS).
 const FULL_DISK_ACCESS_URL: &str =
     "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles";
 
-const PHOENIX_FAQ: &str = "https://phoecord.dev/faq#using";
+const PHOENIX_FAQ: &str = "https://github.com/Nanda070/tsukcord/wiki/Using";
 
 /// Where discovery looks on this OS, for the "nothing found" screen.
 fn looked_in() -> Vec<String> {

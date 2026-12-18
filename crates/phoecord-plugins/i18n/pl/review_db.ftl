@@ -1,9 +1,9 @@
-# ReviewDB: answer of `/phoecord reviews`.
+# ReviewDB: answer of `/tsukcord reviews`.
 review_db-header = **Recenzje użytkownika { $user }: { $count }**
 review_db-line = { $who }{ $when }: { $text }
 review_db-notice = -# { $text }
 review_db-none = Brak recenzji.
-review_db-next = Więcej: `/phoecord reviews user:{ $user } page:{ $page }`
+review_db-next = Więcej: `/tsukcord reviews user:{ $user } page:{ $page }`
 review_db-cut = (skrócono, aby zmieścić się w 2000 znakach Discorda)
 review_db-opted-out = Ten użytkownik zrezygnował z ReviewDB.
 review_db-too-fast = Wysyłasz żądania za szybko. Odczekaj kilka sekund i spróbuj ponownie.

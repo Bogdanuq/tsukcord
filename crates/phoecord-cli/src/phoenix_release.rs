@@ -290,8 +290,8 @@ fn download_in_background(release: PhoenixRelease, data: &Path) {
 }
 
 /// `phoecord phoenix install`: the newest build of the release into Discord's own folder, and
-/// the shortcuts that start it through PhoeCord. On Linux the build goes to
-/// `~/.local/share/phoecord-phoenix/app` and the shortcut is a `.desktop` entry.
+/// the shortcuts that start it through Tsukcord. On Linux the build goes to
+/// `~/.local/share/tsukcord-phoenix/app` and the shortcut is a `.desktop` entry.
 pub(crate) fn install_command(
     paths: &Paths,
     release: Option<PhoenixRelease>,

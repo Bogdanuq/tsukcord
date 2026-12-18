@@ -12,7 +12,7 @@ export interface Link {
 export interface Member {
   name: string;
   role: Text;
-  /** What this person works on in PhoeCord. */
+  /** What this person worked on in the upstream PhoeCord project. */
   area: Text;
   handle?: string;
   links: Link[];
@@ -25,13 +25,13 @@ export const GROUP_LINKS: Link[] = [
   { label: "ChetTeam", href: "https://github.com/orgs/ChetTeam" },
 ];
 
-/** The contact block's label for the person who answers mail: a founder, not the only developer. */
-export const FOUNDER_ROLE: Text = { en: "Founder / maintainer", ru: "Основатель, мейнтейнер" };
+/** Historical role in upstream PhoeCord; this contact is not affiliated with Tsukcord. */
+export const FOUNDER_ROLE: Text = { en: "PhoeCord founder / maintainer", ru: "Основатель и мейнтейнер PhoeCord" };
 
 export const TEAM: Member[] = [
   {
     name: "Nanda",
-    role: { en: "Founder, main developer", ru: "Основатель, главный разработчик" },
+    role: { en: "PhoeCord founder, main developer", ru: "Основатель и главный разработчик PhoeCord" },
     area: {
       en: "Reverse engineering of Phoenix, the Plugin API, security and releases.",
       ru: "Реверс Phoenix, Plugin API, безопасность и релизы.",
@@ -44,7 +44,7 @@ export const TEAM: Member[] = [
   },
   {
     name: "ken",
-    role: { en: "Main developer", ru: "Main developer" },
+    role: { en: "PhoeCord main developer", ru: "Главный разработчик PhoeCord" },
     area: {
       en: "The proxy, the transport, the in-process hooks, and Phoenix's menus and settings pages.",
       ru: "Прокси, транспорт, хуки внутри Phoenix, меню и страницы настроек.",
@@ -54,7 +54,7 @@ export const TEAM: Member[] = [
   },
   {
     name: "matvee",
-    role: { en: "Main developer", ru: "Main developer" },
+    role: { en: "PhoeCord main developer", ru: "Главный разработчик PhoeCord" },
     area: {
       en: "Reverse engineering, the theme engine and role colours (RoleColorEverywhere, BetterRoleDot).",
       ru: "Реверс, движок тем и цвета ролей (RoleColorEverywhere, BetterRoleDot).",
@@ -64,17 +64,17 @@ export const TEAM: Member[] = [
   },
   {
     name: "buslan",
-    role: { en: "Main developer, media manager", ru: "Main developer, медиа-менеджер" },
+    role: { en: "PhoeCord main developer, media manager", ru: "Главный разработчик PhoeCord, медиа-менеджер" },
     area: {
-      en: "Voice and typing plugins (CallTimer, TypingIndicator), the GIF picker, and PhoeCord's media.",
-      ru: "Плагины голоса и набора текста (CallTimer, TypingIndicator), выбор GIF и медиа PhoeCord.",
+      en: "Voice and typing plugins (CallTimer, TypingIndicator), the GIF picker, and Tsukcord's media.",
+      ru: "Плагины голоса и набора текста (CallTimer, TypingIndicator), выбор GIF и медиа Tsukcord.",
     },
     handle: "Buslan07",
     links: [{ label: "GitHub", href: gh("Buslan07") }],
   },
   {
     name: "meeeooooowwwwwww",
-    role: { en: "Main developer", ru: "Main developer" },
+    role: { en: "PhoeCord main developer", ru: "Главный разработчик PhoeCord" },
     area: {
       en: "Plugins: status rings, folders, menus and reviews.",
       ru: "Плагины: кольца статуса, папки, меню и отзывы.",
@@ -84,7 +84,7 @@ export const TEAM: Member[] = [
   },
   {
     name: "jinjer",
-    role: { en: "Main developer", ru: "Main developer" },
+    role: { en: "PhoeCord main developer", ru: "Главный разработчик PhoeCord" },
     area: {
       en: "Media inside Phoenix and the theme picker.",
       ru: "Медиа внутри Phoenix и выбор темы.",
@@ -94,17 +94,17 @@ export const TEAM: Member[] = [
   },
   {
     name: "ctyzc",
-    role: { en: "Main developer", ru: "Main developer" },
+    role: { en: "PhoeCord main developer", ru: "Главный разработчик PhoeCord" },
     area: {
-      en: "The website, plugin windows and menus inside Phoenix, and PhoeCord on macOS.",
-      ru: "Сайт, окна и меню плагинов внутри Phoenix и PhoeCord на macOS.",
+      en: "The upstream PhoeCord website, plugin windows and menus inside Phoenix, and macOS support.",
+      ru: "Сайт PhoeCord, окна и меню плагинов внутри Phoenix и поддержка macOS в исходном проекте.",
     },
     handle: "ctyzc",
     links: [{ label: "GitHub", href: gh("ctyzc") }],
   },
   {
     name: "Mark",
-    role: { en: "Creative vision", ru: "Идейный вдохновитель" },
+    role: { en: "Creative vision at Cheterin Group", ru: "Идейный вдохновитель Cheterin Group" },
     area: {
       en: "Ideas and direction across Cheterin Group.",
       ru: "Идеи и направление для всей Cheterin Group.",
@@ -159,7 +159,7 @@ export const THANKS: { name: string; href: string; text: Text }[] = [
     name: "PDSTheme",
     href: "https://github.com/PrikolProvider/PDSTheme",
     text: {
-      en: "PrikolProvider's theme editor: its CSS generator, presets and palette randomizer are ported into PhoeCord's setup (MIT).",
+      en: "PrikolProvider's theme editor: its CSS generator, presets and palette randomizer are ported into the upstream PhoeCord setup (MIT).",
       ru: "Редактор тем от PrikolProvider: его генератор CSS, пресеты и случайные палитры перенесены в установщик PhoeCord (MIT).",
     },
   },
@@ -175,8 +175,8 @@ export const THANKS: { name: string; href: string; text: Text }[] = [
     name: "minisign",
     href: "https://jedisct1.github.io/minisign/",
     text: {
-      en: "Signs every release, so an installed PhoeCord only takes updates from us.",
-      ru: "Подписывает каждый релиз, поэтому установленный PhoeCord принимает обновления только от нас.",
+      en: "PhoeCord's releases use minisign signatures. Upstream signing keys do not authenticate Tsukcord builds.",
+      ru: "Релизы PhoeCord подписываются minisign; ключи исходного проекта не подтверждают сборки Tsukcord.",
     },
   },
 ];

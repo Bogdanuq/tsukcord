@@ -1,7 +1,7 @@
 //! The "Updating PhoeCord to x.y.z" splash (owner, 2026-12-13): a small borderless window that
 //! `phoecord launch` opens while the setup of a downloaded update runs, so the user can see that
 //! PhoeCord is updating instead of waiting for a Discord that starts late. Started as
-//! `phoecord-installer --update-splash <version> --data <folder> --lang <code>` (from a copy of
+//! `tsukcord-installer --update-splash <version> --data <folder> --lang <code>` (from a copy of
 //! this exe: the setup replaces the real one); the protocol that ends it is
 //! `phoecord_installer::update_splash`.
 //!
@@ -45,8 +45,8 @@ pub fn maybe_run(args: &[String]) -> Option<eframe::Result<()>> {
     let data = PathBuf::from(value("--data")?);
     let lang = value("--lang");
     let viewport = egui::ViewportBuilder::default()
-        .with_title("PhoeCord")
-        .with_app_id("dev.phoecord.update-splash")
+        .with_title("Tsukcord")
+        .with_app_id("dev.tsukcord.update-splash")
         .with_inner_size(SIZE);
     // macOS: a real window with the system's rounded corners, its title bar hidden and its
     // buttons off, instead of a borderless square one.
@@ -78,7 +78,7 @@ pub fn maybe_run(args: &[String]) -> Option<eframe::Result<()>> {
         ..Default::default()
     };
     Some(eframe::run_native(
-        "PhoeCord update",
+        "Tsukcord update",
         options,
         Box::new(move |cc| {
             theme::apply(&cc.egui_ctx);
@@ -276,7 +276,7 @@ fn paint(p: &egui::Painter, area: Rect, line: &str, t: f32, a: f32, failed: bool
     p.text(
         pos2(c.x, c.y + 66.0),
         Align2::CENTER_CENTER,
-        "PhoeCord",
+        "Tsukcord",
         theme::semibold(22.0),
         color::TEXT,
     );
@@ -366,7 +366,7 @@ mod tests {
         // Missing `--data`: not the splash (and not run here, which would open a window).
         assert!(a(&[proto::FLAG, "1.0.3"]).iter().all(|x| x != "--data"));
         assert!(
-            maybe_run(&a(&["phoecord-installer"])).is_none(),
+            maybe_run(&a(&["tsukcord-installer"])).is_none(),
             "no flag: the normal window"
         );
         assert!(maybe_run(&a(&[proto::FLAG, "1.0.3"])).is_none());

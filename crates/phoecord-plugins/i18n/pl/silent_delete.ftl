@@ -1,4 +1,4 @@
-# SilentDelete: answers of `/phoecord silentdelete` and `/phoecord silentpurge`.
+# SilentDelete: answers of `/tsukcord silentdelete` and `/tsukcord silentpurge`.
 silent_delete-started = Rozpoczęto ciche usuwanie.
 silent_delete-purge-started = Rozpoczęto ciche czyszczenie wiadomości: { $count }.
 silent_delete-purged = Pomyślnie i po cichu usunięto wiadomości: { $count }.

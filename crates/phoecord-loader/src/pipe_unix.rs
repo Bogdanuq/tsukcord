@@ -1,8 +1,8 @@
 //! The loader ↔ proxy IPC ([`crate::ipc`]) over a Unix domain socket: `crate::pipe` on Linux and
 //! the other Unix systems (task 3.4.3), with the API of the Windows named pipe (`pipe.rs`).
 //!
-//! The socket is per user, like the pipe: `$XDG_RUNTIME_DIR/phoecord/loader.sock`, or
-//! `/tmp/phoecord-<uid>/loader.sock` without a runtime folder ([`socket_path`]). Who may connect:
+//! The socket is per user, like the pipe: `$XDG_RUNTIME_DIR/tsukcord/loader.sock`, or
+//! `/tmp/tsukcord-<uid>/loader.sock` without a runtime folder ([`socket_path`]). Who may connect:
 //!
 //! - the folder is created `0700` and must belong to this user and be closed to everyone else, or
 //!   the server refuses to bind (another user could have prepared it in `/tmp`);
@@ -45,8 +45,8 @@ pub fn socket_path(runtime_dir: Option<OsString>, uid: u32, tmp: &Path) -> PathB
         .map(PathBuf::from)
         .filter(|d| d.is_absolute());
     match runtime {
-        Some(d) => d.join("phoecord").join(SOCKET_FILE),
-        None => tmp.join(format!("phoecord-{uid}")).join(SOCKET_FILE),
+        Some(d) => d.join("tsukcord").join(SOCKET_FILE),
+        None => tmp.join(format!("tsukcord-{uid}")).join(SOCKET_FILE),
     }
 }
 
@@ -276,19 +276,19 @@ mod tests {
         let tmp = Path::new("/tmp");
         assert_eq!(
             socket_path(Some("/run/user/1000".into()), 1000, tmp),
-            PathBuf::from("/run/user/1000/phoecord/loader.sock")
+            PathBuf::from("/run/user/1000/tsukcord/loader.sock")
         );
         assert_eq!(
             socket_path(None, 1000, tmp),
-            PathBuf::from("/tmp/phoecord-1000/loader.sock")
+            PathBuf::from("/tmp/tsukcord-1000/loader.sock")
         );
         assert_eq!(
             socket_path(Some("relative".into()), 7, tmp),
-            PathBuf::from("/tmp/phoecord-7/loader.sock")
+            PathBuf::from("/tmp/tsukcord-7/loader.sock")
         );
         assert_eq!(
             socket_path(Some("".into()), 7, tmp),
-            PathBuf::from("/tmp/phoecord-7/loader.sock")
+            PathBuf::from("/tmp/tsukcord-7/loader.sock")
         );
     }
 

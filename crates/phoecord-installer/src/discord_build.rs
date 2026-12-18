@@ -378,9 +378,9 @@ pub fn keeps_local_data(version: &str) -> bool {
 }
 
 /// Where builds kept beside the installed one live (2.4.30), under Phoenix's own folder:
-/// `%LOCALAPPDATA%\DiscordPhoenix\phoecord-builds\<version>`. The path keeps the
+/// `%LOCALAPPDATA%\DiscordPhoenix\tsukcord-builds\<version>`. The path keeps the
 /// `DiscordPhoenix` component, by which the loader knows a Phoenix client.
-pub const BESIDE_DIR: &str = "phoecord-builds";
+pub const BESIDE_DIR: &str = "tsukcord-builds";
 
 /// The folder of builds beside `app` (`…\DiscordPhoenixpp`).
 #[must_use]
@@ -1580,7 +1580,7 @@ mod tests {
         stage(&Fake::new(pkg), &d, &data, &no, Duration::ZERO, &mut |_| {}).unwrap();
         let (v, dir) = install_beside(&data, &app).unwrap().unwrap();
         assert_eq!(v, "2.0.3");
-        assert_eq!(dir, t.path().join("DiscordPhoenix/phoecord-builds/2.0.3"));
+        assert_eq!(dir, t.path().join("DiscordPhoenix/tsukcord-builds/2.0.3"));
         assert_eq!(fs::read(app.join("Discord.exe")).unwrap(), installed);
         assert_eq!(staged(&data), None);
         let exe = beside_build(&app, "2.0.3.0").unwrap();

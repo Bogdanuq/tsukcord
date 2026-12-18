@@ -96,9 +96,9 @@ pub fn current_user_sid() -> io::Result<String> {
     }
 }
 
-/// The pipe path for the current user: `\\.\pipe\phoecord-<SID>`; in a portable run (the proxy
+/// The pipe path for the current user: `\\.\pipe\tsukcord-<SID>`; in a portable run (the proxy
 /// of a portable folder, or the client it started: `PHOECORD_PORTABLE_ROOT`) its own
-/// `...-p<hash of the root>`, so it never meets an installed PhoeCord's pipe.
+/// `...-p<hash of the root>`, so it never meets an installed Tsukcord's pipe.
 pub fn current_pipe_name() -> io::Result<String> {
     let sid = current_user_sid()?;
     let root = phoecord_core::portable::current()
@@ -305,7 +305,7 @@ mod tests {
 
     #[test]
     fn a_busy_pipe_is_waited_for() {
-        let name = format!(r"\\.\pipe\phoecord-busy-test-{}", std::process::id());
+        let name = format!(r"\\.\pipe\tsukcord-busy-test-{}", std::process::id());
         let mut server = PipeServer::bind(&name).unwrap();
         // Takes the only listening instance until the server accepts and makes the next one.
         let _first = connect(&name).unwrap();

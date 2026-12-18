@@ -350,9 +350,9 @@ mod tests {
 
             let calls = sys.calls();
             let undo_call = match os {
-                Os::Windows => "run_key_delete PhoeCord",
+                Os::Windows => "run_key_delete Tsukcord",
                 Os::MacOs => "launchctl_unload",
-                Os::Linux => "systemd_disable phoecord.service",
+                Os::Linux => "systemd_disable tsukcord.service",
             };
             let at = |needle: &str| calls.iter().position(|c| c.starts_with(needle)).unwrap();
             assert!(calls.contains(&"untrust_ca".to_string()));
@@ -393,7 +393,7 @@ mod tests {
         let r = uninstall_all(&e, &sys).unwrap();
         assert_eq!(r.failed.len(), 1);
         assert!(matches!(r.failed[0].0, Step::CaTrusted { .. }));
-        assert!(!e.config_home.join("systemd/user/phoecord.service").exists());
+        assert!(!e.config_home.join("systemd/user/tsukcord.service").exists());
         let left = InstallLog::in_dir(&e.data_dir).read().unwrap();
         assert!(
             left.iter()
@@ -497,7 +497,7 @@ mod tests {
         let mut entries = log.read().unwrap();
         for en in &mut entries {
             if let Step::RunKey { value, .. } = &mut en.step {
-                *value = "\"D:/old/phoecord.exe\" run".into();
+                *value = "\"D:/old/tsukcord.exe\" run".into();
             }
         }
         log.rewrite(&entries).unwrap();
@@ -522,7 +522,7 @@ mod tests {
         );
         assert!(stop < calls.iter().position(|c| c == "untrust_ca").unwrap());
         assert!(
-            calls[stop].contains("D:/old/phoecord.exe"),
+            calls[stop].contains("D:/old/tsukcord.exe"),
             "{}",
             calls[stop]
         );

@@ -25,7 +25,7 @@ use phoecord_transport::config::Config;
 /// The table in `config.toml`.
 pub const ID: &str = "toolbox";
 /// The name on the switch that opens the toolbox.
-pub const TITLE: &str = "PhoeCord";
+pub const TITLE: &str = "Tsukcord";
 /// Where it sits without `top`, `left` and `right`: near the top, after the back and forward
 /// arrows.
 pub const TOP: f32 = 4.0;

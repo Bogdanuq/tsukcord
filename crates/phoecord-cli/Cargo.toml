@@ -1,6 +1,6 @@
 [package]
 name = "phoecord-cli"
-description = "PhoeCord command line: phoecord run / launch / setup / plugins"
+description = "Tsukcord command line: tsukcord run / launch / setup / plugins"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -52,5 +52,5 @@ tempfile = "3"
 workspace = true
 
 [[bin]]
-name = "phoecord"
+name = "tsukcord"
 path = "src/main.rs"

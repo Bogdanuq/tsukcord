@@ -450,7 +450,7 @@ pub fn is_phoecord_id(id: &str) -> bool {
 /// (task 2.4.33): a submenu, like the menu's own "Notification Settings".
 pub const SUBMENU_ID: &str = "phoecord-menu";
 /// Its label (the project's name, the same in every language).
-pub const SUBMENU_LABEL: &str = "PhoeCord";
+pub const SUBMENU_LABEL: &str = "Tsukcord";
 
 /// Whether the id a submenu builder was handed (`id_len` bytes) is PhoeCord's submenu.
 pub fn is_submenu_id(id: &[u8]) -> bool {

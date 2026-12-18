@@ -7,8 +7,8 @@
 //! (presence updates come by the hundred).
 //!
 //! ```text
-//! rest POST /channels/{id}/messages 200: phoecord 0.41 ms (body 0.05, chain 0.12, connection reused 0.01), discord 183.20 ms
-//! gateway MESSAGE_CREATE 2.1 KB: phoecord 0.33 ms (inflate 0.03, decode 0.04, chain 0.15, encode 0.09, write 0.02)
+//! rest POST /channels/{id}/messages 200: tsukcord 0.41 ms (body 0.05, chain 0.12, connection reused 0.01), discord 183.20 ms
+//! gateway MESSAGE_CREATE 2.1 KB: tsukcord 0.33 ms (inflate 0.03, decode 0.04, chain 0.15, encode 0.09, write 0.02)
 //! ```
 
 use crate::pool::Sent;

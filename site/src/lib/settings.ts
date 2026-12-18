@@ -1,5 +1,5 @@
 // Reads the built-in plugins' settings at build time from the same places the setup's settings
-// tab does: the specs in crates/phoecord-plugins/src/settings.rs and their labels in the
+// tab does: the specs in crates/tsukcord-plugins/src/settings.rs and their labels in the
 // plugins' own i18n/<lang>/<id>.ftl. Nothing about a setting is written twice.
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";

@@ -10,7 +10,7 @@ use eframe::egui::{self, Id, Rect, Sense, vec2};
 use egui_phosphor::regular as icon;
 use phoecord_proxy::config::Config;
 
-const REPO: &str = "https://github.com/Nanda070/phoecord";
+const REPO: &str = "https://github.com/Nanda070/tsukcord";
 /// PDSTheme, whose theme core the setup carries (3.1.1, 3.1.5).
 const PDSTHEME: &str = "https://github.com/PrikolProvider/PDSTheme";
 /// Midnight, whose palette is a built-in theme.
@@ -153,12 +153,12 @@ impl App {
             });
         });
 
-        // PhoeCord's own updates (2.4.5).
+        // No Tsukcord release signing key is configured.
         let t = self.tr.t("gui-settings-update");
         let h = self.tr.t("gui-settings-update-hint");
         self.setting(ui, &t, &h, |app, ui| {
             if !app.actions.self_update {
-                // Portable mode: the launcher updates PhoeCord; no switch, no button.
+                // The updater controls stay hidden until a signed Tsukcord release channel exists.
                 widgets::caption(ui, app.tr.t("gui-settings-update-portable"));
                 return;
             }
@@ -374,7 +374,7 @@ impl App {
         let (r, _) = ui.allocate_exact_size(vec2(56.0, 56.0), Sense::hover());
         theme::paint_mark(ui.painter(), r);
         ui.add_space(theme::S4);
-        widgets::h1(ui, "PhoeCord");
+        widgets::h1(ui, "Tsukcord");
         widgets::muted(
             ui,
             self.tr.f(
@@ -389,21 +389,16 @@ impl App {
         });
         ui.add_space(theme::S5);
         let source = self.tr.t("gui-about-source");
-        let issue = self.tr.t("gui-about-report");
         let terms = self.tr.t("gui-about-terms");
         match button_row(
             ui,
             vec![
                 Button::new(&source, Kind::Secondary).icon(icon::GITHUB_LOGO),
-                Button::new(&issue, Kind::Secondary).icon(icon::BUG),
                 Button::new(&terms, Kind::Secondary).icon(icon::FILE_TEXT),
             ],
         ) {
             Some(0) => ui.ctx().open_url(egui::OpenUrl::new_tab(REPO)),
-            Some(1) => ui
-                .ctx()
-                .open_url(egui::OpenUrl::new_tab(format!("{REPO}/issues"))),
-            Some(2) => {
+            Some(1) => {
                 self.terms_viewing = true;
                 self.terms_at_end = false;
             }

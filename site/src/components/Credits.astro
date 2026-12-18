@@ -1,6 +1,6 @@
 ---
 import { t, type Lang } from "../i18n";
-import { REPO } from "../lib/release";
+import { UPSTREAM_REPO } from "../lib/release";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import Icon from "./Icon.astro";
@@ -119,12 +119,12 @@ const commitWord = (n: number) => {
     <h2>{s.contact}</h2>
     <p class="cr-sub">{s.contactLead}</p>
     <div class="cr-contact">
-      <p class="cr-item">Nanda · {FOUNDER_ROLE[lang]}</p>
-      <p><Icon name="discord" size={16} /> <span class="cr-k">Discord:</span> nandak070</p>
-      <p><Icon name="telegram" size={16} /> <span class="cr-k">Telegram:</span> <a href="https://t.me/nanda070" rel="noopener">nanda070</a></p>
-      <p><Icon name="github" size={16} /> <span class="cr-k">GitHub:</span> <a href={REPO} rel="noopener">Nanda070/phoecord</a></p>
+      <p class="cr-item">Upstream PhoeCord contact (not Tsukcord support)</p>
+      <p><Icon name="discord" size={16} /> <span class="cr-k">Upstream Discord handle:</span> nandak070</p>
+      <p><Icon name="telegram" size={16} /> <span class="cr-k">Upstream Telegram:</span> <a href="https://t.me/nanda070" rel="noopener">nanda070</a></p>
+      <p><Icon name="github" size={16} /> <span class="cr-k">GitHub:</span> <a href={UPSTREAM_REPO} rel="noopener">Nanda070/phoecord</a></p>
     </div>
-    <p class="cr-note"><a href={`${REPO}/blob/main/SECURITY.md`} rel="noopener">{s.security}</a></p>
+    <p class="cr-note"><a href={`${UPSTREAM_REPO}/blob/main/SECURITY.md`} rel="noopener">{s.security}</a></p>
   </section>
 
 </div>

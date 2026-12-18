@@ -1,8 +1,8 @@
-# VoiceMessages: answers of `/phoecord voicemessage`.
+# VoiceMessages: answers of `/tsukcord voicemessage`.
 voice_messages-bad-url = Give a link to an .ogg file on cdn.discordapp.com or media.discordapp.net.
 voice_messages-not-opus = Only Ogg Opus files (.ogg) can be voice messages: { $error }.
 voice_messages-failed = Failed to send voice message: { $error }
-voice_messages-no-microphone = Recording works only with PhoeCord inside Phoenix (there is no microphone here). Give a link to an .ogg file instead.
+voice_messages-no-microphone = Recording works only with Tsukcord inside Phoenix (there is no microphone here). Give a link to an .ogg file instead.
 voice_messages-opened = The recording window is open.
 voice_messages-empty = nothing was recorded
 voice_messages-record-failed = Could not record: { $error }

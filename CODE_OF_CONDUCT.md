@@ -1,13 +1,13 @@
 # Code of Conduct
 
-These rules apply to everyone who takes part in PhoeCord: in the repository, in issues, in discussions and in the project's channels.
+These rules apply to everyone who takes part in Tsukcord: in the repository and any associated issues or discussions.
 
 ## What we expect
 
 - Respectful communication, even in an argument. We criticize code and decisions, not people.
 - Openness: if you are running late, do not understand the task or made a mistake, say so right away.
 - Helping newcomers: explain, show, answer the question.
-- Care for users: PhoeCord sees their conversations, so privacy is not optional.
+- Care for users: Tsukcord sees their conversations, so privacy is not optional.
 
 ## What is not acceptable
 
@@ -17,4 +17,4 @@ These rules apply to everyone who takes part in PhoeCord: in the repository, in 
 
 ## If something goes wrong
 
-Write to **Nanda** (Discord `nandak070`, Telegram [@nanda070](https://t.me/nanda070)). Reports are handled confidentially. Consequences range from a warning to a ban from the repository; the owners decide (see [`docs/GOVERNANCE.md`](docs/GOVERNANCE.md)).
+Tsukcord has no configured conduct-reporting contact. Do not post confidential reports in public issues or discussions. A private reporting route and responsible maintainers must be identified before reports can be submitted; no response or moderation service is promised. See [`docs/GOVERNANCE.md`](docs/GOVERNANCE.md).

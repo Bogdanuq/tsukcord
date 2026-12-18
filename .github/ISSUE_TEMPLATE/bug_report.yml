@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        A leak of personal data or secrets, or a vulnerability? **Do not open an issue**: DM `nandak070` on Discord (user ID 1219803151180370021), see [SECURITY.md](https://github.com/Nanda070/phoecord/blob/main/SECURITY.md).
+        A leak of personal data or secrets, or a vulnerability? **Do not open an issue**. Follow the SECURITY.md policy in this checkout. Tsukcord has no configured private reporting contact; upstream contacts do not represent this fork.
         Never paste Discord tokens, `ca.key` or private messages into logs.
   - type: textarea
     id: what
@@ -19,7 +19,7 @@ body:
     id: steps
     attributes:
       label: Steps to reproduce
-      placeholder: "1. phoecord launch\n2. ...\n3. ..."
+      placeholder: "1. tsukcord launch\n2. ...\n3. ..."
     validations:
       required: true
   - type: dropdown
@@ -38,13 +38,13 @@ body:
     id: plugin
     attributes:
       label: Plugin
-      description: The plugin id, if the bug is in one (`phoecord plugins`).
+      description: The plugin id, if the bug is in one (`tsukcord plugins`).
       placeholder: message_logger
   - type: input
     id: version
     attributes:
-      label: PhoeCord version
-      description: "`phoecord --version` or a commit."
+      label: Tsukcord version
+      description: "`tsukcord --version` or a commit."
     validations:
       required: true
   - type: dropdown

@@ -1,13 +1,13 @@
-//! Portable mode's proxy certificate (PhoeCord Portable M3, Windows only).
+//! Portable mode's proxy certificate (Tsukcord Portable M3, Windows only).
 //!
-//! **One PhoeCord CA per PC** (owner decision 2026-12-13, after the P5 live run on 1.0.5). A
-//! portable folder no longer makes a CA of its own in `<root>\data\phoecord`: [`choose`] picks the
+//! **One Tsukcord CA per PC** (owner decision 2026-12-13, after the P5 live run on 1.0.5). A
+//! portable folder no longer makes a CA of its own in `<root>\data\tsukcord`: [`choose`] picks the
 //! CA this PC already has, in this order, preferring one Windows trusts already so that no second
-//! PhoeCord CA is ever added to Current User > Trusted Root:
+//! Tsukcord CA is ever added to Current User > Trusted Root:
 //!
-//! 1. the installed PhoeCord's CA, `%APPDATA%\phoecord\ca.pem` + `ca.key` (read only, never
+//! 1. the installed Tsukcord's CA, `%APPDATA%\tsukcord\ca.pem` + `ca.key` (read only, never
 //!    written by portable mode);
-//! 2. the shared portable CA, `%LOCALAPPDATA%\PhoeCord-Portable\ca.pem` + `ca.key`: the same folder
+//! 2. the shared portable CA, `%LOCALAPPDATA%\Tsukcord-Portable\ca.pem` + `ca.key`: the same folder
 //!    for every portable folder on the PC, and the one thing portable mode leaves on the PC
 //!    outside its own folder;
 //! 3. none readable: the shared portable CA is created there once (under a lock file, so two
@@ -20,9 +20,8 @@
 //! that 1.0.5 or older gave its own CA ([`retire_legacy`]) removes exactly that certificate from
 //! Trusted Root (by thumbprint, after the shared one is trusted) and deletes its `ca.pem` / `ca.key`;
 //! any other PhoeCord certificate is left alone. Outside portable mode every function here does
-//! nothing (`portable == false`), and an installed PhoeCord keeps its CA in its data folder as
+//! nothing (`portable == false`), and an installed Tsukcord keeps its CA in its data folder as
 //! before.
-
 use anyhow::{Context, Result, bail};
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
@@ -31,7 +30,7 @@ use std::time::{Duration, Instant};
 pub const MARKER: &str = "proxy-ca.trusted";
 
 /// The shared portable CA's folder under `%LOCALAPPDATA%`.
-pub const SHARED_DIR: &str = "PhoeCord-Portable";
+pub const SHARED_DIR: &str = "Tsukcord-Portable";
 
 /// The lock file that makes the shared CA's creation one at a time.
 const LOCK: &str = "ca.lock";
@@ -70,9 +69,9 @@ impl CaStore for RealStore {
 /// Where a portable PhoeCord looks for the PC's CA.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Places {
-    /// The installed PhoeCord's data folder (`%APPDATA%\phoecord`).
+    /// The installed Tsukcord's data folder (`%APPDATA%\tsukcord`).
     pub installed: Option<PathBuf>,
-    /// The shared portable CA's folder (`%LOCALAPPDATA%\PhoeCord-Portable`).
+    /// The shared portable CA's folder (`%LOCALAPPDATA%\Tsukcord-Portable`).
     pub shared: Option<PathBuf>,
 }
 
@@ -81,7 +80,7 @@ impl Places {
     /// folder's own `data\local` / `data\roaming` (given only to the client) never stand in.
     pub fn system() -> Places {
         Places {
-            installed: dirs::data_dir().map(|d| d.join("phoecord")),
+            installed: dirs::data_dir().map(|d| d.join("tsukcord")),
             shared: dirs::data_local_dir().map(|d| d.join(SHARED_DIR)),
         }
     }
@@ -131,7 +130,7 @@ pub fn choose(store: &dyn CaStore, places: &Places) -> Result<Choice> {
         return Ok(c);
     }
     let Some(dir) = &places.shared else {
-        bail!("no %LOCALAPPDATA% folder for the shared PhoeCord certificate");
+        bail!("no %LOCALAPPDATA% folder for the shared Tsukcord certificate");
     };
     let made = create_shared(dir)?;
     Ok(Choice {
@@ -227,7 +226,7 @@ pub fn ensure_trusted(
     }
     if let Err(e) = store.add(ca_pem) {
         bail!(
-            "Windows did not trust the PhoeCord certificate. Press \"Yes\" in the Windows \
+            "Windows did not trust the Tsukcord certificate. Press \"Yes\" in the Windows \
              certificate window and start again ({e:#})"
         );
     }
@@ -277,7 +276,7 @@ pub fn retire_legacy(
     if was_trusted {
         store
             .remove(&pem)
-            .context("removing this folder's old PhoeCord certificate from Windows")?;
+            .context("removing this folder's old Tsukcord certificate from Windows")?;
     }
     for f in ["ca.pem", "ca.key"] {
         let _ = std::fs::remove_file(data.join(f));
@@ -357,7 +356,7 @@ mod tests {
             .ca_pem_path
     }
 
-    /// A temp PC: `installed` (`%APPDATA%\phoecord`), `shared` (`%LOCALAPPDATA%\PhoeCord-Portable`)
+    /// A temp PC: `installed` (`%APPDATA%\tsukcord`), `shared` (`%LOCALAPPDATA%\Tsukcord-Portable`)
     /// and two portable folders' `data`, all empty.
     struct Pc {
         _t: tempfile::TempDir,
@@ -375,7 +374,7 @@ mod tests {
         std::fs::create_dir_all(&folder_b).unwrap();
         Pc {
             places: Places {
-                installed: Some(r.join("roaming").join("phoecord")),
+                installed: Some(r.join("roaming").join("tsukcord")),
                 shared: Some(r.join("local").join(SHARED_DIR)),
             },
             folder_a,

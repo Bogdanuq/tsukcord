@@ -28,7 +28,6 @@ test("siteTokens throws and names what theme.rs lost", () => {
 test("theme.rs has every token the site uses", () => {
   const tokens = loadPalette();
   for (const prop of Object.keys(TOKENS)) assert.match(tokens[prop], /^#[0-9A-F]{6}$/, prop);
-  assert.equal(tokens["--bg"], "#0E0A0B");
 });
 
 test("parseStops reads the logo's gradient in order", () => {

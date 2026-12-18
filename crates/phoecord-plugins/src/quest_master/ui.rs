@@ -7,7 +7,7 @@
 //! to show. While it is open it is drawn again whenever what it shows changes, at most every
 //! [`REFRESH_MS`] (a trailing timer catches the last change); once the user closes it, it stays
 //! closed until they open it again. The consent prompt is a window of its own ([`CONSENT`]) and
-//! answers through the same path as `/phoecord quests consent` / `consent-always` / `deny`.
+//! answers through the same path as `/tsukcord quests consent` / `consent-always` / `deny`.
 //!
 //! What a plain modal draws decides the shapes: `Entry` lines (clickable, highlighted when
 //! selected) for the quests to pick, the type filter and the run's options; `Flag` lines (a ✓ or
@@ -758,7 +758,7 @@ pub(super) fn consent(st: &Engine, host: &dyn Host, app: &str) -> Modal {
 }
 
 impl Engine {
-    /// A click on the title bar button or the settings page, or `/phoecord quests open`: show
+    /// A click on the title bar button or the settings page, or `/tsukcord quests open`: show
     /// the window, starting QuestMaster (the picker) when it is not running.
     pub(super) fn ui_show(&mut self, host: &mut dyn Host) {
         self.ui_show_as(host, false);

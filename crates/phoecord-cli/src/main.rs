@@ -40,7 +40,7 @@ use std::time::{Duration, Instant};
 /// Help texts are set at run time by `help::localize`: clap wants `&'static str` here.
 #[derive(Parser)]
 #[command(
-    name = "phoecord",
+    name = "tsukcord",
     version,
     disable_help_flag = true,
     disable_version_flag = true,
@@ -655,10 +655,10 @@ pub(crate) fn ca_dir(paths: &Paths) -> Result<std::path::PathBuf> {
         return Ok(paths.data.clone());
     }
     let c = portable_ca::choose(&portable_ca::RealStore, &portable_ca::Places::system())
-        .context("finding the PhoeCord certificate of this PC")?;
+        .context("finding the Tsukcord certificate of this PC")?;
     match c.source {
         portable_ca::Source::Installed => {
-            tracing::info!("portable: using the installed PhoeCord's certificate")
+            tracing::info!("portable: using the installed Tsukcord's certificate")
         }
         portable_ca::Source::Shared => {
             tracing::info!("portable: using the shared portable certificate of this PC")
@@ -787,7 +787,7 @@ async fn run(
     l10n: &Localizer,
     lang_flag: Option<String>,
 ) -> Result<()> {
-    // Once per start, first in `phoecord.log`: whether this run keeps everything in its folder.
+    // Once per start, first in `tsukcord.log`: whether this run keeps everything in its folder.
     if let Some(portable) = phoecord_core::portable::current() {
         println!("{}", portable.log_line());
     }
@@ -812,7 +812,7 @@ async fn run(
         if upgrade::at_launch_start(&paths, l10n, env) {
             return Ok(());
         }
-        timing::step("PhoeCord update: apply a ready download");
+        timing::step("Tsukcord update: apply a ready download");
     }
     // `run` is what autostart starts and `launch` starts the client: both keep the loader in place,
     // before Discord can load the DLL.
@@ -908,7 +908,7 @@ async fn run(
                 }
                 ca_known_trusted = true;
             }
-            timing::step("PhoeCord CA trust check");
+            timing::step("Tsukcord CA trust check");
             Some(start)
         }
         None => None,
@@ -2423,7 +2423,7 @@ mod tests {
 
     #[test]
     fn a_kept_build_gets_its_own_data_folders_and_the_installed_one_none() {
-        let data = Path::new("C:/L/DiscordPhoenix/phoecord-builds/data/stable");
+        let data = Path::new("C:/L/DiscordPhoenix/tsukcord-builds/data/stable");
         let kept = build_env(Some("2.0.101321"), Some(data));
         assert_eq!(kept[0], ("PHOECORD_BUILD".into(), "2.0.101321".into()));
         let get = |vars: &[(String, String)], k: &str| {
@@ -2591,7 +2591,7 @@ mod tests {
         };
         assert_eq!(
             parsed(&[
-                "phoecord",
+                "tsukcord",
                 "launch",
                 "--channel",
                 "phoenix",
@@ -2602,12 +2602,12 @@ mod tests {
             Some(PhoenixTransport::InProcess)
         );
         assert_eq!(
-            parsed(&["phoecord", "launch", "--transport", "proxy"]).unwrap(),
+            parsed(&["tsukcord", "launch", "--transport", "proxy"]).unwrap(),
             Some(PhoenixTransport::Proxy)
         );
-        assert_eq!(parsed(&["phoecord", "launch"]).unwrap(), None);
-        assert!(parsed(&["phoecord", "launch", "--transport", "fast"]).is_err());
-        assert!(parsed(&["phoecord", "launch", "--transport", "proxy", "C:\\x.exe"]).is_err());
+        assert_eq!(parsed(&["tsukcord", "launch"]).unwrap(), None);
+        assert!(parsed(&["tsukcord", "launch", "--transport", "fast"]).is_err());
+        assert!(parsed(&["tsukcord", "launch", "--transport", "proxy", "C:\\x.exe"]).is_err());
     }
 
     #[test]
@@ -2667,7 +2667,7 @@ mod tests {
             cache_error: None,
         };
         let en = choice_line(&Localizer::new("en"), &choice);
-        assert!(en.contains("through the PhoeCord proxy"), "{en}");
+        assert!(en.contains("through the Tsukcord proxy"), "{en}");
         assert!(en.contains("checked this build now"), "{en}");
         assert!(
             en.ends_with("not found: send: no outgoing send locator"),

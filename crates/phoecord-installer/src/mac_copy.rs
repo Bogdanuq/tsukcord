@@ -293,7 +293,7 @@ mod tests {
             .arg(&bundle))
         .unwrap();
 
-        let loader = "/Users/u/Library/Application Support/phoecord/libphoecord_loader.dylib";
+        let loader = "/Users/u/Library/Application Support/tsukcord/libphoecord_loader.dylib";
         let vars = vec![
             ("DYLD_INSERT_LIBRARIES".to_string(), loader.to_string()),
             (

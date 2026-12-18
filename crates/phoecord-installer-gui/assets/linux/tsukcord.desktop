@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Tsukcord
+Comment=Install, repair and remove Tsukcord and its plugins
+Comment[ru]=Установка, починка и удаление Tsukcord и его плагинов
+Exec=tsukcord-installer
+Icon=tsukcord-installer
+Terminal=false
+Categories=Utility;
+StartupWMClass=dev.tsukcord.installer

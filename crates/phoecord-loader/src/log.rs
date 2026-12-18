@@ -1,6 +1,6 @@
-//! Append-only log file of the loader: `%LOCALAPPDATA%\PhoeCord\loader.log` on Windows,
-//! `loader.log` in PhoeCord's data folder on Linux and macOS ([`linux_data_dir`], [`mac_data_dir`]: where the proxy and the
-//! CLI keep `ca.pem` and the plugins, `~/.local/share/phoecord` by default).
+//! Append-only log file of the loader: `%LOCALAPPDATA%\Tsukcord\loader.log` on Windows,
+//! `loader.log` in Tsukcord's data folder on Linux and macOS ([`linux_data_dir`], [`mac_data_dir`]: where the proxy and the
+//! CLI keep `ca.pem` and the plugins, `~/.local/share/tsukcord` by default).
 //!
 //! Plain `std::fs`, no logging framework: the loader lives inside someone else's process and must
 //! not install global state (a `tracing` subscriber, a panic hook) the client could trip over.
@@ -13,15 +13,15 @@ use std::{
     time::{SystemTime, UNIX_EPOCH},
 };
 
-/// `<local app data>/PhoeCord/loader.log`.
+/// `<local app data>/Tsukcord/loader.log`.
 pub fn log_path(local_app_data: Option<OsString>) -> Option<PathBuf> {
     let base = PathBuf::from(local_app_data?);
-    (!base.as_os_str().is_empty()).then(|| base.join("PhoeCord").join("loader.log"))
+    (!base.as_os_str().is_empty()).then(|| base.join("Tsukcord").join("loader.log"))
 }
 
-/// PhoeCord's data folder on Linux, as `phoecord_transport::config::Paths::resolve` finds it:
-/// `$PHOECORD_DATA`, else `$XDG_DATA_HOME/phoecord` (an absolute one only, as the XDG spec and the
-/// `dirs` crate want), else `$HOME/.local/share/phoecord`. The loader runs inside the client, which
+/// Tsukcord's data folder on Linux, as `phoecord_transport::config::Paths::resolve` finds it:
+/// `$PHOECORD_DATA`, else `$XDG_DATA_HOME/tsukcord` (an absolute one only, as the XDG spec and the
+/// `dirs` crate want), else `$HOME/.local/share/tsukcord`. The loader runs inside the client, which
 /// `phoecord launch` started with its own environment, so both ends read the same variables.
 pub fn linux_data_dir(
     phoecord_data: Option<OsString>,
@@ -37,18 +37,18 @@ pub fn linux_data_dir(
         Some(xdg) => xdg,
         None => set(home)?.join(".local").join("share"),
     };
-    Some(base.join("phoecord"))
+    Some(base.join("tsukcord"))
 }
 
-/// PhoeCord's data folder on macOS (P.89), as the proxy finds it: `$PHOECORD_DATA`, else
-/// `$HOME/Library/Application Support/phoecord`.
+/// Tsukcord's data folder on macOS (P.89), as the proxy finds it: `$PHOECORD_DATA`, else
+/// `$HOME/Library/Application Support/tsukcord`.
 pub fn mac_data_dir(phoecord_data: Option<OsString>, home: Option<OsString>) -> Option<PathBuf> {
     let set = |v: Option<OsString>| v.filter(|v| !v.is_empty()).map(PathBuf::from);
     set(phoecord_data).or_else(|| {
         set(home).map(|h| {
             h.join("Library")
                 .join("Application Support")
-                .join("phoecord")
+                .join("tsukcord")
         })
     })
 }
@@ -65,7 +65,7 @@ pub fn data_dir_from_env() -> Option<PathBuf> {
     )
 }
 
-/// Default location: from the `LOCALAPPDATA` environment variable on Windows, in PhoeCord's data
+/// Default location: from the `LOCALAPPDATA` environment variable on Windows, in Tsukcord's data
 /// folder on Linux.
 pub fn default_log_path() -> Option<PathBuf> {
     if cfg!(any(target_os = "linux", target_os = "macos")) {
@@ -120,7 +120,7 @@ mod tests {
         assert_eq!(
             mac_data_dir(None, Some("/Users/u".into())),
             Some(std::path::PathBuf::from(
-                "/Users/u/Library/Application Support/phoecord"
+                "/Users/u/Library/Application Support/tsukcord"
             ))
         );
         assert_eq!(
@@ -138,7 +138,7 @@ mod tests {
         assert_eq!(
             log_path(Some("C:/Users/x/AppData/Local".into())),
             Some(PathBuf::from(
-                "C:/Users/x/AppData/Local/PhoeCord/loader.log"
+                "C:/Users/x/AppData/Local/Tsukcord/loader.log"
             ))
         );
         assert_eq!(log_path(None), None);
@@ -153,15 +153,15 @@ mod tests {
         };
         assert_eq!(
             d(None, None, Some("/home/u")),
-            Some(PathBuf::from("/home/u/.local/share/phoecord"))
+            Some(PathBuf::from("/home/u/.local/share/tsukcord"))
         );
         assert_eq!(
             d(None, Some("/data/xdg"), Some("/home/u")),
-            Some(PathBuf::from("/data/xdg/phoecord"))
+            Some(PathBuf::from("/data/xdg/tsukcord"))
         );
         assert_eq!(
             d(None, Some("relative/xdg"), Some("/home/u")),
-            Some(PathBuf::from("/home/u/.local/share/phoecord")),
+            Some(PathBuf::from("/home/u/.local/share/tsukcord")),
             "a relative XDG_DATA_HOME is ignored"
         );
         assert_eq!(
@@ -181,7 +181,7 @@ mod tests {
     #[test]
     fn appends_and_creates_folders() {
         let dir = std::env::temp_dir().join(format!("phoecord-log-test-{}", std::process::id()));
-        let path = dir.join("PhoeCord").join("loader.log");
+        let path = dir.join("Tsukcord").join("loader.log");
         let log = Logger::new(Some(path.clone()));
         log.log("one");
         log.log("two");

@@ -66,7 +66,7 @@ fn ask(guild: u64) {
             }
             Ok(Msg::OwnerValue { owner: None, .. }) => {
                 return log(&format!(
-                    "owner of server {guild}: the proxy does not know it either (see phoecord.log)"
+                    "owner of server {guild}: the proxy does not know it either (see tsukcord.log)"
                 ));
             }
             Ok(_) | Err(_) => std::thread::sleep(Duration::from_secs(3)),

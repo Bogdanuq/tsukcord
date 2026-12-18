@@ -1,4 +1,4 @@
-# Translate: ответы `/phoecord translate` и `/phoecord autotranslate`.
+# Translate: ответы `/tsukcord translate` и `/tsukcord autotranslate`.
 translate-result = { $text }
     -# Переведено с языка: { $language }
 translate-auto-on = Автоперевод **включён**: ваши сообщения переводятся перед отправкой.
@@ -26,4 +26,4 @@ window-auto-off = Автоперевод выключен.
 window-hint = Оставьте поле пустым, чтобы не менять язык. Введите код вроде de или название вроде German; auto определяет язык исходника.
 window-save = Сохранить
 window-close = Закрыть
-window-not-here = Окну перевода нужен PhoeCord внутри Phoenix; используйте вкладку настроек или /phoecord translate.
+window-not-here = Окну перевода нужен Tsukcord внутри Phoenix; используйте вкладку настроек или /tsukcord translate.

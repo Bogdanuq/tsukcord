@@ -36,3 +36,13 @@ Exceptions and third-party notices:
   contributors) carries a header naming the original file.
 
 PhoeCord is not affiliated with Discord Inc., Vencord or Zed Industries.
+
+Tsukcord is a community derivative of PhoeCord. The original copyright, license, and third-party
+notices above remain in force; Tsukcord changes are distributed under GPL-3.0-or-later.
+
+The Tsukcord logo in `crates/phoecord-installer-gui/assets/icon/` was supplied by the project owner.
+Its source URL was provided by the project owner; no separate license metadata was supplied.
+
+The Tsukcord banner in `crates/phoecord-installer-gui/assets/background/tsukcord-banner.png`
+was supplied by the project owner and converted from the provided Discord CDN WebP URL. No
+separate license metadata was supplied.

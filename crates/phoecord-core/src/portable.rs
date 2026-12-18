@@ -1,16 +1,16 @@
-//! Portable mode (groundwork for PhoeCord Portable, plan `phoecord-portable` M1; Windows only).
+//! Portable mode (groundwork for Tsukcord Portable, plan `phoecord-portable` M1; Windows only).
 //!
-//! A file `portable.txt` beside the running `phoecord.exe`, or one folder up (the layout
-//! `<root>\app\phoecord.exe` + `<root>\portable.txt`), makes PhoeCord run from the folder that
-//! holds it: every path PhoeCord and the Discord Phoenix it starts use is inside that folder, so
+//! A file `portable.txt` beside the running `tsukcord.exe`, or one folder up (the layout
+//! `<root>\app\tsukcord.exe` + `<root>\portable.txt`), makes Tsukcord run from the folder that
+//! holds it: every path Tsukcord and the Discord Phoenix it starts use is inside that folder, so
 //! nothing is written to the real `%APPDATA%` / `%LOCALAPPDATA%`.
 //!
 //! ```text
 //! <root>\portable.txt
-//! <root>\app\phoecord.exe ...          PhoeCord itself (the launcher's business)
+//! <root>\app\tsukcord.exe ...          Tsukcord itself (the launcher's business)
 //! <root>\phoenix\DiscordPhoenix\app    the one place Phoenix is installed, updated and found
-//! <root>\data\phoecord\                PHOECORD_CONFIG (config.toml) and PHOECORD_DATA
-//! <root>\data\local\                   LOCALAPPDATA of the client (the loader's PhoeCord\ folder)
+//! <root>\data\tsukcord\               PHOECORD_CONFIG (config.toml) and PHOECORD_DATA
+//! <root>\data\local\                   LOCALAPPDATA of the client (Tsukcord's cache folder)
 //! <root>\data\roaming\                 APPDATA of the client
 //! <root>\data\temp\                    TEMP and TMP of the client
 //! <root>\data\phoenix\{local,roaming}  LIBDISCORD_DATA_DIR / LIBDISCORD_ROAMING_DIR
@@ -70,12 +70,12 @@ impl Portable {
         self.root.join("data")
     }
 
-    /// `PHOECORD_DATA`: `<root>\data\phoecord` (plugins, themes, `ca.*`, logs, updates).
+    /// `PHOECORD_DATA`: `<root>\data\tsukcord` (plugins, themes, `ca.*`, logs, updates).
     pub fn phoecord_data(&self) -> PathBuf {
-        self.data().join("phoecord")
+        self.data().join("tsukcord")
     }
 
-    /// `PHOECORD_CONFIG`: `<root>\data\phoecord\config.toml`.
+    /// `PHOECORD_CONFIG`: `<root>\data\tsukcord\config.toml`.
     pub fn config_file(&self) -> PathBuf {
         self.phoecord_data().join("config.toml")
     }
@@ -248,7 +248,7 @@ mod tests {
 
     fn temp(name: &str) -> PathBuf {
         let dir =
-            std::env::temp_dir().join(format!("phoecord-portable-{name}-{}", std::process::id()));
+            std::env::temp_dir().join(format!("tsukcord-portable-{name}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
         dir
@@ -258,7 +258,7 @@ mod tests {
     fn marker_beside_the_exe() {
         let root = temp("beside");
         fs::write(root.join(MARKER), "").unwrap();
-        let p = Portable::find(&root.join("phoecord.exe")).unwrap();
+        let p = Portable::find(&root.join("tsukcord.exe")).unwrap();
         assert_eq!(p.root(), root);
         fs::remove_dir_all(&root).unwrap();
     }
@@ -268,7 +268,7 @@ mod tests {
         let root = temp("up");
         fs::create_dir_all(root.join("app")).unwrap();
         fs::write(root.join(MARKER), "").unwrap();
-        let p = Portable::find(&root.join("app").join("phoecord.exe")).unwrap();
+        let p = Portable::find(&root.join("app").join("tsukcord.exe")).unwrap();
         assert_eq!(p.root(), root);
         fs::remove_dir_all(&root).unwrap();
     }
@@ -279,7 +279,7 @@ mod tests {
         fs::create_dir_all(root.join("app")).unwrap();
         fs::write(root.join(MARKER), "").unwrap();
         fs::write(root.join("app").join(MARKER), "").unwrap();
-        let p = Portable::find(&root.join("app").join("phoecord.exe")).unwrap();
+        let p = Portable::find(&root.join("app").join("tsukcord.exe")).unwrap();
         assert_eq!(p.root(), root.join("app"));
         fs::remove_dir_all(&root).unwrap();
     }
@@ -289,18 +289,18 @@ mod tests {
         let root = temp("none");
         fs::create_dir_all(root.join("a").join("b")).unwrap();
         fs::write(root.join(MARKER), "").unwrap();
-        assert!(Portable::find(&root.join("a").join("b").join("phoecord.exe")).is_none());
+        assert!(Portable::find(&root.join("a").join("b").join("tsukcord.exe")).is_none());
         // A directory called portable.txt is not the marker.
         let other = temp("dir");
         fs::create_dir_all(other.join(MARKER)).unwrap();
-        assert!(Portable::find(&other.join("phoecord.exe")).is_none());
+        assert!(Portable::find(&other.join("tsukcord.exe")).is_none());
         fs::remove_dir_all(&root).unwrap();
         fs::remove_dir_all(&other).unwrap();
     }
 
     #[test]
     fn a_bare_exe_name_finds_nothing() {
-        assert!(Portable::find(Path::new("phoecord.exe")).is_none());
+        assert!(Portable::find(Path::new("tsukcord.exe")).is_none());
         assert!(Portable::find(Path::new("")).is_none());
     }
 
@@ -319,7 +319,7 @@ mod tests {
         ] {
             assert!(path.starts_with("R"), "{}", path.display());
         }
-        assert_eq!(p.config_file(), Path::new("R/data/phoecord/config.toml"));
+        assert_eq!(p.config_file(), Path::new("R/data/tsukcord/config.toml"));
         assert_eq!(p.phoenix_local(), Path::new("R/phoenix"));
         assert_eq!(p.log_line(), "portable: root R");
     }

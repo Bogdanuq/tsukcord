@@ -115,7 +115,7 @@ pub struct Phoenix {
     /// Which Phoenix build `phoecord launch --channel phoenix` starts (2.4.30): `None` (the
     /// default) or `latest` follows `release` (2.4.31; `latest` downloads a newer build before
     /// starting), `installed` is the installed one, a version one of the builds kept beside it
-    /// (`…\DiscordPhoenix\phoecord-builds\<version>`). `--build` overrides it for one launch. A
+    /// (`…\DiscordPhoenix\tsukcord-builds\<version>`). `--build` overrides it for one launch. A
     /// version no longer there starts the installed build.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub build: Option<String>,
@@ -223,7 +223,7 @@ impl Paths {
             portable.map(|p| p.config_file()).unwrap_or_else(|| {
                 dirs::config_dir()
                     .unwrap_or_else(|| PathBuf::from("."))
-                    .join("phoecord")
+                    .join("tsukcord")
                     .join("config.toml")
             })
         });
@@ -231,7 +231,7 @@ impl Paths {
             portable.map(|p| p.phoecord_data()).unwrap_or_else(|| {
                 dirs::data_dir()
                     .unwrap_or_else(|| PathBuf::from("."))
-                    .join("phoecord")
+                    .join("tsukcord")
             })
         });
         Paths { config, data }
@@ -408,8 +408,8 @@ mod tests {
     #[test]
     fn without_portable_the_os_folders_are_used() {
         let paths = Paths::resolve_with(None, None, None);
-        assert!(paths.config.ends_with("phoecord/config.toml"));
-        assert!(paths.data.ends_with("phoecord"));
+        assert!(paths.config.ends_with("tsukcord/config.toml"));
+        assert!(paths.data.ends_with("tsukcord"));
         let paths = Paths::resolve_with(Some("a".into()), Some("b".into()), None);
         assert_eq!(paths.config, Path::new("a"));
         assert_eq!(paths.data, Path::new("b"));

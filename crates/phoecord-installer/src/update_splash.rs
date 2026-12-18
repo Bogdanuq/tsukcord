@@ -1,6 +1,6 @@
 //! The "Updating PhoeCord to x.y.z" splash (owner, 2026-12-13): while `phoecord launch` hands
 //! over to the setup of a downloaded update, nothing was on screen for the seconds the setup
-//! takes, so the user could not tell PhoeCord was updating.
+//! takes, so the user could not tell Tsukcord was updating.
 //!
 //! The window is the installer GUI's `--update-splash` mode (`phoecord-installer-gui`); this
 //! module is the protocol between it and `phoecord`, all through two small files in
@@ -12,7 +12,7 @@
 //!   the client ([`Outcome::Started`]) or the one that could not hand over ([`Outcome::Failed`]).
 //!   The splash polls it ([`next`]) and fades out.
 //!
-//! The setup replaces `phoecord-installer.exe` and ends it when it runs, so the splash runs from
+//! The setup replaces `tsukcord-installer.exe` and ends it when it runs, so the splash runs from
 //! a copy in the temp folder ([`copy_for_run`]). A splash that nobody ends closes itself after
 //! [`MAX_SECS`]. No network, no registry; nothing here changes how the update is installed.
 
@@ -182,7 +182,7 @@ pub fn touch_window(data: &Path, now: u64) {
 }
 
 /// Whether a PhoeCord window is open now: it touched [`WINDOW_FILE`] a moment ago, or (macOS) a
-/// `phoecord-installer` process runs (the splash's own copy has another name).
+/// `tsukcord-installer` process runs (the splash's own copy has another name).
 pub fn window_open(data: &Path, now: u64) -> bool {
     let alive = std::fs::read_to_string(dir(data).join(WINDOW_FILE))
         .ok()
@@ -195,7 +195,7 @@ fn process_running() -> bool {
     #[cfg(target_os = "macos")]
     {
         std::process::Command::new("/usr/bin/pgrep")
-            .args(["-x", "phoecord-installer"])
+            .args(["-x", "tsukcord-installer"])
             .output()
             .is_ok_and(|o| o.status.success() && !o.stdout.is_empty())
     }

@@ -1,4 +1,4 @@
-// Writes site/public/contributors.json: login, avatar, profile and commit count per contributor.
+// Writes upstream PhoeCord credits to site/public/contributors.json: login, avatar, profile and commit count.
 //   node scripts/contributors.mjs            (GITHUB_TOKEN from the environment, or `gh auth token`)
 // On any failure the existing file is left alone and the exit code is 0: the site then builds
 // with the last good copy, or without the list at all.
@@ -29,7 +29,7 @@ const TEAM = new Set(
 const auth = token();
 const headers = {
   Accept: "application/vnd.github+json",
-  "User-Agent": "phoecord-site",
+  "User-Agent": "tsukcord-site",
   ...(auth ? { Authorization: `Bearer ${auth}` } : {}),
 };
 

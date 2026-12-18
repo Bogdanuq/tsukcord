@@ -13,18 +13,18 @@
 //! Switching it on: `[plugins.quest_master] enabled = true` (off by default; it is one of the
 //! owner's userplugins, not a default plugin). Its window (`ui.rs`: the picker, the dashboard
 //! and the consent prompt) opens from a title bar button, its settings page and
-//! `/phoecord quests open`; the commands below do the same without it:
-//! - `/phoecord quests list`: the quest picker (incomplete quests, type and reward),
-//! - `/phoecord quests start` (picker's START with every quest checked) or
-//!   `/phoecord quests start <quest id>` (only that quest),
-//! - `/phoecord quests stop` (STOP), `/phoecord quests retry` (Retry: stop, reopen after 1.1 s),
-//! - `/phoecord quests status` (the task cards), `/phoecord quests claim <quest id>` (CLAIM REWARD),
-//! - `/phoecord quests consent <app id>` / `consent-always <app id>` / `deny`: the bypass's
+//! `/tsukcord quests open`; the commands below do the same without it:
+//! - `/tsukcord quests list`: the quest picker (incomplete quests, type and reward),
+//! - `/tsukcord quests start` (picker's START with every quest checked) or
+//!   `/tsukcord quests start <quest id>` (only that quest),
+//! - `/tsukcord quests stop` (STOP), `/tsukcord quests retry` (Retry: stop, reopen after 1.1 s),
+//! - `/tsukcord quests status` (the task cards), `/tsukcord quests claim <quest id>` (CLAIM REWARD),
+//! - `/tsukcord quests consent <app id>` / `consent-always <app id>` / `deny`: the bypass's
 //!   "Authorize application?" dialog (Authorize, "don't ask again this session", Cancel; 60 s).
 //!
-//! Progress and the script's log lines go to the PhoeCord log; with `fileLogging` every line,
-//! debug included, is also appended to `plugins/quest_master/questmaster.log` in PhoeCord's data
-//! folder (`%APPDATA%\phoecord` on Windows; the script's
+//! Progress and the script's log lines go to the Tsukcord log; with `fileLogging` every line,
+//! debug included, is also appended to `plugins/quest_master/questmaster.log` in Tsukcord's data
+//! folder (`%APPDATA%\tsukcord` on Windows; the script's
 //! `Documents/QuestMaster/questmaster.log`). A completed quest raises a desktop notification, as
 //! the script's `Notification` does; its toasts are notifications too.
 //!
@@ -119,7 +119,7 @@ const MAX_RETRIES: u32 = 3;
 const LOG_FILE: &str = "questmaster.log";
 /// Where [`LOG_FILE`] is, in PhoeCord's data folder (`Paths::plugin_dir`).
 const LOG_PATH: &str = "plugins/quest_master/questmaster.log";
-/// Timer that runs what a `/phoecord quests` command asked for, in this plugin's own scope.
+/// Timer that runs what a `/tsukcord quests` command asked for, in this plugin's own scope.
 const CMD_TAG: &str = "cmd";
 const RETRYABLE: [u16; 6] = [429, 500, 502, 503, 504, 408];
 const CLIENT_ERRORS: [u16; 5] = [400, 403, 404, 409, 410];
@@ -242,7 +242,7 @@ enum Phase {
     Idle,
     /// Reading the quests before the picker.
     Loading,
-    /// The picker is open: waiting for `/phoecord quests start`.
+    /// The picker is open: waiting for `/tsukcord quests start`.
     Picker,
     /// The main loop runs.
     Running,
@@ -435,7 +435,7 @@ enum Cmd {
     Retry,
     Claim(String),
     Refresh,
-    /// `/phoecord quests open`: the window, as the title bar button shows it.
+    /// `/tsukcord quests open`: the window, as the title bar button shows it.
     Open,
     /// The consent prompt's Authorize (`remember`: "don't ask again this session") or Cancel.
     Consent {
@@ -445,7 +445,7 @@ enum Cmd {
     },
 }
 
-/// Everything QuestMaster knows, shared with its `/phoecord quests` command.
+/// Everything QuestMaster knows, shared with its `/tsukcord quests` command.
 struct Engine {
     rng: Rng,
     /// Test clock; `None` = the system clock.
@@ -2318,7 +2318,7 @@ fn is_interaction(method: &str, route: &str) -> bool {
     method == "POST" && route.trim_end_matches('/') == "/interactions"
 }
 
-/// `/phoecord quests ...`.
+/// `/tsukcord quests ...`.
 fn is_our_command(body: &Val) -> bool {
     body.str_at(&["data", "name"]) == Some(crate::commands::COMMAND_NAME)
         && body.at(&["data", "options"]).is_some_and(|o| {
@@ -2366,7 +2366,7 @@ impl QuestMaster {
         }
     }
 
-    /// `/phoecord quests <action> [quest]`: the dashboard's buttons.
+    /// `/tsukcord quests <action> [quest]`: the dashboard's buttons.
     pub fn command(&self) -> Box<dyn Subcommand> {
         let state = self.state.clone();
         FnCmd::new(
@@ -2610,7 +2610,7 @@ impl Plugin for QuestMaster {
                 body: Some(body),
             } if is_interaction(method, route) => {
                 if is_our_command(body) {
-                    // The `/phoecord` command runs after this plugin; act on it in our own scope.
+                    // The `/tsukcord` command runs after this plugin; act on it in our own scope.
                     let _ = host.schedule(50, CMD_TAG);
                 } else if !st.pending.is_empty() {
                     st.run_cmds(host);

@@ -1,116 +1,35 @@
-<p align="center">
-  <img src="assets/logo.svg" alt="PhoeCord" width="88" height="88" />
-</p>
+# Tsukcord
 
-<h1 align="center">PhoeCord</h1>
+Tsukcord is a community rebrand and source derivative of [PhoeCord](https://github.com/Nanda070/phoecord), a native mod/plugin system for Discord's Phoenix client. It carries over PhoeCord's Rust/GPUI client loader, local proxy, plugin and theme system, and Vencord-inspired plugin compatibility; it is not a Vencord port or an official Discord product.
 
-<p align="center">
-  <strong>The first mod loader for Discord Phoenix, Discord's new native client written in Rust (GPUI).</strong><br />
-  Vencord-style plugins for it, in Rust.
-</p>
+The supplied Tsukcord logo is used in the native installer UI and Windows/Linux package icons. The upstream PhoeCord copyright, GPL-3.0-or-later license, and third-party notices are preserved in [`NOTICE`](NOTICE), [`LICENSE`](LICENSE), and [`LICENSES/`](LICENSES/).
 
-<p align="center">
-  <a href="https://github.com/Nanda070/phoecord/releases/latest"><img src="https://img.shields.io/github/v/release/Nanda070/phoecord?style=flat-square&color=ff8a1f&label=release" alt="Latest release" /></a>
-  <a href="https://github.com/Nanda070/phoecord/releases"><img src="https://img.shields.io/github/downloads/Nanda070/phoecord/total?style=flat-square&color=ff4d1a&label=downloads" alt="Total downloads" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-3da639?style=flat-square" alt="GPL-3.0" /></a>
-  <a href="https://discord.gg/dV3pVd2aDY"><img src="https://img.shields.io/badge/discord-join-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord server" /></a>
-</p>
+## Current status
 
-<p align="center">
-  <a href="https://phoecord.dev/download"><b>⬇ Download PhoeCord</b></a> ·
-  <a href="https://github.com/Nanda070/phoecord/releases/latest">Releases</a>
-</p>
+- The workspace is a source fork; there is no Tsukcord release repository or release signing key configured.
+- Upstream update keys are not trusted by Tsukcord. Automatic and manual update checks fail closed before network access until Tsukcord controls its own release key.
+- The upstream package and website links are not Tsukcord downloads. Do not install upstream binaries as Tsukcord.
+- The Phoenix loader and signature tables come from the PhoeCord source. The read-only `check` command can validate a local Discord build; it does not inject into or modify Discord.
 
-<p align="center">
-  <a href="https://phoecord.dev">Website</a> ·
-  <a href="https://phoecord.dev/plugins">Plugins</a> ·
-  <a href="https://github.com/Nanda070/phoecord-portable">Portable</a> ·
-  <a href="https://discord.gg/dV3pVd2aDY">Discord</a> ·
-  <a href="docs/README.md">Docs</a> ·
-  <a href="CONTRIBUTING.md">Contributing</a>
-</p>
+## Build and inspect
 
----
-
-## Highlights
-
-- **120+ plugins** with Vencord's names: MessageLogger (deleted messages stay under a red tint with the edit history), FakeNitro, PermissionsViewer, ImageZoom, PinDMs, SpotifyControls, QuestMaster and more.
-- **Import from Vencord**: your plugin settings carry over 1:1 (`phoecord import-vencord`), Vencord themes convert with `phoecord theme import`.
-- **Themes** that cover the whole Phoenix window, plus PhoeCord's own settings pages inside the client.
-- **Network plugins through a local proxy** on Windows, Linux and macOS: they keep working after client updates. The on-screen layer (settings pages, themes, plugins that draw in the client) runs on Windows and Linux; on macOS (Apple Silicon) its first part runs since the next release.
-- **Structural locators**: hooks are found from the client's own code, not from fixed addresses, so an update breaks at most the on-screen layer, never the client.
-- **WASM plugins** (Rust or TypeScript) load without a restart; install third-party plugins without rebuilding anything.
-- **Private**: a certificate made on your machine, limited to Discord's domains. No telemetry.
-- **Signed updates**: installed copies update themselves and check every file before installing.
-
-## How it works
-
-Phoenix is a compiled Rust binary: there is no JavaScript to patch and no stable ABI between builds. So PhoeCord works in two layers, and an update can break at most the smaller one.
-
-| | |
-|:---|:---|
-| 🌐 **Network** | A local proxy rewrites Discord's REST and Gateway traffic. Most plugins live here |
-| 🎨 **UI** | A small in-process loader for themes, a settings tab and on-screen extras. If it misses after an update, only the UI turns off |
-
-## Install
-
-Download the installer for Windows, Linux or macOS from **[phoecord.dev/download](https://phoecord.dev/download)** or the [latest release](https://github.com/Nanda070/phoecord/releases/latest), run it, then open Discord with the **Discord Phoenix (PhoeCord)** shortcut. Installed copies update themselves.
-
-## Plugins
-
-Plugin names match Vencord's. The full list with search: **[phoecord.dev/plugins](https://phoecord.dev/plugins)**; every Vencord plugin is mapped one by one in [`docs/PLUGINS.md`](docs/PLUGINS.md). Languages: English and Russian.
-
-<details>
-<summary>Plugins that ship today (grouped)</summary>
-
-- **Messages:** MessageLogger, ClearURLs, TextReplace, SilentTyping, SilentMessageToggle, NoReplyMention, ReplyTimestamp, MessageClickActions, QuickReply, QuickMention, AddAttachments, CtrlEnterSend, ComposerSelect, TypingTweaks, NoTypingAnimation, ViewRaw, Translate, ShikiCodeblocks
-- **Media and nitro:** FakeNitro, ImageZoom, ViewIcons, AlwaysAnimate, NoMosaic, BetterGifAltText, GifPaste, VoiceMessages, VoiceDownload, VolumeBooster, PictureInPicture, GreetStickerPicker
-- **Servers, DMs and users:** PinDMs, PermissionsViewer, ShowConnections, MemberCount, PlatformIndicators, RelationshipNotifier, ForceOwnerCrown, RoleColorEverywhere, BetterRoleDot, RadialStatus, ColorSighted, UserVoiceShow, WhoReacted, ServerListIndicators, ReadAllNotificationsButton
-- **Voice and music:** CallTimer, VoiceChatDoubleClick, SpotifyControls, SpotifyShareCommands, MusicRichPresence, DisableCallIdle
-- **Privacy and cleanup:** NoTrack (on by default), AnonymiseFileNames, NoBlockedMessages, NoPendingCount, NoF1, AlwaysTrust, StreamerModeOnStream
-- **Client:** BetterSettings, BetterSessions, Experiments, ClientTheme, USRBG, Decor, QuestMaster, CharacterCounter (Windows)
-- **Themes:** Default, High Contrast and Light, which update themselves with PhoeCord (a theme you edited is kept)
-
-Everything except NoTrack is off until you turn it on.
-
-</details>
-
-## Community
-
-Questions, themes, plugin ideas and release news: **[discord.gg/dV3pVd2aDY](https://discord.gg/dV3pVd2aDY)**. Bugs and feature requests go to [Issues](https://github.com/Nanda070/phoecord/issues); vulnerabilities and leaks privately, see [`SECURITY.md`](SECURITY.md).
-
-## Build
+Requires the Rust toolchain from the workspace MSRV (`Rust 1.88+`). From the repository root:
 
 ```bash
-git clone https://github.com/nanda070/phoecord && cd phoecord
-cargo run                       # Rust 1.88+
-bash scripts/check.sh           # all checks (Windows: powershell -File scripts/check.ps1)
+cargo run -p phoecord-installer-gui -- --dry-run --demo
+cargo run -p phoecord-cli -- check "C:/path/to/Discord.exe" --signatures signatures --no-addresses
 ```
 
-Branches, commits and PRs: [`CONTRIBUTING.md`](CONTRIBUTING.md). Rules for people and AI agents: [`AGENTS.md`](docs/AGENTS.md). Where every file lives: [`docs/CODE_MAP.md`](docs/CODE_MAP.md). Porting a plugin into PhoeCord: [`docs/PORTING_PLUGINS.md`](docs/PORTING_PLUGINS.md). Writing your own WASM plugin (Rust or TypeScript): [`docs/plugins/`](docs/plugins/README.md).
+The first command opens the installer against simulated Discord installs and a simulated trust store. The second only reads the executable and reports signature/locator matches. Neither command installs into or launches the installed Discord client.
 
-## Contributors
+Rust crate/package identifiers retain the inherited namespace for source compatibility; shipped executables, package artifacts and default configuration/data folders use Tsukcord names.
 
-<!-- contributors:start -->
-<p>
-  <a href="https://github.com/Nanda070" title="Nanda070"><img src="https://github.com/Nanda070.png?size=96" width="64" height="64" alt="Nanda070" /></a>
-  <a href="https://github.com/Kennurken" title="Kennurken"><img src="https://github.com/Kennurken.png?size=96" width="64" height="64" alt="Kennurken" /></a>
-  <a href="https://github.com/ctyzc" title="ctyzc"><img src="https://github.com/ctyzc.png?size=96" width="64" height="64" alt="ctyzc" /></a>
-  <a href="https://github.com/meeeooooowwwwwww" title="meeeooooowwwwwww"><img src="https://github.com/meeeooooowwwwwww.png?size=96" width="64" height="64" alt="meeeooooowwwwwww" /></a>
-  <a href="https://github.com/matveee" title="matveee"><img src="https://github.com/matveee.png?size=96" width="64" height="64" alt="matveee" /></a>
-  <a href="https://github.com/buslan07" title="buslan07"><img src="https://github.com/buslan07.png?size=96" width="64" height="64" alt="buslan07" /></a>
-  <a href="https://github.com/Jinjer07" title="Jinjer07"><img src="https://github.com/Jinjer07.png?size=96" width="64" height="64" alt="Jinjer07" /></a>
-  <a href="https://github.com/Tymon3310" title="Tymon3310"><img src="https://github.com/Tymon3310.png?size=96" width="64" height="64" alt="Tymon3310" /></a>
-  <a href="https://github.com/claude" title="claude"><img src="https://github.com/claude.png?size=96" width="64" height="64" alt="claude" /></a>
-</p>
-<!-- contributors:end -->
+## Project guidance
 
-Everyone with a merged commit, from GitHub's contributors list ([graph](https://github.com/Nanda070/phoecord/graphs/contributors)); refreshed by itself: the [Contributors workflow](.github/workflows/contributors.yml) reruns `scripts/update_contributors.py` after each merge and once a day, and merges the change once CI is green. Want to join? See [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- [`docs/README.md`](docs/README.md): documentation index
+- [`docs/AGENTS.md`](docs/AGENTS.md): repository engineering rules
+- [`docs/CODE_MAP.md`](docs/CODE_MAP.md): source map
+- [`CONTRIBUTING.md`](CONTRIBUTING.md): contribution workflow
+- [`SECURITY.md`](SECURITY.md): vulnerability reporting
 
-Thanks to [Vencord](https://github.com/Vendicated/Vencord) for the plugin ideas and to [Zed](https://github.com/zed-industries/zed) for open-sourcing GPUI. Not affiliated with Discord Inc., Vencord or Zed Industries.
-
----
-
-<p align="center">
-  <sub>© 2026 Cheterin Group · <a href="LICENSE">GPL-3.0</a> · <a href="SECURITY.md">report a leak privately</a></sub>
-</p>
+Tsukcord is unofficial and not affiliated with Discord Inc., Vencord, Zed Industries, or the PhoeCord maintainers. Client modification may violate Discord's Terms of Service and carries account risk. See the upstream license and notices before redistributing this derivative.

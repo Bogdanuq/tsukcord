@@ -1,7 +1,6 @@
 ---
-import { t, DISCORD, type Lang } from "../i18n";
+import { t, type Lang } from "../i18n";
 import { loadPlugins } from "../lib/plugins";
-import { getRelease } from "../lib/release";
 import PluginCard from "./PluginCard.astro";
 import Fig from "./Fig.astro";
 
@@ -11,7 +10,6 @@ const s = t(lang);
 const plugins = loadPlugins();
 const ready = plugins.filter((p) => p.status === "done" || p.status === "partial").length;
 const planned = plugins.filter((p) => p.status === "planned").length;
-const release = await getRelease();
 const HIGHLIGHTS = ["FakeNitro", "MessageLogger", "NoTrack", "SilentTyping", "ClearURLs", "PlatformIndicators"];
 const highlights = HIGHLIGHTS.map((n) => plugins.find((p) => p.name === n)).filter((p) => p !== undefined);
 ---
@@ -35,7 +33,7 @@ const highlights = HIGHLIGHTS.map((n) => plugins.find((p) => p.name === n)).filt
       <div class="ledger">
         <p><b>{ready}</b><span>{s.stats.ready}</span></p>
         <p><b>{planned}+</b><span>{s.stats.planned}</span></p>
-        <p class="sys"><b>{s.stats.systems}</b>{release.tag && <span>{s.hero.version}: <a href={release.url}>{release.tag}</a></span>}</p>
+        <p class="sys"><b>{s.stats.systems}</b><span>{s.hero.version}</span></p>
       </div>
     </div>
     <Fig lang={lang} />
@@ -55,17 +53,10 @@ const highlights = HIGHLIGHTS.map((n) => plugins.find((p) => p.name === n)).filt
     </div>
   </section>
 
-  <section class="community">
-    <div>
-      <h2>{s.community.title}</h2>
-      <p>{s.community.text}</p>
-    </div>
-    <a class="btn btn-light" href={DISCORD} rel="noopener">{s.community.button}</a>
-  </section>
 </div>
 
 <script>
-  // Obsidian's idea: name the visitor's system on the button. Without JS it stays "Download".
+  // Name the source-build call to action for the visitor's system.
   const a = document.getElementById("hero-download");
   const ua = navigator.userAgent;
   const os = /Windows/i.test(ua) ? "windows" : /Mac/i.test(ua) && !/iPhone|iPad/i.test(ua) ? "macos" : /Linux|X11/i.test(ua) && !/Android/i.test(ua) ? "linux" : null;

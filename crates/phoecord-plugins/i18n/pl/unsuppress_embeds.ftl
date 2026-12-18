@@ -1,4 +1,4 @@
-# UnsuppressEmbeds: answers of `/phoecord unsuppress`.
+# UnsuppressEmbeds: answers of `/tsukcord unsuppress`.
 unsuppress_embeds-shown = Osadzenia są znów widoczne.
 unsuppress_embeds-hidden = Osadzenia są ukryte.
 unsuppress_embeds-not-found = Nie znaleziono wiadomości na tym kanale.

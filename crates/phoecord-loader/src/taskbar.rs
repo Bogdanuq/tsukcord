@@ -330,19 +330,19 @@ mod tests {
 
     #[test]
     fn command_quotes_the_path() {
-        let p = PathBuf::from(r"C:\Program Files\PhoeCord\phoecord.exe");
+        let p = PathBuf::from(r"C:\Program Files\Tsukcord\tsukcord.exe");
         assert_eq!(
             relaunch_command(&p).as_deref(),
-            Some(r#""C:\Program Files\PhoeCord\phoecord.exe" launch --channel phoenix"#)
+            Some(r#""C:\Program Files\Tsukcord\tsukcord.exe" launch --channel phoenix"#)
         );
     }
 
     #[test]
     fn command_without_spaces_is_still_quoted() {
-        let p = PathBuf::from(r"C:\pc\phoecord.exe");
+        let p = PathBuf::from(r"C:\pc\tsukcord.exe");
         assert_eq!(
             relaunch_command(&p).as_deref(),
-            Some(r#""C:\pc\phoecord.exe" launch --channel phoenix"#)
+            Some(r#""C:\pc\tsukcord.exe" launch --channel phoenix"#)
         );
     }
 

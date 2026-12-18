@@ -367,7 +367,7 @@ pub mod gate_only {
     /// For a full start of a build no signature table names: runs the structural locators on
     /// `exe` now (seconds the first time, then cached), so the loader's early hooks, placed before
     /// the client's code runs and before the loader could locate anything itself, find their
-    /// targets in `%LOCALAPPDATA%\PhoeCord\locators.json` on this very start. `None` for a build
+    /// targets in `%LOCALAPPDATA%\Tsukcord\locators.json` on this very start. `None` for a build
     /// with a table (nothing to do), else whether the core targets were found.
     #[must_use]
     pub fn warm_structural(exe: &Path, signatures: Option<&Path>) -> Option<bool> {
@@ -584,7 +584,7 @@ mod tests {
         fn new() -> Machine {
             let t = tempfile::tempdir().unwrap();
             let app = t.path().join("DiscordPhoenix").join("app");
-            let signatures = t.path().join("PhoeCord").join("signatures");
+            let signatures = t.path().join("Tsukcord").join("signatures");
             std::fs::create_dir_all(&app).unwrap();
             std::fs::create_dir_all(&signatures).unwrap();
             std::fs::write(signatures.join("phoenix.toml"), "[build.\"1\"]\n").unwrap();

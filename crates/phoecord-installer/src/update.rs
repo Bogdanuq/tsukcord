@@ -3,7 +3,7 @@
 //! Three moments, never in the middle of a session:
 //!
 //! 1. **Check** ([`Updater::check`], at most once a day, in the background of the installer window
-//!    and of `phoecord run`): read the release list, take the newest release that is not a draft,
+//!    and of `tsukcord run`): read the release list, take the newest release that is not a draft,
 //!    not marked prerelease and has no `-` in its tag; if it is newer than this build, download the
 //!    installer that matches how PhoeCord was installed ([`Kind`]), the release's `SHA256SUMS` and
 //!    its minisign signature `SHA256SUMS.minisig`; the signature must verify with the public key
@@ -12,9 +12,9 @@
 //!    is the one listed. A build without a key, a missing or bad signature, a missing asset, a
 //!    missing sums file, a file that is not listed in it or any mismatch is refused.
 //! 2. **Apply** ([`Updater::ready`] then [`plan`], at the next start of the window or of
-//!    `phoecord run`): the downloaded file is hashed again, then handed to the OS's own installer
+//!    `tsukcord run`): the downloaded file is hashed again, then handed to the OS's own installer
 //!    (Windows: the NSIS setup, silent; macOS: the `.app` is replaced from the `.dmg`; Linux: `dpkg`
-//!    or `rpm` through `pkexec`, from the window only, since `phoecord run` has nobody to ask for the
+//!    or `rpm` through `pkexec`, from the window only, since `tsukcord run` has nobody to ask for the
 //!    password).
 //! 3. **Tell** ([`Updater::settle`], at every start): once the running build is the pending
 //!    version, the update is recorded as applied, its file removed, and the window shows it once.
@@ -33,34 +33,17 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-/// The release list of this repository (`[workspace.package] repository` in `Cargo.toml`).
-/// `PHOECORD_UPDATE_URL` replaces it (a local mirror for manual tests; `http://` only to this
-/// computer).
+/// The release feed for this fork. `PHOECORD_UPDATE_URL` is only for explicit local test mirrors;
+/// there is no Tsukcord release endpoint until the project has its own signed releases.
 pub fn releases_url() -> String {
-    if let Some(u) = std::env::var_os("PHOECORD_UPDATE_URL") {
-        return u.to_string_lossy().into_owned();
-    }
-    let repo = env!("CARGO_PKG_REPOSITORY").trim_end_matches('/');
-    let path = repo
-        .strip_prefix("https://github.com/")
-        .unwrap_or("nanda070/phoecord");
-    format!("https://api.github.com/repos/{path}/releases?per_page=20")
+    std::env::var_os("PHOECORD_UPDATE_URL")
+        .map(|u| u.to_string_lossy().into_owned())
+        .unwrap_or_default()
 }
 
-/// The repository's own pages (`https://github.com/<owner>/<repo>`), the fallback when the API
-/// refuses the release list (GitHub's 60 requests an hour per IP without a token answer 403, often
-/// on a shared or VPN address): `releases/latest/download/…` is not rate-limited. `None` when
-/// `PHOECORD_UPDATE_URL` points at a local mirror.
+/// No Tsukcord release page is configured. Local test mirrors deliberately have no web fallback.
 pub fn site_url() -> Option<String> {
-    if std::env::var_os("PHOECORD_UPDATE_URL").is_some() {
-        return None;
-    }
-    let repo = env!("CARGO_PKG_REPOSITORY").trim_end_matches('/');
-    Some(if repo.starts_with("https://github.com/") {
-        repo.to_string()
-    } else {
-        "https://github.com/nanda070/phoecord".to_string()
-    })
+    None
 }
 
 /// The version of this build.
@@ -191,7 +174,7 @@ pub enum Kind {
 
 /// The Debian and RPM package name (`Cargo.toml`, `[package.metadata.packager.deb]` and
 /// `[package.metadata.generate-rpm]`).
-pub const PACKAGE: &str = "phoecord";
+pub const PACKAGE: &str = "tsukcord";
 
 /// Which [`Kind`] the binary at `exe` is. `exists` is the file system (a parameter for tests).
 pub fn detect(os: Os, exe: &Path, exists: &dyn Fn(&Path) -> bool) -> Kind {
@@ -230,13 +213,13 @@ pub fn detect(os: Os, exe: &Path, exists: &dyn Fn(&Path) -> bool) -> Kind {
 /// `std::env::consts::ARCH`. `None`: this kind is not updated automatically.
 pub fn asset_name(kind: &Kind, version: &Version, arch: &str) -> Option<String> {
     Some(match kind {
-        Kind::Nsis => format!("PhoeCord_{version}_x64-setup.exe"),
+        Kind::Nsis => format!("Tsukcord_{version}_x64-setup.exe"),
         Kind::MacApp { .. } => {
             let a = if arch == "aarch64" { "aarch64" } else { "x64" };
-            format!("PhoeCord_{version}_{a}.dmg")
+            format!("Tsukcord_{version}_{a}.dmg")
         }
-        Kind::Deb => format!("PhoeCord_{version}_amd64.deb"),
-        Kind::Rpm => format!("PhoeCord_{version}_x86_64.rpm"),
+        Kind::Deb => format!("Tsukcord_{version}_amd64.deb"),
+        Kind::Rpm => format!("Tsukcord_{version}_x86_64.rpm"),
         Kind::Portable => return None,
     })
 }
@@ -290,7 +273,7 @@ impl Fetch for HttpFetch {
     }
 }
 
-/// The network for the check `phoecord launch` makes before the client starts: looking for a
+/// The network for the check `tsukcord launch` makes before the client starts: looking for a
 /// release (the list, `SHA256SUMS` and its signature) shares one short budget, so a slow or dead
 /// network cannot hold Discord's start; the installer itself gets [`LaunchFetch::DOWNLOAD`].
 pub struct LaunchFetch {
@@ -378,7 +361,7 @@ pub struct State {
     /// The last update that was installed; `shown` once the window told the user.
     #[serde(default)]
     pub applied: Option<Applied>,
-    /// Why the last check or install failed, for the window and `phoecord upgrade`.
+    /// Why the last check or install failed, for the window and `tsukcord upgrade`.
     #[serde(default)]
     pub error: Option<String>,
     /// The pending version Discord's "ready, installs at the next start" toast was shown for
@@ -398,13 +381,13 @@ pub struct Pending {
     pub sha256: String,
     pub page: String,
     /// Starts that tried to install it. After [`MAX_ATTEMPTS`] it is no longer tried on its own,
-    /// so a setup that keeps failing cannot keep the window from opening; `phoecord upgrade`
+    /// so a setup that keeps failing cannot keep the window from opening; `tsukcord upgrade`
     /// resets it.
     #[serde(default)]
     pub attempts: u32,
 }
 
-/// How often one downloaded update is tried before it waits for `phoecord upgrade`.
+/// How often one downloaded update is tried before it waits for `tsukcord upgrade`.
 pub const MAX_ATTEMPTS: u32 = 2;
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -414,7 +397,7 @@ pub struct Applied {
     pub page: String,
     #[serde(default)]
     pub shown: bool,
-    /// Discord's "PhoeCord updated" toast was shown (the loader writes it); apart from `shown`,
+    /// Discord's "Tsukcord updated" toast was shown (the loader writes it); apart from `shown`,
     /// which is the window's.
     #[serde(default)]
     pub toast_shown: bool,
@@ -461,7 +444,7 @@ impl std::fmt::Display for Refused {
         match self {
             Refused::NoKey => write!(f, "this build has no update signing key"),
             Refused::NoSignature => write!(f, "the release has no {SUMS_SIG}"),
-            Refused::BadSignature => write!(f, "{SUMS_SIG} does not verify with PhoeCord's key"),
+            Refused::BadSignature => write!(f, "{SUMS_SIG} does not verify with this build's key"),
             Refused::WrongRelease(c) => {
                 write!(f, "{SUMS_SIG} was made for another release ({c:?})")
             }
@@ -469,7 +452,7 @@ impl std::fmt::Display for Refused {
             Refused::NoIntelMac => write!(
                 f,
                 "macOS Intel builds are no longer published (Apple Silicon only); \
-                 build PhoeCord from source to keep up to date"
+                 build Tsukcord from source to keep up to date"
             ),
             Refused::NoSums => write!(f, "the release has no {SUMS}"),
             Refused::NotListed(n) => write!(f, "{n} is not listed in {SUMS}"),
@@ -508,7 +491,8 @@ impl<'a> Updater<'a> {
             arch: std::env::consts::ARCH.to_string(),
             url: releases_url(),
             site: site_url(),
-            key: UPDATE_KEY.to_string(),
+            // Do not trust the inherited PhoeCord release keys in a Tsukcord build.
+            key: String::new(),
             fetch,
             portable: phoecord_core::portable::current().is_some(),
         }
@@ -536,6 +520,9 @@ impl<'a> Updater<'a> {
         if self.skip_portable() {
             return Ok(Checked::Portable);
         }
+        if minisign_verify::PublicKey::decode(&self.key).is_err() {
+            return Err(Refused::NoKey.into());
+        }
         let mut s = self.state();
         if !force
             && s.last_check
@@ -556,7 +543,7 @@ impl<'a> Updater<'a> {
         let r = self.check_now(&mut s);
         s.error = match &r {
             Err(e) => Some(format!("{e:#}")),
-            // "did not install after N tries" stays until `phoecord upgrade` resets the tries.
+            // "did not install after N tries" stays until `tsukcord upgrade` resets the tries.
             Ok(_)
                 if s.pending
                     .as_ref()
@@ -722,7 +709,7 @@ impl<'a> Updater<'a> {
             return Ok(None);
         };
         if !self.is_newer(&p.version) || p.attempts >= MAX_ATTEMPTS {
-            return Ok(None); // settled by [`Self::settle`], or waiting for `phoecord upgrade`
+            return Ok(None); // settled by [`Self::settle`], or waiting for `tsukcord upgrade`
         }
         if self.file_ok(&p) {
             let path = self.dir.join(&p.file);
@@ -764,7 +751,7 @@ impl<'a> Updater<'a> {
             p.attempts += 1;
             if p.attempts >= MAX_ATTEMPTS {
                 s.error = Some(format!(
-                    "PhoeCord {} did not install after {} tries; run `phoecord upgrade` to try again, or install it by hand",
+                    "Tsukcord {} did not install after {} tries; run `tsukcord upgrade` to try again, or install it by hand",
                     p.version, p.attempts
                 ));
             }
@@ -781,7 +768,7 @@ impl<'a> Updater<'a> {
         self.save(&s)
     }
 
-    /// Keep why an install did not go through, for the window and `phoecord upgrade`.
+    /// Keep why an install did not go through, for the window and `tsukcord upgrade`.
     pub fn record_error(&self, why: &str) -> Result<()> {
         let mut s = self.state();
         s.error = Some(why.to_string());
@@ -789,7 +776,7 @@ impl<'a> Updater<'a> {
     }
 }
 
-/// Who applies the update: the installer window, `phoecord run` (autostart), or `phoecord launch`
+/// Who applies the update: the installer window, `tsukcord run` (autostart), or `tsukcord launch`
 /// (the "Discord Phoenix (PhoeCord)" shortcut) before it starts the client.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Who {
@@ -816,7 +803,7 @@ pub enum Action {
 }
 
 /// The NSIS switches PhoeCord's template understands (`assets/installer/nsis/installer.nsi`):
-/// `/S` silent, `/R` start the window afterwards, `/LAUNCHPROXY` start `phoecord run` afterwards
+/// `/S` silent, `/R` start the window afterwards, `/LAUNCHPROXY` start `tsukcord run` afterwards
 /// (no flag of its own may start with `P`, `R` or `S`: NSIS `GetOptions` matches prefixes).
 pub const NSIS_SILENT: &str = "/S";
 pub const NSIS_RELAUNCH: &str = "/R";
@@ -834,7 +821,7 @@ pub fn nsis_install_dir(window: &Path) -> Option<String> {
 
 /// How to install `file` from `who`. `window` is the installer window binary; `autostart` says
 /// whether the proxy starts at login (so it is started again after the update). `None`: this
-/// install cannot be updated from here (Linux packages from `phoecord run`: no one to type the
+/// install cannot be updated from here (Linux packages from `tsukcord run`: no one to type the
 /// password), the window does it.
 pub fn plan(
     kind: &Kind,
@@ -879,7 +866,7 @@ pub fn plan(
                 program: window.to_path_buf(),
             },
         ],
-        // `phoecord run` is the LaunchAgent with KeepAlive: it exits after this and launchd
+        // `tsukcord run` is the LaunchAgent with KeepAlive: it exits after this and launchd
         // starts the new binary.
         (Kind::MacApp { app }, Who::Proxy) => vec![Action::ReplaceApp {
             dmg: file.to_path_buf(),
@@ -920,7 +907,7 @@ pub fn execute(actions: &[Action], restart_proxy: &dyn Fn() -> Result<()>) -> Re
         match a {
             Action::Spawn { program, args } => {
                 // The setup must not inherit the "this is the copy without a window" mark of a
-                // `phoecord launch` that started it: what it starts has to decide for itself
+                // `tsukcord launch` that started it: what it starts has to decide for itself
                 // (`phoecord-cli`'s `detach`).
                 Command::new(program)
                     .args(args)
@@ -1025,11 +1012,11 @@ pub fn now() -> u64 {
         .unwrap_or_default()
 }
 
-/// How often a running `phoecord run` looks again (owner, 2026-12-12: every hour, like
+/// How often a running `tsukcord run` looks again (owner, 2026-12-12: every hour, like
 /// [`CHECK_EVERY`]): a found download is installed if no Discord runs.
 pub const RECHECK_EVERY: u64 = CHECK_EVERY;
 
-/// Whether `phoecord launch` looks for a release before it starts the client (owner,
+/// Whether `tsukcord launch` looks for a release before it starts the client (owner,
 /// 2026-12-12): automatic updates on, nothing downloaded yet (a download is installed by
 /// [`apply_at_launch`] without a lookup), and the last check at least [`CHECK_EVERY`] ago or
 /// never. `now` and `State::last_check` are Unix seconds.
@@ -1045,7 +1032,7 @@ pub const RELAUNCH_FILE: &str = "relaunch.json";
 /// A [`RELAUNCH_FILE`] older than this is not followed: that click is long forgotten.
 pub const RELAUNCH_MAX_AGE: u64 = 15 * 60;
 
-/// What [`save_relaunch`] keeps: the arguments of `phoecord launch` (after the program) and the
+/// What [`save_relaunch`] keeps: the arguments of `tsukcord launch` (after the program) and the
 /// environment that picked its client.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Relaunch {
@@ -1075,7 +1062,7 @@ pub fn take_relaunch(data_dir: &Path, now: u64) -> Option<Relaunch> {
     (now.saturating_sub(r.at) <= RELAUNCH_MAX_AGE).then_some(r)
 }
 
-/// Why `phoecord launch` does not install the downloaded update before it starts the client.
+/// Why `tsukcord launch` does not install the downloaded update before it starts the client.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum LaunchSkip {
     /// `[update] auto = false`.
@@ -1087,7 +1074,7 @@ pub enum LaunchSkip {
     ClientRunning,
 }
 
-/// Whether `phoecord launch` installs the update before it starts the client (owner,
+/// Whether `tsukcord launch` installs the update before it starts the client (owner,
 /// 2026-12-11): only with automatic updates on, a verified download, and no Discord running.
 pub fn apply_at_launch(auto: bool, ready: bool, client_running: bool) -> Result<(), LaunchSkip> {
     if !auto {
@@ -1101,7 +1088,7 @@ pub fn apply_at_launch(auto: bool, ready: bool, client_running: bool) -> Result<
     }
 }
 
-/// Whether a running `phoecord run` may install a download now: nobody uses it. `loaders` is the
+/// Whether a running `tsukcord run` may install a download now: nobody uses it. `loaders` is the
 /// loader IPC connections it serves (one per Phoenix through PhoeCord), `client_running` whether
 /// any Discord client runs (an Electron client through the proxy has no loader).
 pub fn proxy_may_apply(auto: bool, loaders: usize, client_running: bool) -> bool {
@@ -1249,7 +1236,7 @@ mod tests {
 
     /// A fake GitHub with release 0.6.0 carrying the Windows setup, SHA256SUMS and its signature.
     fn github(setup: &[u8], listed: Option<&[u8]>) -> FakeFetch {
-        let name = "PhoeCord_0.6.0_x64-setup.exe";
+        let name = "Tsukcord_0.6.0_x64-setup.exe";
         let list = serde_json::json!([
             release("v0.7.0-rc.1", false, true, &[name]),
             release("v0.6.0", false, false, &[name, SUMS, SUMS_SIG]),
@@ -1260,7 +1247,7 @@ mod tests {
         f.bodies
             .insert(format!("https://dl.test/v0.6.0/{name}"), setup.to_vec());
         let sums = format!(
-            "{}  {name}\n{}  PhoeCord_0.6.0_amd64.deb\n",
+            "{}  {name}\n{}  Tsukcord_0.6.0_amd64.deb\n",
             sha256_hex(listed.unwrap_or(setup)),
             "0".repeat(64)
         );
@@ -1282,6 +1269,20 @@ mod tests {
         }
     }
 
+    #[test]
+    fn system_updater_without_key_refuses_before_network() {
+        let t = tempfile::tempdir().unwrap();
+        let f = FakeFetch::default();
+        let mut u = Updater::system(t.path(), Path::new("tsukcord.exe"), &f);
+        u.portable = false;
+        let e = u.check(1, true).unwrap_err();
+        assert_eq!(refused(e), Refused::NoKey);
+        assert!(
+            f.asked.borrow().is_empty(),
+            "an unsigned Tsukcord build must not query the upstream release feed"
+        );
+    }
+
     fn refused(e: anyhow::Error) -> Refused {
         e.downcast::<Refused>().expect("a refusal")
     }
@@ -1289,11 +1290,11 @@ mod tests {
     #[test]
     fn only_a_release_signed_with_the_compiled_key_is_downloaded() {
         let t = tempfile::tempdir().unwrap();
-        let setup_url = "https://dl.test/v0.6.0/PhoeCord_0.6.0_x64-setup.exe";
+        let setup_url = "https://dl.test/v0.6.0/Tsukcord_0.6.0_x64-setup.exe";
 
         // No signature file in the release.
         let mut f = github(b"setup", None);
-        let name = "PhoeCord_0.6.0_x64-setup.exe";
+        let name = "Tsukcord_0.6.0_x64-setup.exe";
         let list = serde_json::json!([release("v0.6.0", false, false, &[name, SUMS])]);
         f.bodies.insert(LIST.into(), list.to_string().into_bytes());
         let e = updater(t.path(), Kind::Nsis, &f)
@@ -1330,12 +1331,12 @@ mod tests {
         let sums = f.bodies[&format!("https://dl.test/v0.6.0/{SUMS}")].clone();
         f.bodies.insert(
             format!("https://dl.test/v0.6.0/{SUMS_SIG}"),
-            owner().sign(&sums, "phoecord 0.5.0"),
+            owner().sign(&sums, "tsukcord 0.5.0"),
         );
         let e = updater(t.path(), Kind::Nsis, &f)
             .check(1, true)
             .unwrap_err();
-        assert_eq!(refused(e), Refused::WrongRelease("phoecord 0.5.0".into()));
+        assert_eq!(refused(e), Refused::WrongRelease("tsukcord 0.5.0".into()));
 
         // Garbage in place of the signature.
         let mut f = github(b"setup", None);
@@ -1351,9 +1352,13 @@ mod tests {
         // A build without a key refuses every update.
         let f = github(b"setup", None);
         let mut u = updater(t.path(), Kind::Nsis, &f);
-        u.key = UPDATE_KEY.lines().next().unwrap_or_default().to_string();
+        u.key = String::new();
         let e = u.check(1, true).unwrap_err();
         assert_eq!(refused(e), Refused::NoKey);
+        assert!(
+            f.asked.borrow().is_empty(),
+            "an untrusted release key must fail before network access"
+        );
 
         // Nothing was kept by any of them.
         assert!(updater(t.path(), Kind::Nsis, &f).state().pending.is_none());
@@ -1424,7 +1429,7 @@ mod tests {
 
     /// GitHub's pages without its API: release 0.6.0 signed with `key` under `comment`.
     fn pages_only(key: &TestKey, comment: &str) -> FakeFetch {
-        let name = "PhoeCord_0.6.0_x64-setup.exe";
+        let name = "Tsukcord_0.6.0_x64-setup.exe";
         let sums = format!("{}  {name}\n", sha256_hex(b"setup"));
         let sig = key.sign(sums.as_bytes(), comment);
         let mut f = FakeFetch::default();
@@ -1448,7 +1453,7 @@ mod tests {
         match u.check(1, true).unwrap() {
             Checked::Ready(p) => {
                 assert_eq!(p.version, "0.6.0");
-                assert_eq!(p.file, "PhoeCord_0.6.0_x64-setup.exe");
+                assert_eq!(p.file, "Tsukcord_0.6.0_x64-setup.exe");
                 assert_eq!(p.page, format!("{SITE}/releases/tag/v0.6.0"));
             }
             other => panic!("expected a download, got {other:?}"),
@@ -1471,7 +1476,7 @@ mod tests {
         assert!(!f.asked.borrow().iter().any(|a| a.ends_with(".exe")));
 
         // A prerelease is never taken from the page either.
-        let f = pages_only(&owner(), "phoecord 0.7.0-rc.1");
+        let f = pages_only(&owner(), "tsukcord 0.7.0-rc.1");
         let mut u = updater(t.path(), Kind::Nsis, &f);
         u.site = Some(SITE.into());
         let e = format!("{:#}", u.check(1, true).unwrap_err());
@@ -1517,26 +1522,26 @@ mod tests {
     fn the_install_kind_follows_where_the_binary_is() {
         let none = |_: &Path| false;
         let all = |_: &Path| true;
-        let w = Path::new(r"C:\Users\u\AppData\Local\PhoeCord\phoecord.exe");
+        let w = Path::new(r"C:\Users\u\AppData\Local\Tsukcord\tsukcord.exe");
         assert_eq!(detect(Os::Windows, w, &all), Kind::Nsis);
         assert_eq!(detect(Os::Windows, w, &none), Kind::Portable);
-        let m = Path::new("/Applications/PhoeCord.app/Contents/MacOS/phoecord");
+        let m = Path::new("/Applications/Tsukcord.app/Contents/MacOS/tsukcord");
         assert_eq!(
             detect(Os::MacOs, m, &none),
             Kind::MacApp {
-                app: PathBuf::from("/Applications/PhoeCord.app")
+                app: PathBuf::from("/Applications/Tsukcord.app")
             }
         );
         assert_eq!(
-            detect(Os::MacOs, Path::new("/usr/local/bin/phoecord"), &none),
+            detect(Os::MacOs, Path::new("/usr/local/bin/tsukcord"), &none),
             Kind::Portable
         );
-        let l = Path::new("/usr/bin/phoecord");
-        let dpkg = |p: &Path| p == Path::new("/var/lib/dpkg/info/phoecord.list");
+        let l = Path::new("/usr/bin/tsukcord");
+        let dpkg = |p: &Path| p == Path::new("/var/lib/dpkg/info/tsukcord.list");
         assert_eq!(detect(Os::Linux, l, &dpkg), Kind::Deb);
         assert_eq!(detect(Os::Linux, l, &none), Kind::Rpm);
         assert_eq!(
-            detect(Os::Linux, Path::new("/home/u/phoecord/phoecord"), &all),
+            detect(Os::Linux, Path::new("/home/u/tsukcord/tsukcord"), &all),
             Kind::Portable
         );
     }
@@ -1549,23 +1554,23 @@ mod tests {
         };
         assert_eq!(
             asset_name(&Kind::Nsis, &v, "x86_64").unwrap(),
-            "PhoeCord_1.0.0_x64-setup.exe"
+            "Tsukcord_1.0.0_x64-setup.exe"
         );
         assert_eq!(
             asset_name(&app, &v, "aarch64").unwrap(),
-            "PhoeCord_1.0.0_aarch64.dmg"
+            "Tsukcord_1.0.0_aarch64.dmg"
         );
         assert_eq!(
             asset_name(&app, &v, "x86_64").unwrap(),
-            "PhoeCord_1.0.0_x64.dmg"
+            "Tsukcord_1.0.0_x64.dmg"
         );
         assert_eq!(
             asset_name(&Kind::Deb, &v, "x86_64").unwrap(),
-            "PhoeCord_1.0.0_amd64.deb"
+            "Tsukcord_1.0.0_amd64.deb"
         );
         assert_eq!(
             asset_name(&Kind::Rpm, &v, "x86_64").unwrap(),
-            "PhoeCord_1.0.0_x86_64.rpm"
+            "Tsukcord_1.0.0_x86_64.rpm"
         );
         assert_eq!(asset_name(&Kind::Portable, &v, "x86_64"), None);
     }
@@ -1605,13 +1610,13 @@ mod tests {
         let e = u.check(1_000, false).unwrap_err();
         assert_eq!(
             e.downcast_ref::<Refused>(),
-            Some(&Refused::Mismatch("PhoeCord_0.6.0_x64-setup.exe".into()))
+            Some(&Refused::Mismatch("Tsukcord_0.6.0_x64-setup.exe".into()))
         );
         assert!(u.ready().unwrap().is_none());
         assert!(
             !t.path()
                 .join(DIR)
-                .join("PhoeCord_0.6.0_x64-setup.exe")
+                .join("Tsukcord_0.6.0_x64-setup.exe")
                 .exists()
         );
         assert!(u.state().error.unwrap().contains("does not match"));
@@ -1645,7 +1650,7 @@ mod tests {
             "v0.6.0",
             false,
             false,
-            &["PhoeCord_0.6.0_x64-setup.exe"]
+            &["Tsukcord_0.6.0_x64-setup.exe"]
         )]);
         f.bodies.insert(LIST.into(), list.to_string().into_bytes());
         let e = updater(t.path(), Kind::Nsis, &f)
@@ -1817,7 +1822,7 @@ mod tests {
         let u = updater(t.path(), Kind::Nsis, &f);
         u.check(1, false).unwrap();
         std::fs::write(
-            t.path().join(DIR).join("PhoeCord_0.6.0_x64-setup.exe"),
+            t.path().join(DIR).join("Tsukcord_0.6.0_x64-setup.exe"),
             b"evil",
         )
         .unwrap();
@@ -1826,7 +1831,7 @@ mod tests {
         assert!(
             !t.path()
                 .join(DIR)
-                .join("PhoeCord_0.6.0_x64-setup.exe")
+                .join("Tsukcord_0.6.0_x64-setup.exe")
                 .exists()
         );
     }
@@ -1842,8 +1847,8 @@ mod tests {
             u.begin_apply().unwrap(); // ...and the setup did not install it
         }
         assert!(u.ready().unwrap().is_none(), "the window must open");
-        assert!(u.state().error.unwrap().contains("phoecord upgrade"));
-        // `phoecord upgrade` (a forced check) gives it its tries back, without a new download.
+        assert!(u.state().error.unwrap().contains("tsukcord upgrade"));
+        // `tsukcord upgrade` (a forced check) gives it its tries back, without a new download.
         assert!(matches!(u.check(2, true).unwrap(), Checked::Ready(_)));
         assert!(u.ready().unwrap().is_some());
     }
@@ -1868,7 +1873,7 @@ mod tests {
         assert!(
             !t.path()
                 .join(DIR)
-                .join("PhoeCord_0.6.0_x64-setup.exe")
+                .join("Tsukcord_0.6.0_x64-setup.exe")
                 .exists()
         );
         assert_eq!(u.settle().unwrap(), Some(a), "still unshown");
@@ -1879,7 +1884,7 @@ mod tests {
     #[test]
     fn plans_per_os_and_caller() {
         let file = Path::new("/d/updates/f");
-        let win = Path::new("/app/phoecord-installer");
+        let win = Path::new("/app/tsukcord-installer");
         let args = |a: &[Action]| match &a[0] {
             Action::Spawn { args, .. } => args.clone(),
             other => panic!("{other:?}"),
@@ -1923,10 +1928,10 @@ mod tests {
         let l = plan(&Kind::Nsis, file, Who::Launch, win, false).unwrap();
         assert_eq!(args(&l), ["/S", "/LAUNCHCLIENT", "/D=/app"]);
         // /D= is last, and the folder is not quoted (a space stays inside the one argument).
-        let spaced = Path::new("/My Apps/PhoeCord/phoecord-installer");
+        let spaced = Path::new("/My Apps/Tsukcord/tsukcord-installer");
         let l = plan(&Kind::Nsis, file, Who::Launch, spaced, false).unwrap();
-        assert_eq!(args(&l).last().unwrap(), "/D=/My Apps/PhoeCord");
-        assert_eq!(nsis_install_dir(Path::new("phoecord-installer")), None);
+        assert_eq!(args(&l).last().unwrap(), "/D=/My Apps/Tsukcord");
+        assert_eq!(nsis_install_dir(Path::new("tsukcord-installer")), None);
         assert_eq!(plan(&app, file, Who::Launch, win, true), None);
         assert_eq!(plan(&Kind::Deb, file, Who::Launch, win, true), None);
         assert_eq!(plan(&Kind::Portable, file, Who::Launch, win, true), None);
@@ -1953,8 +1958,8 @@ mod tests {
             );
         }
         // The console programs are started hidden (a plain `Exec` opens a visible console).
-        assert!(nsi.contains("phoecord.exe' 'resume-launch' SW_HIDE"));
-        assert!(nsi.contains("phoecord.exe' 'run' SW_HIDE"));
+        assert!(nsi.contains("tsukcord.exe' 'resume-launch' SW_HIDE"));
+        assert!(nsi.contains("tsukcord.exe' 'run' SW_HIDE"));
         assert!(nsi.contains("Function .onInstFailed"));
     }
 
@@ -1996,12 +2001,12 @@ mod tests {
         assert!(discord_in(tasklist));
         assert!(discord_in("\"discord.EXE\",\"1\"\n"));
         assert!(!discord_in(
-            "\"phoecord.exe\",\"1\"\n\"Update.exe\",\"2\"\n\"DiscordSetup.exe\",\"3\"\n"
+            "\"tsukcord.exe\",\"1\"\n\"Update.exe\",\"2\"\n\"DiscordSetup.exe\",\"3\"\n"
         ));
         let ps = "/sbin/launchd\n/Applications/Discord.app/Contents/MacOS/Discord\n";
         assert!(discord_in(ps));
         assert!(discord_in("DiscordPTB\n"));
-        assert!(!discord_in("bash\n/usr/bin/phoecord\n"));
+        assert!(!discord_in("bash\n/usr/bin/tsukcord\n"));
         assert!(!discord_in(""));
     }
 
@@ -2054,12 +2059,10 @@ mod tests {
     }
 
     #[test]
-    fn the_default_list_is_this_repository() {
+    fn the_default_updater_has_no_release_endpoint() {
         if std::env::var_os("PHOECORD_UPDATE_URL").is_none() {
-            assert_eq!(
-                releases_url(),
-                "https://api.github.com/repos/nanda070/phoecord/releases?per_page=20"
-            );
+            assert!(releases_url().is_empty());
+            assert_eq!(site_url(), None);
         }
         assert!(is_loopback_http("http://127.0.0.1:8080/x"));
         assert!(!is_loopback_http("http://127.0.0.1@evil.test/"));

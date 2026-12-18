@@ -17,7 +17,7 @@
 //! - `should_ping_listed` (default `true`): `true` pings only the listed users and roles, `false`
 //!   pings everyone except them.
 //!
-//! Live diagnosis (Stable 2.0.101321, proxy transport): the plugin writes one `phoecord.log` line
+//! Live diagnosis (Stable 2.0.101321, proxy transport): the plugin writes one `tsukcord.log` line
 //! per reply it decided on (`no_reply_mention: reply to <id>: replied_user set to false (was
 //! ...)`), and, once per run, the key names of the first message send that is no reply, so a
 //! send of another shape than `message_reference` shows in the log. No line at all for a reply

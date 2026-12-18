@@ -311,7 +311,7 @@ impl System for RealSystem {
                 .args([
                     "-NoProfile",
                     "-Command",
-                    "Get-CimInstance Win32_Process -Filter \"Name='phoecord.exe'\" |                      ForEach-Object { \"$($_.ProcessId)`t$($_.CommandLine)\" }",
+                    "Get-CimInstance Win32_Process -Filter \"Name='tsukcord.exe'\" |                      ForEach-Object { \"$($_.ProcessId)`t$($_.CommandLine)\" }",
                 ])
                 .output()
         } else {
@@ -456,10 +456,10 @@ pub mod fake {
     pub fn env(os: Os, root: &Path) -> Env {
         Env {
             os,
-            data_dir: root.join("data/phoecord"),
+            data_dir: root.join("data/tsukcord"),
             home: root.join("home"),
             config_home: root.join("home/.config"),
-            proxy_exe: root.join("bin/phoecord"),
+            proxy_exe: root.join("bin/tsukcord"),
             start_menu: root.join("appdata/Start Menu/Programs"),
             applications_dir: root.join("home/.local/share/applications"),
             portable: false,
@@ -469,26 +469,26 @@ pub mod fake {
     #[test]
     fn selects_only_proxy_processes_of_our_binaries() {
         let exes = [
-            PathBuf::from("C:/Users/a b/phoecord.exe"),
-            PathBuf::from("D:/x/phoecord.exe"),
+            PathBuf::from("C:/Users/a b/tsukcord.exe"),
+            PathBuf::from("D:/x/tsukcord.exe"),
         ];
         let listing = [
-            r#"10	"C:\Users\a b\phoecord.exe" run"#,
-            r"11	C:\Users\a b\phoecord.exe launch --channel canary",
-            r#"12	"c:\users\a b\PHOECORD.EXE" --lang ru run"#,
-            r#"13	"C:\Users\a b\phoecord.exe" uninstall"#,
-            r#"14	"E:\other\phoecord.exe" run"#,
-            r#"15	"D:\x\phoecord.exe" run"#,
-            r#"99	"D:\x\phoecord.exe" run"#,
+            r#"10	"C:\Users\a b\tsukcord.exe" run"#,
+            r"11	C:\Users\a b\tsukcord.exe launch --channel canary",
+            r#"12	"c:\users\a b\TSUKCORD.EXE" --lang ru run"#,
+            r#"13	"C:\Users\a b\tsukcord.exe" uninstall"#,
+            r#"14	"E:\other\tsukcord.exe" run"#,
+            r#"15	"D:\x\tsukcord.exe" run"#,
+            r#"99	"D:\x\tsukcord.exe" run"#,
         ]
         .join("\n");
         assert_eq!(
             select_proxy_pids(&listing, &exes, Os::Windows, 99),
             vec![10, 11, 12, 15]
         );
-        let ps = " 7 /home/u/bin/phoecord run\n 8 /home/u/bin/phoecord plugins\n 9 /usr/bin/phoecord run\n";
+        let ps = " 7 /home/u/bin/tsukcord run\n 8 /home/u/bin/tsukcord plugins\n 9 /usr/bin/tsukcord run\n";
         assert_eq!(
-            select_proxy_pids(ps, &[PathBuf::from("/home/u/bin/phoecord")], Os::Linux, 1),
+            select_proxy_pids(ps, &[PathBuf::from("/home/u/bin/tsukcord")], Os::Linux, 1),
             vec![7]
         );
     }

@@ -148,8 +148,8 @@ pub enum ClientKind {
 impl ClientKind {
     /// Tells the clients apart by where the executable lives. Phoenix lives in one of two kinds
     /// of folder, and no Electron client uses either name:
-    /// - PhoeCord's own install, `%LOCALAPPDATA%\DiscordPhoenix\app\` (2.1.1), and the builds
-    ///   kept beside it (`DiscordPhoenix\phoecord-builds\<version>`);
+    /// - the installed Discord Phoenix client, `%LOCALAPPDATA%\DiscordPhoenix\app\` (2.1.1), and
+    ///   builds kept beside it (`DiscordPhoenix\tsukcord-builds\<version>`);
     /// - Discord's early access inside ordinary Stable Discord,
     ///   `%LOCALAPPDATA%\Discord\phoenix-<version>\` (2026-12-11), next to the Electron builds in
     ///   `app-<version>`.

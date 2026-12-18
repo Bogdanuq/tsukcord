@@ -87,7 +87,7 @@ impl App {
         if !crate::splash::mark_in_flight(&ctx) {
             theme::paint_mark(&p, mark);
         }
-        let name = p.layout_no_wrap("PhoeCord".into(), theme::semibold(16.0), color::TEXT);
+        let name = p.layout_no_wrap("Tsukcord".into(), theme::semibold(16.0), color::TEXT);
         let name_right = mark.right() + 10.0 + name.size().x;
         let cy = mark.center().y;
         let narrow = full.width() < 560.0;
@@ -450,7 +450,7 @@ mod tests {
     #[test]
     fn shown_once_per_machine_not_after_updates() {
         let t = tempfile::tempdir().unwrap();
-        let data = t.path().join("data/phoecord");
+        let data = t.path().join("data/tsukcord");
         assert!(needed(&data), "nothing recorded yet");
         mark_done(&data).unwrap();
         assert!(!needed(&data));

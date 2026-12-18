@@ -1,4 +1,4 @@
-//! Portable mode's tidy-up of `%LOCALAPPDATA%\DiscordPhoenix` (PhoeCord Portable M9, Windows).
+//! Portable mode's tidy-up of `%LOCALAPPDATA%\DiscordPhoenix` (Tsukcord Portable M9, Windows).
 //!
 //! Phoenix resolves the known folder itself (`SHGetKnownFolderPath`), so it writes caches and logs
 //! to the PC's own `%LOCALAPPDATA%\DiscordPhoenix` although the environment points into the

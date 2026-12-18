@@ -5,7 +5,7 @@
 //! The hooks in `hooks::portable` send those calls here instead. This module is the pure part:
 //! which targets are ours, the file format and its operations. No Win32 here, tested on every OS.
 //!
-//! **Storage choice (owner, 2026-12-13): a plain file, `data\phoecord\credentials.bin`.** DPAPI
+//! **Storage choice (owner, 2026-12-13): a plain file, `data\tsukcord\credentials.bin`.** DPAPI
 //! would tie the token to one user on one PC, so a folder carried on a stick would lose its
 //! sign-in on the next PC; a key kept next to the file would protect nothing. Same as portapps:
 //! whoever holds the folder holds the sign-in.
@@ -150,7 +150,7 @@ impl Store {
     }
 }
 
-/// `<root>\data\phoecord\credentials.bin`.
+/// `<root>\data\tsukcord\credentials.bin`.
 pub fn store_path(root: &Path) -> PathBuf {
     phoecord_core::portable::Portable::at(root)
         .phoecord_data()
@@ -246,7 +246,7 @@ mod tests {
             store_path(Path::new("R")),
             Path::new("R")
                 .join("data")
-                .join("phoecord")
+                .join("tsukcord")
                 .join("credentials.bin")
         );
     }

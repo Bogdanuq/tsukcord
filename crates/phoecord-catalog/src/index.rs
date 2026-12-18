@@ -167,7 +167,7 @@ impl Index {
         let i: Index = serde_json::from_str(text).map_err(|e| e.to_string())?;
         if i.schema != SCHEMA {
             return Err(format!(
-                "index format {} is not supported (this PhoeCord reads {SCHEMA}); update PhoeCord",
+                "index format {} is not supported (this Tsukcord reads {SCHEMA}); update Tsukcord",
                 i.schema
             ));
         }

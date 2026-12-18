@@ -8,17 +8,16 @@ The installer window ships as a real installer on each OS, built by
 
 | OS | Files | Notes |
 |:---|:---|:---|
-| Windows | `PhoeCord_<version>_x64-setup.exe` (NSIS, PhoeCord's own template `assets/installer/nsis/installer.nsi`) | Per-user install, no administrator prompt; Start menu entry and uninstaller; the loader in `loader\version.dll`; stops the proxy before copying; removing PhoeCord runs `phoecord uninstall` first |
-| macOS | `PhoeCord_<version>_<arch>.dmg` with `PhoeCord.app` | Drag into Applications; the DMG shows the GPL first |
-| Linux | `PhoeCord_<version>_amd64.deb`, `PhoeCord_<version>_x86_64.rpm` | Both binaries in `/usr/bin`, a menu entry for the window; built on Ubuntu 22.04 (glibc 2.35) |
+| Windows | `Tsukcord_<version>_x64-setup.exe` (NSIS, PhoeCord-derived template `assets/installer/nsis/installer.nsi`) | Per-user install, no administrator prompt; Start menu entry and uninstaller; the loader in `loader\version.dll`; stops the proxy before copying; removing Tsukcord runs `tsukcord uninstall` first |
+| macOS | `Tsukcord_<version>_<arch>.dmg` with `Tsukcord.app` | Drag into Applications; the DMG shows the GPL first; the app bundle still carries the upstream ICNS |
+| Linux | `Tsukcord_<version>_amd64.deb`, `Tsukcord_<version>_x86_64.rpm` | Both binaries in `/usr/bin`, a menu entry for the window; built on Ubuntu 22.04 (glibc 2.35) |
 
-The file names are a contract: installed copies look for exactly these names when they update
-themselves (`phoecord_installer::update::asset_name`).
+Artifact names no longer describe or use the PhoeCord updater. Tsukcord's updater is fail-closed and unavailable until Tsukcord has its own release signing key.
 
-The Windows `phoecord-<tag>-windows-x86_64.zip` (no installer, for PhoeCord Portable) is not built here but by `scripts/package/windows-zip.sh`.
+The Windows portable zip is `tsukcord-<tag>-windows-x86_64.zip` and contains `tsukcord.exe`, `tsukcord-installer.exe`, the loader, and licenses.
 
-Both binaries go in: the window (`phoecord-installer`) and the proxy (`phoecord`), side by side,
-because the window looks for `phoecord` next to itself.
+Both binaries go in: the window (`tsukcord-installer`) and the proxy (`tsukcord`), side by side,
+because the window looks for `tsukcord` next to itself.
 
 ## Build locally
 
@@ -43,11 +42,7 @@ after that failure and builds again with `CI=true`, which makes create-dmg skip 
 the released .dmg is built this way. Then run `bash scripts/package/sign-macos.sh` (ad-hoc
 signature) like CI does.
 
-Results land in `target/packages/`. cargo-packager names the `.exe` and `.deb` after the main
-binary (`phoecord-installer_…`) and cargo-generate-rpm writes `phoecord-<version>-1.x86_64.rpm`;
-`name-files.sh` renames them to `PhoeCord_…` like the `.dmg`. The NSIS template is a marked copy of
-cargo-packager's (every change says `PhoeCord:`): compare it with the upstream file when bumping
-cargo-packager. The
+Results land in `target/packages/`. `name-files.sh` renames the `.exe`, `.deb`, `.dmg` and `.rpm` to `Tsukcord_…`; the binaries are named `tsukcord-installer` and `tsukcord`. The NSIS template is a marked copy of cargo-packager's (every change says `PhoeCord:`): compare it with the upstream file when bumping cargo-packager. The
 Russian strings of cargo-packager's own NSIS pages come from
 `crates/phoecord-installer-gui/assets/installer/nsis/Russian.nsh` (UTF-8 with BOM, same keys as
 cargo-packager's `English.nsh`; check them when bumping cargo-packager). CI builds the same on every PR that touches the installer and
@@ -55,19 +50,17 @@ on `v*` tags (`.github/workflows/package.yml`) and keeps them as workflow artifa
 
 ## Artwork
 
-`python scripts/package/make_art.py` renders the app icons (`assets/icon/`) and the installer
-pictures (`assets/installer/`: NSIS header and sidebar, WiX banner and dialog, DMG background) from
-`assets/icon/icon.svg`. It needs `rsvg-convert` and Pillow (`iconutil` on macOS for the `.icns`).
-Commit what it writes; packaging only reads those files.
+`python scripts/package/make_art.py` still renders upstream PhoeCord installer artwork from
+`assets/icon/icon.svg`; Tsukcord's window and package icons are separate files under
+`crates/phoecord-installer-gui/assets/icon/`. The macOS bundle still uses the upstream `.icns`.
 
 ## Updates
 
-Installed copies update themselves from GitHub Releases (task 2.4.5; `docs/ARCHITECTURE.md`,
-"Installer and releases"). The Windows setup understands `/S` (silent), `/R` (start the window
-afterwards) and `/LAUNCHPROXY` (start `phoecord run` afterwards); an uninstall with `/UPDATE` keeps
-what `phoecord setup` did. CLI archives are never updated automatically.
+Automatic update checks and downloads are disabled in Tsukcord builds: no release signing key or
+Tsukcord release feed is configured. Do not publish an artifact until the owner supplies a key
+and Tsukcord release repository.
 
 ## Not signed
 
-Releases are not code-signed (rulings, 1.4.5 and 2.4.5 Q8). Windows SmartScreen and macOS Gatekeeper
-warn on first start: on macOS, right-click PhoeCord.app → Open. Check downloads against `SHA256SUMS`.
+Releases are not code-signed. Windows SmartScreen and macOS Gatekeeper warn on first start: on
+macOS, right-click `Tsukcord.app` → Open. Check downloads against `SHA256SUMS`.

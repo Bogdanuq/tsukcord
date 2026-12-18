@@ -1046,15 +1046,16 @@ pub fn read_line<R: BufRead>(r: &mut R) -> io::Result<Result<Read1, LineError>> 
     Ok(Ok(Read1::Line(buf)))
 }
 
-/// `\\.\pipe\phoecord-<user SID>`: one pipe per user, so two users on one machine never meet.
+/// `\\.\pipe\tsukcord-<user SID>`: one pipe per user, so two users on one machine never meet.
 pub fn pipe_name(user_sid: &str) -> String {
-    format!(r"\\.\pipe\phoecord-{user_sid}")
+    format!(r"\\.\pipe\tsukcord-{user_sid}")
 }
 
-/// The pipe of a portable run (PhoeCord Portable): `\\.\pipe\phoecord-<SID>-p<12 hex of the root>`,
-/// so a portable PhoeCord and an installed one (or two portable folders) run side by side. The
+/// The pipe of a portable run (Tsukcord Portable): `\\.\pipe\tsukcord-<SID>-p<12 hex of the root>`,
+/// so a portable Tsukcord and an installed one (or two portable folders) run side by side. The
 /// root is compared case-insensitively with `/` as `\\` and without a `\\?\` prefix, so the proxy
-/// (its executable's folder) and the loader (`PHOECORD_PORTABLE_ROOT`) name the same pipe.
+/// (`tsukcord launch`, which sees the portable folder's marker beside its executable's folder) and
+/// the loader (`PHOECORD_PORTABLE_ROOT`) name the same pipe.
 pub fn portable_pipe_name(user_sid: &str, root: &std::path::Path) -> String {
     use sha2::{Digest, Sha256};
     let canon = std::fs::canonicalize(root).unwrap_or_else(|_| root.to_path_buf());
@@ -1069,7 +1070,7 @@ pub fn portable_pipe_name(user_sid: &str, root: &std::path::Path) -> String {
         .trim_end_matches('\\');
     let digest = Sha256::digest(text.as_bytes());
     let short: String = digest.iter().take(6).map(|b| format!("{b:02x}")).collect();
-    format!(r"\\.\pipe\phoecord-{user_sid}-p{short}")
+    format!(r"\\.\pipe\tsukcord-{user_sid}-p{short}")
 }
 
 /// Waits (ms) before each connection attempt of the loader; after the last one it gives up. The
@@ -1599,18 +1600,18 @@ mod tests {
     fn portable_pipe_names_differ_from_the_installed_one_and_follow_the_root() {
         use std::path::Path;
         let installed = pipe_name("S-1-5-21-1");
-        let a = portable_pipe_name("S-1-5-21-1", Path::new(r"C:\Nope\PhoeCord"));
-        assert!(a.starts_with(r"\\.\pipe\phoecord-S-1-5-21-1-p"));
+        let a = portable_pipe_name("S-1-5-21-1", Path::new(r"C:\Nope\Tsukcord"));
+        assert!(a.starts_with(r"\\.\pipe\tsukcord-S-1-5-21-1-p"));
         assert_ne!(a, installed);
         assert_eq!(a.len(), installed.len() + 2 + 12);
         // Same root spelled differently: same pipe.
         assert_eq!(
             a,
-            portable_pipe_name("S-1-5-21-1", Path::new(r"c:\nope\phoecord\\"))
+            portable_pipe_name("S-1-5-21-1", Path::new(r"c:\nope\tsukcord\\"))
         );
         assert_eq!(
             a,
-            portable_pipe_name("S-1-5-21-1", Path::new("C:/Nope/PhoeCord"))
+            portable_pipe_name("S-1-5-21-1", Path::new("C:/Nope/Tsukcord"))
         );
         // Another folder: another pipe.
         assert_ne!(a, portable_pipe_name("S-1-5-21-1", Path::new(r"D:\Other")));
@@ -1618,7 +1619,7 @@ mod tests {
 
     #[test]
     fn the_pipe_name_has_the_sid_and_the_log_line_says_what_the_task_asks() {
-        assert_eq!(pipe_name("S-1-5-21-1"), r"\\.\pipe\phoecord-S-1-5-21-1");
+        assert_eq!(pipe_name("S-1-5-21-1"), r"\\.\pipe\tsukcord-S-1-5-21-1");
         let all = samples();
         let (hello, status) = (&all[0], &all[2]);
         assert_eq!(

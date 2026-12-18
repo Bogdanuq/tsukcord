@@ -16,7 +16,7 @@ use time::{Duration, OffsetDateTime};
 
 /// The only names the CA can ever sign for (subdomains included).
 pub const CONSTRAINED_TO: &[&str] = &["discord.com", "discordapp.com", "discord.gg"];
-pub const CA_NAME: &str = "PhoeCord local CA (this computer only)";
+pub const CA_NAME: &str = "Tsukcord local CA (this computer only)";
 
 pub struct Authority {
     issuer: Issuer<'static, KeyPair>,
@@ -35,7 +35,7 @@ fn ca_params() -> Result<CertificateParams> {
     let mut p = CertificateParams::new(Vec::<String>::new())?;
     let mut dn = DistinguishedName::new();
     dn.push(DnType::CommonName, CA_NAME);
-    dn.push(DnType::OrganizationName, "PhoeCord");
+    dn.push(DnType::OrganizationName, "Tsukcord");
     p.distinguished_name = dn;
     p.is_ca = IsCa::Ca(BasicConstraints::Constrained(0));
     p.key_usages = vec![

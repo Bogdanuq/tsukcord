@@ -39,7 +39,7 @@ pub async fn serve(app: Arc<Proxy>, listener: TcpListener) -> Result<()> {
     loop {
         let (sock, peer) = listener.accept().await?;
         if !allowed(&peer) {
-            tracing::warn!("refused a connection from {peer}: PhoeCord only serves this computer");
+            tracing::warn!("refused a connection from {peer}: Tsukcord only serves this computer");
             continue;
         }
         sock.set_nodelay(true).ok();
@@ -73,7 +73,7 @@ async fn front(
     }
     if req.method() != Method::CONNECT {
         let mut r = Response::new(full(
-            "PhoeCord is an HTTPS proxy: use it as the client's proxy (CONNECT).\n",
+            "Tsukcord is an HTTPS proxy: use it as the client's proxy (CONNECT).\n",
         ));
         *r.status_mut() = StatusCode::METHOD_NOT_ALLOWED;
         return Ok(r);
@@ -135,7 +135,7 @@ async fn mitm(app: Arc<Proxy>, io: TokioIo<hyper::upgrade::Upgraded>, host: Stri
             if gateway::is_upgrade(&req) {
                 Ok::<_, Infallible>(gateway::upgrade(app, req, host).await.unwrap_or_else(|e| {
                     tracing::warn!("gateway: {e:#}");
-                    let mut r = Response::new(full("PhoeCord could not reach the gateway"));
+                    let mut r = Response::new(full("Tsukcord could not reach the gateway"));
                     *r.status_mut() = StatusCode::BAD_GATEWAY;
                     r
                 }))

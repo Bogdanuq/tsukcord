@@ -27,7 +27,7 @@ use anyhow::{Context, Result};
 use std::path::{Path, PathBuf};
 
 /// PhoeCord's Run value.
-pub const VALUE_NAME: &str = "PhoeCord Discord";
+pub const VALUE_NAME: &str = "Tsukcord Discord";
 /// The Run values Discord's own clients write.
 pub const DISCORD_VALUES: [&str; 4] = [
     "Discord",
@@ -61,7 +61,7 @@ pub enum Outcome {
     Enabled { removed: Vec<String> },
 }
 
-/// The command PhoeCord's Run value runs: `"<phoecord.exe>" launch --channel <c>`, plus
+/// The command PhoeCord's Run value runs: `"<tsukcord.exe>"` launch --channel <c>`, plus
 /// `--client "<folder>"` for an install that is not the first of its channel. Exactly what the
 /// "Discord (PhoeCord)" shortcut runs.
 #[must_use]
@@ -391,10 +391,10 @@ mod tests {
             ("discordcanary", UPDATE),
             ("DiscordPTB", UPDATE),
             ("DiscordDevelopment", UPDATE),
-            ("PhoeCord", r#""C:\p\phoecord.exe" run"#),
+            ("PhoeCord", r#""C:\p\tsukcord.exe" run"#),
             (
-                "PhoeCord Discord",
-                r#""C:\p\phoecord.exe" launch --channel stable"#,
+                "Tsukcord Discord",
+                r#""C:\p\tsukcord.exe" launch --channel stable"#,
             ),
             ("Discord", "C:\\tools\\other.exe"),
             ("Steam", r#""C:\Steam\steam.exe" -silent"#),
@@ -478,7 +478,7 @@ mod tests {
                 removed: vec!["Discord".into(), "DiscordCanary".into()]
             }
         );
-        assert_eq!(names(&sys), ["PhoeCord Discord", "Steam"]);
+        assert_eq!(names(&sys), ["Steam", "Tsukcord Discord"]);
         assert!(is_on(&e));
         assert_eq!(restore_list(&log.read().unwrap()).len(), 2);
 
@@ -579,7 +579,7 @@ mod tests {
         .unwrap();
         assert!(matches!(r.discord_autostart, Some(Outcome::Enabled { .. })));
         assert!(seen.contains(&(Phase::DiscordAutostart, PhaseState::Done)));
-        assert_eq!(names(&sys), ["PhoeCord", "PhoeCord Discord", "Steam"]);
+        assert_eq!(names(&sys), ["Steam", "Tsukcord", "Tsukcord Discord"]);
         crate::uninstall::uninstall_all(&e, &sys).unwrap();
         let mut now = sys.run_values.borrow().clone();
         let mut want = before;

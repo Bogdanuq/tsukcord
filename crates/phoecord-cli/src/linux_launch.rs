@@ -139,7 +139,7 @@ fn bake_macos_restart_env(s: &Injected, existing: Option<&str>, launcher: Option
         vars.push((ENV_LAUNCHER.to_string(), l.to_string()));
     }
     if let Err(e) = phoecord_installer::mac_copy::bake_run_env(&bundle, &vars) {
-        eprintln!("phoecord: could not prepare the copy for Cmd+R restart: {e:#}");
+        eprintln!("tsukcord: could not prepare the copy for Cmd+R restart: {e:#}");
     }
 }
 
@@ -379,7 +379,7 @@ mod tests {
             &[],
         )
         .unwrap();
-        let c = command(&s, Some("/x.so"), Some(Path::new("/usr/bin/phoecord")));
+        let c = command(&s, Some("/x.so"), Some(Path::new("/usr/bin/tsukcord")));
         let envs: HashMap<String, Option<String>> = c
             .get_envs()
             .filter_map(|(k, v)| {
@@ -390,7 +390,7 @@ mod tests {
             })
             .collect();
         assert_eq!(envs[PRELOAD_VAR].as_deref(), Some("/a/l.so:/x.so"));
-        assert_eq!(envs[ENV_LAUNCHER].as_deref(), Some("/usr/bin/phoecord"));
+        assert_eq!(envs[ENV_LAUNCHER].as_deref(), Some("/usr/bin/tsukcord"));
         assert_eq!(envs[ENV_GATE_ONLY], None, "removed: no gate-only on Linux");
         assert_eq!(
             c.get_current_dir(),

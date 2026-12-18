@@ -20,7 +20,7 @@ pub const ENV_RESUMED: &str = "PHOECORD_RESUMED";
 pub(crate) fn window_exe() -> PathBuf {
     let exe = std::env::current_exe().unwrap_or_default();
     exe.with_file_name(format!(
-        "phoecord-installer{}",
+        "tsukcord-installer{}",
         std::env::consts::EXE_SUFFIX
     ))
 }
@@ -117,11 +117,11 @@ fn watch_updates(paths: Paths) {
         let u = updater(&paths, &fetch);
         match u.check(update::now(), false) {
             Ok(Checked::Ready(p)) => {
-                tracing::info!("PhoeCord {} is downloaded", p.version);
+                tracing::info!("Tsukcord {} is downloaded", p.version);
                 apply_while_idle(&paths, &u);
             }
             Ok(Checked::Manual { version, page }) => {
-                tracing::info!("PhoeCord {version} is out: {page}")
+                tracing::info!("Tsukcord {version} is out: {page}")
             }
             Ok(_) => {}
             Err(e) => tracing::warn!("update check: {e:#}"),
@@ -145,7 +145,7 @@ fn apply_while_idle(paths: &Paths, u: &Updater<'_>) {
     };
     if !update::proxy_may_apply(auto, loaders, update::discord_running()) {
         tracing::info!(
-            "PhoeCord {} waits: Discord is running; it installs once Discord is closed",
+            "Tsukcord {} waits: Discord is running; it installs once Discord is closed",
             p.version
         );
         return;
@@ -159,7 +159,7 @@ fn apply_while_idle(paths: &Paths, u: &Updater<'_>) {
     ) else {
         return;
     };
-    tracing::info!("installing PhoeCord {}: no Discord is running", p.version);
+    tracing::info!("installing Tsukcord {}: no Discord is running", p.version);
     let restart = || stop_all().map(|_| ());
     let _ = u.begin_apply();
     match update::execute(&actions, &restart) {
@@ -306,9 +306,9 @@ pub fn spawn_launch_check(paths: &Paths) -> std::thread::JoinHandle<()> {
         let quick = update::LaunchFetch::new();
         let q = updater(&paths, &quick);
         match q.check(update::now(), false) {
-            Ok(Checked::Ready(p)) => tracing::info!("PhoeCord {} is downloaded", p.version),
+            Ok(Checked::Ready(p)) => tracing::info!("Tsukcord {} is downloaded", p.version),
             Ok(Checked::Manual { version, page }) => {
-                tracing::info!("PhoeCord {version} is out: {page}")
+                tracing::info!("Tsukcord {version} is out: {page}")
             }
             Ok(_) => {}
             Err(e) => tracing::warn!("update check at launch: {e:#}"),

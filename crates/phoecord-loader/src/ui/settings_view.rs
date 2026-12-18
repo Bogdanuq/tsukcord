@@ -305,7 +305,7 @@ mod tests {
         );
         mode.options = vec![(Val::Str("a".into()), "Option A".into())];
         Page {
-            title: "PhoeCord".into(),
+            title: "Tsukcord".into(),
             subtitle: "sub".into(),
             sections: vec![Section {
                 title: "Built-in".into(),
@@ -385,7 +385,7 @@ mod tests {
         assert_eq!(
             items(&page(), &themes_page(), &ui),
             [
-                text("PhoeCord"),
+                text("Tsukcord"),
                 text("sub"),
                 switch("phoenix-settings-install", false, Action::Install),
                 text("Built-in"),
@@ -473,7 +473,7 @@ mod tests {
         // SAFETY: the switch functions are the stand-ins and nothing is drawn.
         let first = unsafe { children(&built, &stand_in::SWITCHES, &mut actions) };
         assert_eq!(first.len(), built.len());
-        assert!(matches!(first[0], Child::Text("PhoeCord")));
+        assert!(matches!(first[0], Child::Text("Tsukcord")));
         assert!(matches!(first[2], Child::Ready(_)));
         let rows = stand_in::take();
         let ids: Vec<&str> = rows.iter().map(|r| r.id.as_str()).collect();

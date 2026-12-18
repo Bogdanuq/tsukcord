@@ -1,5 +1,5 @@
 //! Handing a link to Windows (the browser, or an app's scheme): what the profile's buttons and the
-//! plugins' menu entries open, in the client (an in-process launch) and in `phoecord.exe` (the
+//! plugins' menu entries open, in the client (an in-process launch) and in `tsukcord.exe` (the
 //! proxy transport, through the `player` feature).
 
 use crate::ui::clipboard::{copy_text, paste_text};

@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { t, type Lang } from "../i18n";
 import { loadPlugins, releaseOf, type Layer, type Release, type Section, type Status } from "../lib/plugins";
-import { REPO } from "../lib/release";
+import { UPSTREAM_REPO } from "../lib/release";
 import PluginCard from "./PluginCard.astro";
 
 interface Props { lang: Lang }
@@ -134,7 +134,7 @@ const catalog = JSON.parse(readFileSync(resolve(process.cwd(), "../catalog/plugi
     <section class="psec">
       <h2>{s.community}</h2>
       {catalog.plugins.length === 0 ? (
-        <p class="muted">{s.communityEmpty} <a href={`${REPO}/tree/main/docs/plugins`}>{s.writeOne} →</a></p>
+        <p class="muted">{s.communityEmpty} <a href={`${UPSTREAM_REPO}/tree/main/docs/plugins`}>{s.writeOne} →</a></p>
       ) : (
         <div class="plugin-grid">
           {catalog.plugins.map((c) => (

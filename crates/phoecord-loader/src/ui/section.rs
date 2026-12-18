@@ -1341,21 +1341,9 @@ fn settings_modal(dialog: Dialog, remove_label: &str, ui: Ui<'_>) -> Node {
             },
         )]));
     }
-    // Vencord's website and source icons, as labelled buttons: the plugin's page on PhoeCord's
-    // own site (named as in `docs/PLUGINS.md`: Vencord's name for a port, else its own), and the
-    // source of a built-in one in PhoeCord's repository.
+    // Link to source only; this fork has no Tsukcord plugin website.
     let mut links = Vec::new();
     if !dialog.package {
-        let name = dialog.vencord.as_deref().unwrap_or(&dialog.name);
-        links.push(button(
-            plain("phoenix-plugins-link-page"),
-            ButtonTone::Plain,
-            Press::Link(format!(
-                "{}/plugins/{}/",
-                plain("phoenix-site-base"),
-                site_slug(name)
-            )),
-        ));
         links.push(button(
             plain("phoenix-plugins-link-source"),
             ButtonTone::Plain,

@@ -100,8 +100,8 @@ mod tests {
             Start::StayOut("not the Discord client")
         );
         for own in [
-            "/Applications/PhoeCord.app/Contents/MacOS/phoecord",
-            "/Applications/PhoeCord.app/Contents/MacOS/phoecord-installer",
+            "/Applications/Tsukcord.app/Contents/MacOS/tsukcord",
+            "/Applications/Tsukcord.app/Contents/MacOS/tsukcord-installer",
             "/Users/u/Applications/Discord Phoenix (PhoeCord).app/Contents/MacOS/launch",
         ] {
             assert!(is_client_exe(own), "{own} has the client's shape");

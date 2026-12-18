@@ -4,9 +4,9 @@ use std::sync::Mutex;
 
 fn labels() -> Labels {
     Labels {
-        heading: "PhoeCord",
+        heading: "Tsukcord",
         pages: [
-            "PhoeCord",
+            "Tsukcord",
             "Plugins",
             "Themes",
             "Backup",
@@ -63,7 +63,7 @@ fn a_divider_a_heading_and_eight_rows_follow_the_clients_items() {
     assert_eq!(extend(&mut list, None), Ok(()));
     let kinds: Vec<u32> = list.items().iter().map(|i| i.kind()).collect();
     assert_eq!(kinds, [2, 0, 0, 7, 0, 7, 2, 0, 0, 0, 0, 0, 0, 0, 0]);
-    assert_eq!(list.items()[6].text_at(8), "PhoeCord");
+    assert_eq!(list.items()[6].text_at(8), "Tsukcord");
 
     let built = stand_in::take();
     let ids: Vec<&str> = built.rows.iter().map(|r| r.id.as_str()).collect();
@@ -84,7 +84,7 @@ fn a_divider_a_heading_and_eight_rows_follow_the_clients_items() {
     assert_eq!(
         names,
         [
-            "PhoeCord",
+            "Tsukcord",
             "Plugins",
             "Themes",
             "Backup",
@@ -491,6 +491,6 @@ fn a_push_that_only_grows_the_list_still_adds_the_section() {
             "full: {full}"
         );
         assert_eq!(items[0].0, before[0].0, "full: {full}");
-        assert_eq!(items[6].text_at(8), "PhoeCord", "full: {full}");
+        assert_eq!(items[6].text_at(8), "Tsukcord", "full: {full}");
     }
 }

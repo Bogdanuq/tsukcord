@@ -1,4 +1,4 @@
-//! The window in portable mode (PhoeCord Portable M5): the same window on the same paths
+//! The window in portable mode (Tsukcord Portable M5): the same window on the same paths
 //! (`Paths::resolve` and `Env::system` already follow `phoecord_core::portable`), minus every
 //! action that would write to the PC. Decided in one place so the tabs only ask [`Actions`].
 
@@ -15,7 +15,7 @@ pub struct Actions {
     pub repair: bool,
     /// Uninstall (takes the CA, Run value and shortcuts off the PC).
     pub uninstall: bool,
-    /// PhoeCord's own update switch and button (the launcher updates a portable copy).
+    /// Tsukcord's self-updater is unavailable until it has a release signing key.
     pub self_update: bool,
     /// "Open Discord with PhoeCord at sign-in" (the Run key).
     pub discord_autostart: bool,
@@ -28,14 +28,14 @@ impl Actions {
             install: on,
             repair: on,
             uninstall: on,
-            self_update: on,
+            self_update: false,
             discord_autostart: on,
         }
     }
 }
 
 /// Where the window keeps its own state (size, motion and sound switches, themes project):
-/// eframe's default is `%APPDATA%\dev.phoecord.installer`, so portable mode names a file in its
+/// eframe's default is `%APPDATA%\dev.tsukcord.installer`, so portable mode names a file in its
 /// data folder instead. `None` keeps eframe's default.
 pub fn storage_path(portable: Option<&Portable>) -> Option<PathBuf> {
     portable.map(|p| p.phoecord_data().join("window.ron"))
@@ -46,9 +46,10 @@ mod tests {
     use super::*;
 
     #[test]
-    fn a_normal_window_offers_everything() {
+    fn a_normal_window_hides_unconfigured_self_updates() {
         let a = Actions::new(false);
-        assert!(a.install && a.repair && a.uninstall && a.self_update && a.discord_autostart);
+        assert!(a.install && a.repair && a.uninstall && a.discord_autostart);
+        assert!(!a.self_update);
     }
 
     #[test]

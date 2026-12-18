@@ -10,9 +10,9 @@ use crate::system::{Env, Os, System};
 use anyhow::{Context, Result};
 use std::path::{Path, PathBuf};
 
-pub const RUN_KEY_NAME: &str = "PhoeCord";
-pub const LAUNCH_AGENT_LABEL: &str = "dev.phoecord.proxy";
-pub const SYSTEMD_UNIT: &str = "phoecord.service";
+pub const RUN_KEY_NAME: &str = "Tsukcord";
+pub const LAUNCH_AGENT_LABEL: &str = "dev.tsukcord.proxy";
+pub const SYSTEMD_UNIT: &str = "tsukcord.service";
 
 /// Where the LaunchAgent plist goes.
 pub fn plist_path(env: &Env) -> PathBuf {
@@ -48,7 +48,7 @@ pub(crate) fn plist_text(exe: &Path) -> String {
 
 pub(crate) fn unit_text(exe: &Path) -> String {
     format!(
-        "[Unit]\nDescription=PhoeCord local proxy\n\n\
+        "[Unit]\nDescription=Tsukcord local proxy\n\n\
          [Service]\nExecStart=\"{}\" run\nRestart=on-failure\n\n\
          [Install]\nWantedBy=default.target\n",
         exe.display()
@@ -114,7 +114,7 @@ pub fn install_autostart(env: &Env, sys: &dyn System, log: &InstallLog) -> Resul
                 sys.launchctl_load(&plist)?;
                 log.record(step)?;
             } else {
-                // Repair, or a new PhoeCord.app over an old one: launchd keeps running the program
+                // Repair, or a new Tsukcord.app over an old one: launchd keeps running the program
                 // it loaded first (an old build, or one at a path that is gone), whatever the
                 // rewritten plist says. Unload and load it again so the proxy that runs is this
                 // build's. A failed unload (it was not loaded) is no reason to stop.

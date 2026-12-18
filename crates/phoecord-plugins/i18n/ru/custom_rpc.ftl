@@ -1,4 +1,4 @@
-# CustomRPC: ответы `/phoecord rpc`.
+# CustomRPC: ответы `/tsukcord rpc`.
 custom_rpc-shown = Своя Rich Presence обновлена.
 custom_rpc-cleared = Своя Rich Presence выключена (нет `appName` или `enablePresence = false`) и убрана из статуса.
 custom_rpc-no-presence = Статус ещё не встречался. Смените статус или нажмите Ctrl+R и попробуйте снова.
@@ -53,6 +53,6 @@ custom_rpc-preview-left = осталось { $time }
 custom_rpc-preview-large-tooltip = Подсказка большой картинки: { $text }
 custom_rpc-preview-small-tooltip = Подсказка маленькой картинки: { $text }
 custom_rpc-preview-button = Кнопка «{ $label }»: { $url }
-custom_rpc-preview-hint = Измените её на вкладке настроек PhoeCord и нажмите «Показать сейчас».
+custom_rpc-preview-hint = Измените её на вкладке настроек Tsukcord и нажмите «Показать сейчас».
 custom_rpc-preview-show = Показать сейчас
 custom_rpc-preview-close = Закрыть

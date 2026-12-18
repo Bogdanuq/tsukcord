@@ -646,7 +646,7 @@ impl App {
             p.text(
                 pos2(mark.right() + 10.0, mark.center().y),
                 Align2::LEFT_CENTER,
-                "PhoeCord",
+                "Tsukcord",
                 theme::semibold(16.0),
                 color::TEXT,
             );
@@ -1302,12 +1302,12 @@ mod early_access_tests {
             r"C:\Users\a\AppData\Local\DiscordPhoenix\app"
         )));
         assert!(!is_early_access_phoenix(&phoenix(r"D:\Games\Phoenix")));
-        // Linux: any channel's config folder; PhoeCord's own install is "elsewhere".
+        // Linux: any channel's config folder; Tsukcord's own install is "elsewhere".
         assert!(is_early_access_phoenix(&phoenix(
             "/home/a/.config/discordptb/phoenix-2.0.101321"
         )));
         assert!(!is_early_access_phoenix(&phoenix(
-            "/home/a/.local/share/phoecord-phoenix/app"
+            "/home/a/.local/share/tsukcord-phoenix/app"
         )));
     }
 }

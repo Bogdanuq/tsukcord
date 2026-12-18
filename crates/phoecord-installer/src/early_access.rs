@@ -198,7 +198,7 @@ pub fn install_shortcut_arguments(app: &Path) -> String {
 /// has the plain name.
 #[must_use]
 pub fn install_shortcut_name() -> String {
-    "Discord Phoenix (PhoeCord, other install)".to_string()
+    "Discord Phoenix (Tsukcord, other install)".to_string()
 }
 
 /// Makes sure the "Discord Phoenix (PhoeCord)" shortcuts exist (Start menu, and `desktop`'s) for
@@ -259,7 +259,7 @@ pub fn ensure_shortcuts(
             &file,
             &env.proxy_exe,
             &args,
-            &format!("Start {name} through PhoeCord"),
+            &format!("Start {name} through Tsukcord"),
         )?;
         crate::shortcut::brand(sys, &file, Some(&env.proxy_exe));
         let logged = entries
@@ -503,7 +503,7 @@ mod tests {
         let desktop = t.path().join("Desktop");
         std::fs::create_dir_all(&desktop).unwrap();
         let start = crate::shortcut::path(&e, crate::Channel::Phoenix).unwrap();
-        let on_desktop = desktop.join("Discord Phoenix (PhoeCord).lnk");
+        let on_desktop = desktop.join("Discord Phoenix (Tsukcord).lnk");
         // Early access alone: the plain name, `launch --channel phoenix`.
         let made = ensure_shortcuts(&e, &sys, Some(&desktop), None).unwrap();
         assert_eq!(made, vec![start.clone(), on_desktop.clone()]);
@@ -553,7 +553,7 @@ mod tests {
         let app = t.path().join("Local/DiscordPhoenix/app");
         let both = ensure_shortcuts(&e, &sys, Some(&desktop), Some(&app)).unwrap();
         assert_eq!(both.len(), 4, "{both:?}");
-        let other = desktop.join("Discord Phoenix (PhoeCord, other install).lnk");
+        let other = desktop.join("Discord Phoenix (Tsukcord, other install).lnk");
         assert!(both.contains(&other) && other.exists());
         assert!(
             sys.calls()
@@ -578,7 +578,7 @@ mod tests {
         let sys = FakeSystem::default();
         let desktop = t.path().join("Desktop");
         std::fs::create_dir_all(&desktop).unwrap();
-        let on_desktop = desktop.join("Discord Phoenix (PhoeCord).lnk");
+        let on_desktop = desktop.join("Discord Phoenix (Tsukcord).lnk");
         // First on, as the switch defaults: the desktop file is made like the Start menu one.
         ensure_shortcuts(&e, &sys, Some(&desktop), None).unwrap();
         assert!(on_desktop.exists());
@@ -603,7 +603,7 @@ mod tests {
         let plain = crate::shortcut::path(&e, crate::Channel::Phoenix).unwrap();
         std::fs::create_dir_all(plain.parent().unwrap()).unwrap();
         std::fs::write(&plain, b"old").unwrap();
-        let on_desktop = desktop.join("Discord Phoenix (PhoeCord).lnk");
+        let on_desktop = desktop.join("Discord Phoenix (Tsukcord).lnk");
         std::fs::write(&on_desktop, b"old").unwrap();
         let client = discover::Client {
             channel: crate::Channel::Phoenix,
@@ -695,7 +695,7 @@ mod linux_tests {
     fn a_linux_phoenix_gets_a_desktop_entry_that_uninstall_removes() {
         let t = tempfile::tempdir().unwrap();
         let mut e = env(Os::Linux, t.path());
-        e.proxy_exe = "/usr/bin/phoecord".into();
+        e.proxy_exe = "/usr/bin/tsukcord".into();
         let config = t.path().join("home/.config");
         phoenix_build(&config.join("discord/phoenix-2.0.101321"));
         let clients = clients_of(&config, None);
@@ -703,12 +703,12 @@ mod linux_tests {
         let made = linux_shortcuts(&e, &clients).unwrap();
         let file = e
             .applications_dir
-            .join("Discord Phoenix (PhoeCord).desktop");
+            .join("Discord Phoenix (Tsukcord).desktop");
         assert_eq!(made, vec![file.clone()]);
         let text = std::fs::read_to_string(&file).unwrap();
-        assert!(text.contains("Name=Discord Phoenix (PhoeCord)\n"), "{text}");
+        assert!(text.contains("Name=Discord Phoenix (Tsukcord)\n"), "{text}");
         assert!(
-            text.contains("Exec=\"/usr/bin/phoecord\" launch --channel phoenix\n"),
+            text.contains("Exec=\"/usr/bin/tsukcord\" launch --channel phoenix\n"),
             "{text}"
         );
         assert!(text.contains("Icon=discord\n"), "{text}");
@@ -763,7 +763,7 @@ mod linux_tests {
         assert_eq!(made.len(), 2, "{made:?}");
         let other = std::fs::read_to_string(
             e.applications_dir
-                .join("Discord Phoenix (PhoeCord, other install).desktop"),
+                .join("Discord Phoenix (Tsukcord, other install).desktop"),
         )
         .unwrap();
         assert!(

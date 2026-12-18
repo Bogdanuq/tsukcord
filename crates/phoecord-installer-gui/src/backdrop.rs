@@ -1,6 +1,6 @@
-//! The window's background: near-black with a garnet light that sits in a different place for
-//! every tab and onboarding step, and glides there when the place changes. It gives each screen
-//! its own atmosphere without an image, and the glide tells the eye that the screen changed.
+//! The window's background: the supplied dark banner under a faint lavender light that shifts
+//! between tabs and onboarding steps. The image is cached once per window; the light glides only
+//! when the place changes.
 //!
 //! Nothing moves while the window is idle: the light is still until the next change, so the
 //! background costs no repaints (and with "Reduce motion" it jumps instead of gliding).
@@ -28,8 +28,8 @@ impl Light {
 
 /// The brightest the main light gets (alpha of [`color::ACCENT`]).
 const MAIN: f32 = 0.17;
-/// The deep counter-light on the opposite side.
-const DEEP: Color32 = Color32::from_rgb(0x4A, 0x08, 0x16);
+/// The deep violet counter-light on the opposite side.
+const DEEP: Color32 = Color32::from_rgb(0x27, 0x20, 0x5A);
 const DEEP_A: f32 = 0.45;
 /// A small warm core inside the main light.
 const CORE: f32 = 0.06;
@@ -41,12 +41,59 @@ pub fn paint(ctx: &egui::Context, p: &egui::Painter, area: Rect, id: &str, to: L
     let x = motion::tween(ctx, id.with("x"), to.x, dur::BACKDROP, ease);
     let y = motion::tween(ctx, id.with("y"), to.y, dur::BACKDROP, ease);
     let s = motion::tween(ctx, id.with("s"), to.size, dur::BACKDROP, ease);
-    paint_at(p, area, Light::new(x, y, s));
+    let texture = banner_texture(ctx);
+    p.image(
+        texture.id(),
+        area,
+        banner_uv(area, texture.size_vec2()),
+        Color32::WHITE,
+    );
+    paint_at_with_base(p, area, Light::new(x, y, s), theme::fade(color::BG, 0.28));
+}
+
+/// The PNG is decoded and uploaded once for this egui context.
+fn banner_texture(ctx: &egui::Context) -> egui::TextureHandle {
+    const BANNER: &[u8] = include_bytes!("../assets/background/tsukcord-banner.png");
+    let id = Id::new("tsukcord-banner-background");
+    if let Some(texture) = ctx.data(|d| d.get_temp::<egui::TextureHandle>(id)) {
+        return texture;
+    }
+    let rgba = image::load_from_memory(BANNER)
+        .expect("the bundled Tsukcord banner is a valid PNG")
+        .to_rgba8();
+    let size = [rgba.width() as usize, rgba.height() as usize];
+    let image = egui::ColorImage::from_rgba_unmultiplied(size, rgba.as_raw());
+    let texture = ctx.load_texture(
+        "tsukcord-banner-background",
+        image,
+        egui::TextureOptions::LINEAR,
+    );
+    ctx.data_mut(|d| d.insert_temp(id, texture.clone()));
+    texture
+}
+
+/// Crop the source to cover `area` without distorting its aspect ratio.
+fn banner_uv(area: Rect, image_size: egui::Vec2) -> Rect {
+    let source_aspect = image_size.x / image_size.y.max(1.0);
+    let area_aspect = area.width().max(1.0) / area.height().max(1.0);
+    if source_aspect > area_aspect {
+        let visible = area_aspect / source_aspect;
+        let inset = (1.0 - visible) * 0.5;
+        Rect::from_min_max(Pos2::new(inset, 0.0), Pos2::new(1.0 - inset, 1.0))
+    } else {
+        let visible = source_aspect / area_aspect;
+        let inset = (1.0 - visible) * 0.5;
+        Rect::from_min_max(Pos2::new(0.0, inset), Pos2::new(1.0, 1.0 - inset))
+    }
 }
 
 /// [`paint`] without the glide (the splash and tests).
 pub fn paint_at(p: &egui::Painter, area: Rect, l: Light) {
-    p.rect_filled(area, 0.0, color::BG);
+    paint_at_with_base(p, area, l, color::BG);
+}
+
+fn paint_at_with_base(p: &egui::Painter, area: Rect, l: Light, base: Color32) {
+    p.rect_filled(area, 0.0, base);
     let w = area.width().max(1.0);
     let at = |fx: f32, fy: f32| area.min + vec2(area.width() * fx, area.height() * fy);
     // The deep light mirrors the main one through the middle, larger and dimmer.

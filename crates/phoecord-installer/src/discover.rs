@@ -82,7 +82,7 @@ pub struct Roots {
     /// macOS: folders holding Discord's channel folders (`discord`, …) with its
     /// `phoenix-<version>/Discord.app` builds (`~/Library/Application Support`, P.89).
     pub mac_support_dirs: Vec<PathBuf>,
-    /// Portable mode: `<root>\phoenix\DiscordPhoenix\app`, PhoeCord Portable's own Phoenix. Found
+    /// Portable mode: `<root>\phoenix\DiscordPhoenix\app`, Tsukcord Portable's own Phoenix. Found
     /// whatever `clients` in `config.toml` says (a copied folder or a deleted `data` has none).
     pub portable_phoenix_app: Option<PathBuf>,
 }
@@ -460,8 +460,8 @@ fn mac_phoenix_blocked_in(roots: &Roots) -> bool {
     })
 }
 
-/// Where PhoeCord installs Phoenix itself on Linux, for a user whose Discord has no early access
-/// (`~/.local/share/phoecord-phoenix/app`, with `bin/discord-phoenix` in it). Like the Windows
+/// Where Tsukcord installs Phoenix itself on Linux, for a user whose Discord has no early access
+/// (`~/.local/share/tsukcord-phoenix/app`, with `bin/discord-phoenix` in it). Like the Windows
 /// one it is a `clients` folder, not looked in by [`discover`].
 #[must_use]
 pub fn linux_phoenix_app_dir(data_local: &Path) -> PathBuf {
@@ -469,9 +469,9 @@ pub fn linux_phoenix_app_dir(data_local: &Path) -> PathBuf {
 }
 
 /// The folder [`linux_phoenix_app_dir`] puts the build in.
-const LINUX_PHOENIX_DIR: &str = "phoecord-phoenix";
+const LINUX_PHOENIX_DIR: &str = "tsukcord-phoenix";
 
-/// Where PhoeCord installs its own Phoenix on this OS: [`phoenix_app_dir`] on Windows,
+/// Where Tsukcord installs its own Phoenix on this OS: [`phoenix_app_dir`] on Windows,
 /// [`linux_phoenix_app_dir`] elsewhere, both under `local_data` (`%LOCALAPPDATA%`,
 /// `~/.local/share`).
 #[must_use]
@@ -611,8 +611,8 @@ pub fn phoenix_app_dir(local_app_data: &Path) -> PathBuf {
     local_app_data.join(PHOENIX_DIR).join(PHOENIX_APP)
 }
 
-/// Whether `client` is a Phoenix PhoeCord installed (`…\DiscordPhoenix\app`, on Linux
-/// `…/phoecord-phoenix/app`).
+/// Whether `client` is a Tsukcord-managed Phoenix install (`…\DiscordPhoenix\app`, on Linux
+/// `…/tsukcord-phoenix/app`).
 #[must_use]
 pub fn is_phoecord_install(client: &Client) -> bool {
     client.channel == Channel::Phoenix
@@ -1496,7 +1496,7 @@ mod linux_phoenix_tests {
             if cfg!(windows) {
                 PathBuf::from("/x/DiscordPhoenix/app")
             } else {
-                PathBuf::from("/x/phoecord-phoenix/app")
+                PathBuf::from("/x/tsukcord-phoenix/app")
             }
         );
     }

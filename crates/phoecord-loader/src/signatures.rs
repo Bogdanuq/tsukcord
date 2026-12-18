@@ -42,12 +42,12 @@ pub const STRUCTURAL: &[&str] = &[
 
 pub const BUILTIN: &str = include_str!("../../../signatures/phoenix.toml");
 
-/// Where the loader reads signatures: `%LOCALAPPDATA%\PhoeCord\signatures`, given the value of
+/// Where the loader reads signatures: `%LOCALAPPDATA%\Tsukcord\signatures`, given the value of
 /// `LOCALAPPDATA`. The installer writes hot-fixes to the same place (2.2.10).
 pub fn default_dir(local_app_data: Option<OsString>) -> Option<PathBuf> {
     Some(
         PathBuf::from(local_app_data?)
-            .join("PhoeCord")
+            .join("Tsukcord")
             .join("signatures"),
     )
 }

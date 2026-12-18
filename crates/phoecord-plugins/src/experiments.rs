@@ -17,7 +17,7 @@
 //!   `GET /experiments` on every start ([`crate::experiment_data`]), so the client takes it as its
 //!   assignment. It applies after a restart of Discord. The server does not know: features it
 //!   gates itself stay off.
-//! - `/phoecord experiments [filter]` shows the counts, the staff flag and the assignments.
+//! - `/tsukcord experiments [filter]` shows the counts, the staff flag and the assignments.
 //!
 //! Switching it on:
 //! - `[plugins.experiments] enabled = true` (off by default, like every plugin). Without an
@@ -567,7 +567,7 @@ impl Experiments {
         }
     }
 
-    /// The `/phoecord experiments` command. Register it with `Commands::with`.
+    /// The `/tsukcord experiments` command. Register it with `Commands::with`.
     pub fn command(&self) -> Box<dyn Subcommand> {
         let st = self.state.clone();
         FnCmd::new(
@@ -583,7 +583,7 @@ impl Experiments {
 
 impl Experiments {
     /// Draw the window at its filter and page; where the host draws no windows, the
-    /// `/phoecord experiments` answer for the filter comes as a notification.
+    /// `/tsukcord experiments` answer for the filter comes as a notification.
     fn show(&self, host: &mut dyn Host) {
         let staff = staff_on(host);
         let overrides = load_overrides(host);
@@ -1077,7 +1077,7 @@ mod tests {
         assert!(matches!(&m.body[1], ModalItem::Alert(t) if t.contains("riskiest")));
         assert!(
             texts(m)
-                .contains(&"Staff flag: set by PhoeCord (\"Act as Discord staff\").".to_string())
+                .contains(&"Staff flag: set by Tsukcord (\"Act as Discord staff\").".to_string())
         );
     }
 
