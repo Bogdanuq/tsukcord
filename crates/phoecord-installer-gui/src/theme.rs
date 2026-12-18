@@ -89,7 +89,10 @@ pub const TOP_INSET: f32 = if cfg!(target_os = "macos") { 28.0 } else { 0.0 };
 
 /// The brand mark in the sidebar and onboarding; the splash lands in this same spot.
 pub fn brand_rect(window: egui::Rect) -> egui::Rect {
-    egui::Rect::from_center_size(window.min + egui::vec2(RAIL_W / 2.0, 34.0), egui::Vec2::splat(36.0))
+    egui::Rect::from_center_size(
+        window.min + egui::vec2(RAIL_W / 2.0, 34.0),
+        egui::Vec2::splat(36.0),
+    )
 }
 
 // Type scale.
